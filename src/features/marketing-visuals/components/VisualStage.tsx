@@ -21,7 +21,7 @@ export function VisualStage({ label, className, children }: VisualStageProps) {
     >
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] bg-size-[3cqw_3cqw]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(var(--landing-dot)_1px,transparent_1px)] bg-size-[3cqw_3cqw]"
       />
       {CORNERS.map((corner) => (
         <span key={corner} aria-hidden className={cn("absolute size-1.5 bg-brand-gold", corner)} />
@@ -51,7 +51,7 @@ export function MonoLabel({ className, children }: { className?: string; childre
 
 export function QualifiedTag() {
   return (
-    <span className="inline-flex shrink-0 items-center gap-[0.45em] font-mono text-[0.7em] tracking-[0.16em] text-brand-gold uppercase">
+    <span className="inline-flex shrink-0 items-center gap-[0.45em] font-mono text-[0.7em] tracking-[0.16em] text-landing-accent-text uppercase">
       <span className="size-[0.55em] bg-brand-gold shadow-[0_0_0.6em_var(--brand-gold)]" />
       Qualified
     </span>

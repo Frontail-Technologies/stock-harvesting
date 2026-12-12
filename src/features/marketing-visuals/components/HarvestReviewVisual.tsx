@@ -51,7 +51,7 @@ export function HarvestReviewVisual({ className }: { className?: string }) {
                   x2={CHART_WIDTH}
                   y1={CHART_HEIGHT * ratio}
                   y2={CHART_HEIGHT * ratio}
-                  stroke="rgb(255 255 255 / 0.06)"
+                  stroke="var(--landing-grid-line)"
                 />
               ))}
               <rect
@@ -83,7 +83,7 @@ export function HarvestReviewVisual({ className }: { className?: string }) {
 
         <VisualPanel className="relative -mt-[7.5em] w-[56%] border-brand-gold/40">
           <div className="flex items-center justify-between border-b border-border px-[1em] py-[0.7em]">
-            <MonoLabel className="text-brand-gold">This week</MonoLabel>
+            <MonoLabel className="text-landing-accent-text">This week</MonoLabel>
             <MonoLabel>Wk 50 · 2026</MonoLabel>
           </div>
           <ul>

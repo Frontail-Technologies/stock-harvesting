@@ -199,6 +199,7 @@
      (the same bright yellow) unchanged. */
   --landing-accent: var(--brand-gold);
   --landing-accent-text: #8a6000;
+  --landing-accent-heading: #a26f00;
 }
 .scanner-shell,
 .scanner-portal {
@@ -406,6 +407,7 @@
   --landing-accent-border: rgb(245 184 0 / 0.3);
   --landing-accent: var(--brand-gold);
   --landing-accent-text: var(--brand-gold);
+  --landing-accent-heading: var(--brand-gold);
 }
 .admin-shell {
   --background: #f3f1ea;
@@ -598,7 +600,17 @@ html.lenis body {
 }
 
 .landing-section {
-  padding-block: 4.5rem;
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .landing-section {
+    padding-block: 6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .landing-section {
+    padding-block: 7.5rem;
+  }
 }
 
 .landing-section-alt {
@@ -627,7 +639,7 @@ html.lenis body {
 }
 
 .landing-gradient-text {
-  color: var(--landing-accent);
+  color: var(--landing-accent-heading);
 }
 
 .landing-eyebrow {

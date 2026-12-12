@@ -54,7 +54,7 @@ export function WorkspaceHeroVisual({ className }: { className?: string }) {
           const active = frame === "1W";
           return (
             <g key={frame}>
-              {active && <rect x={x - 8} y="13" width="40" height="26" rx="3" className="fill-white/8" />}
+              {active && <rect x={x - 8} y="13" width="40" height="26" rx="3" className="fill-landing-fg/8" />}
               <text x={x} y="31" className={`${active ? "fill-foreground" : "fill-muted-foreground"} font-mono text-[13px]`}>
                 {frame}
               </text>
@@ -100,7 +100,7 @@ export function WorkspaceHeroVisual({ className }: { className?: string }) {
             x2={CHART.x + CHART.width}
             y1={CHART.y + CHART.height * ratio}
             y2={CHART.y + CHART.height * ratio}
-            stroke="rgb(255 255 255 / 0.05)"
+            stroke="var(--landing-grid-line)"
           />
         ))}
         <ExampleCandles
@@ -117,7 +117,7 @@ export function WorkspaceHeroVisual({ className }: { className?: string }) {
         <text
           x={CHART.x + (HIGHLIGHT_FROM * CHART.width) / CANDLES.length + 16}
           y="78"
-          className="fill-brand-gold font-mono text-[12px] tracking-[0.2em]"
+          className="fill-landing-accent-text font-mono text-[12px] tracking-[0.2em]"
         >
           HARVEST
         </text>
@@ -134,13 +134,13 @@ export function WorkspaceHeroVisual({ className }: { className?: string }) {
           </text>
         ))}
         <rect x="1026" y={CHART.y - 6} width="86" height="24" rx="2" className="fill-brand-gold" />
-        <text x="1069" y={CHART.y + 11} textAnchor="middle" className="fill-background font-mono text-[12px] font-semibold">
+        <text x="1069" y={CHART.y + 11} textAnchor="middle" className="fill-primary-foreground font-mono text-[12px] font-semibold">
           ₹1,436.20
         </text>
 
         <g transform="translate(84 104)">
           <rect width="236" height="166" rx="4" className="fill-background/90 stroke-border" />
-          <text x="16" y="28" className="fill-brand-gold font-mono text-[11px] tracking-[0.2em]">BACKTEST</text>
+          <text x="16" y="28" className="fill-landing-accent-text font-mono text-[11px] tracking-[0.2em]">BACKTEST</text>
           <text x="220" y="28" textAnchor="end" className="fill-muted-foreground font-mono text-[10px] tracking-[0.16em]">
             EXAMPLE
           </text>
@@ -169,7 +169,7 @@ export function WorkspaceHeroVisual({ className }: { className?: string }) {
                 x={x + 15}
                 y="596"
                 textAnchor="middle"
-                className={`${active ? "fill-background font-semibold" : "fill-muted-foreground"} font-mono text-[12px]`}
+                className={`${active ? "fill-primary-foreground font-semibold" : "fill-muted-foreground"} font-mono text-[12px]`}
               >
                 {range}
               </text>

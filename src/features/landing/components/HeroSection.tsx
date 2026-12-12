@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
+import { Fragment } from "react";
 import Link from "next/link";
 import { WorkspaceHeroVisual } from "@/features/marketing-visuals";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
+
+const TRUST_POINTS = ["5,000+ BSE stocks", "Updated every trading day", "Free charts, no card", "Research tool, not advice"];
 
 export function HeroSection() {
   return (
@@ -45,6 +48,18 @@ export function HeroSection() {
             See how it works
           </Link>
         </div>
+
+        <ul
+          className="landing-reveal mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+          style={{ "--landing-reveal-delay": "0.18s" } as CSSProperties}
+        >
+          {TRUST_POINTS.map((point, index) => (
+            <Fragment key={point}>
+              {index > 0 && <li aria-hidden="true" className="size-1 bg-brand-gold" />}
+              <li className="font-mono text-[0.7rem] tracking-[0.16em] text-landing-text-secondary uppercase">{point}</li>
+            </Fragment>
+          ))}
+        </ul>
       </div>
 
       <div

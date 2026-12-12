@@ -65,12 +65,12 @@ function Eyebrow({ children }: { children: string }) {
 
 export function AboutPage() {
   return (
-    <div className="flex w-full flex-col gap-20 sm:gap-24">
+    <div className="flex w-full flex-col gap-16 md:gap-24 lg:gap-30">
       <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="flex flex-col gap-4">
           <Eyebrow>About / Stock Harvesting</Eyebrow>
           <h1 className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-            Thousands of stocks. <span className="text-brand-gold">One short list a week.</span>
+            Thousands of stocks. <span className="text-landing-accent-text">One short list a week.</span>
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Stock Harvesting screens BSE-listed stocks every week, highlights the ones worth a closer look, and lets
@@ -92,7 +92,7 @@ export function AboutPage() {
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-border bg-border sm:grid-cols-4">
         {FACTS.map((fact) => (
           <div key={fact.label} className="flex flex-col gap-1 bg-background px-5 py-6">
-            <span className="text-2xl font-semibold tracking-tight text-brand-gold sm:text-3xl">{fact.value}</span>
+            <span className="text-2xl font-semibold tracking-tight text-landing-accent-text sm:text-3xl">{fact.value}</span>
             <span className="font-mono text-[0.7rem] tracking-[0.18em] text-muted-foreground uppercase">
               {fact.label}
             </span>
@@ -104,7 +104,7 @@ export function AboutPage() {
         <div className="max-w-2xl">
           <Eyebrow>01 / How it narrows</Eyebrow>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            From 5,000+ stocks to <span className="text-brand-gold">the few worth a look</span>
+            From 5,000+ stocks to <span className="text-landing-accent-text">the few worth a look</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Every week the whole BSE universe goes through the same screening. Most stocks drop out; the ones that
@@ -118,13 +118,13 @@ export function AboutPage() {
         <div className="max-w-2xl">
           <Eyebrow>02 / The workspace</Eyebrow>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Everything for a stock review, <span className="text-brand-gold">in one place</span>
+            Everything for a stock review, <span className="text-landing-accent-text">in one place</span>
           </h2>
         </div>
         <ul className="grid gap-px overflow-hidden rounded-[3px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((capability) => (
             <li key={capability.title} className="flex flex-col gap-3 bg-background p-6">
-              <capability.icon className="size-5 text-brand-gold" />
+              <capability.icon className="size-5 text-landing-accent-text" />
               <span className="text-base font-semibold text-foreground">{capability.title}</span>
               <span className="text-sm leading-relaxed text-muted-foreground">{capability.text}</span>
             </li>
@@ -136,7 +136,7 @@ export function AboutPage() {
         <div>
           <Eyebrow>03 / How we work</Eyebrow>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Research, <span className="text-brand-gold">not tips</span>
+            Research, <span className="text-landing-accent-text">not tips</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Stock Harvesting covers 5,000+ BSE stocks today, including BSE indices, sectors and industries. Prices are
@@ -153,7 +153,7 @@ export function AboutPage() {
         <div className="flex flex-col divide-y divide-border rounded-[3px] border border-border">
           {PRINCIPLES.map((principle) => (
             <div key={principle.title} className="flex gap-4 p-5">
-              <ShieldCheck className="size-5 shrink-0 text-brand-gold" />
+              <ShieldCheck className="size-5 shrink-0 text-landing-accent-text" />
               <div>
                 <p className="text-sm font-semibold text-foreground">{principle.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{principle.text}</p>

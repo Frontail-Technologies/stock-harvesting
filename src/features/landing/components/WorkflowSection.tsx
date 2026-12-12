@@ -54,7 +54,7 @@ export function WorkflowSection() {
                   className={`relative size-3.5 ${index === 0 ? "bg-brand-gold shadow-[0_0_14px_var(--brand-gold)]" : "border border-brand-gold/70 bg-background"}`}
                   aria-hidden="true"
                 />
-                <p className="mt-3 font-mono text-xs tracking-[0.22em] text-brand-gold uppercase">
+                <p className="mt-3 font-mono text-xs tracking-[0.22em] text-landing-accent-text uppercase">
                   {String(index + 1).padStart(2, "0")} / {step.label}
                 </p>
                 <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>

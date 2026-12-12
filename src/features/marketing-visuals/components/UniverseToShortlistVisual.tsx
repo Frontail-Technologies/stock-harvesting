@@ -49,7 +49,7 @@ export function UniverseToShortlistVisual({ className }: { className?: string })
         <text x={GRID_X} y="46" className="fill-muted-foreground font-mono text-[13px] tracking-[0.2em]">
           BSE UNIVERSE · 5,000+ STOCKS
         </text>
-        <text x={LIST_X} y="46" className="fill-brand-gold font-mono text-[13px] tracking-[0.2em]">
+        <text x={LIST_X} y="46" className="fill-landing-accent-text font-mono text-[13px] tracking-[0.2em]">
           THIS WEEK · SHORTLIST
         </text>
         <text x="526" y="46" textAnchor="middle" className="fill-muted-foreground font-mono text-[11px] tracking-[0.2em]">
@@ -59,7 +59,7 @@ export function UniverseToShortlistVisual({ className }: { className?: string })
         {Array.from({ length: COLUMNS * ROWS }, (_, cell) => {
           if (PICKED.has(cell)) return null;
           const { x, y } = cellPosition(cell);
-          return <rect key={cell} x={x} y={y} width={CELL} height={CELL} fill={`rgb(255 255 255 / ${cellOpacity(cell)})`} />;
+          return <rect key={cell} x={x} y={y} width={CELL} height={CELL} fill={`rgb(var(--landing-fg-rgb) / ${cellOpacity(cell)})`} />;
         })}
 
         {PICKS.map((pick, index) => {
@@ -72,7 +72,7 @@ export function UniverseToShortlistVisual({ className }: { className?: string })
             <path
               key={pick.symbol}
               d={`M${startX} ${startY}H${elbowX}V${rowY}H${LIST_X}`}
-              className="stroke-brand-gold/55"
+              className="stroke-landing-accent-text/55"
               strokeWidth="1"
             />
           );
@@ -91,7 +91,7 @@ export function UniverseToShortlistVisual({ className }: { className?: string })
           width={LIST_WIDTH}
           height={ROW_HEIGHT * PICKS.length}
           rx="3"
-          className="fill-card stroke-brand-gold/40"
+          className="fill-card stroke-landing-accent-text/40"
         />
         {PICKS.map((pick, index) => {
           const top = LIST_Y + index * ROW_HEIGHT;
@@ -113,7 +113,7 @@ export function UniverseToShortlistVisual({ className }: { className?: string })
               <text
                 x={LIST_X + LIST_WIDTH - 90}
                 y={top + 32}
-                className="fill-brand-gold font-mono text-[11px] tracking-[0.16em]"
+                className="fill-landing-accent-text font-mono text-[11px] tracking-[0.16em]"
               >
                 QUALIFIED
               </text>
