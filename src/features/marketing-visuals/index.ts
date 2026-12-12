@@ -7,3 +7,4 @@ export {
   PlatformBacktestVisual,
   PlatformWeeklyChangesVisual,
 } from "./components/platform/PlatformBacktestVisual";
+export { PlatformShareVisual } from "./components/platform/PlatformShareVisual";

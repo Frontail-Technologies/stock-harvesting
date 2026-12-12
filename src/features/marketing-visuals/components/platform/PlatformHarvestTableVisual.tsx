@@ -13,7 +13,7 @@ const COLUMNS = [
   "Volume",
 ];
 
-const COMPACT_HIDDEN = new Set(["Stock Name", "In Since"]);
+const COMPACT_HIDDEN = new Set(["Stock Name", "In Since", "Volume"]);
 const WIDE_ONLY = new Set(["Stock Name", "In Since", "Volume"]);
 
 export function PlatformHarvestTableVisual({
@@ -69,7 +69,12 @@ export function PlatformHarvestTableVisual({
               </span>
             ))}
           </div>
-          <div className="hidden h-9 w-44 items-center gap-2 rounded-md border border-input bg-background px-2.5 text-xs text-muted-foreground md:flex">
+          <div
+            className={cn(
+              "hidden h-9 w-44 items-center gap-2 rounded-md border border-input bg-background px-2.5 text-xs text-muted-foreground",
+              !compact && "md:flex",
+            )}
+          >
             <Search className="size-3.5" />
             Search symbol or name
           </div>
@@ -81,7 +86,12 @@ export function PlatformHarvestTableVisual({
       </div>
 
       <div className="overflow-hidden rounded-lg">
-        <table className="w-full text-sm whitespace-nowrap">
+        <table
+          className={cn(
+            "w-full whitespace-nowrap",
+            compact ? "text-xs [&_td]:px-2 [&_th]:px-2" : "text-sm",
+          )}
+        >
           <thead className="bg-foreground/5">
             <tr>
               <th className="h-9 w-12 px-3 text-right text-xs font-semibold text-muted-foreground">

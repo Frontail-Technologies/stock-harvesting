@@ -1,7 +1,5 @@
 import {
-  PlatformBacktestVisual,
   PlatformHarvestTableVisual,
-  PlatformWeeklyChangesVisual,
   PlatformWidgetsVisual,
 } from "@/features/marketing-visuals";
 import { Reveal } from "./Reveal";
@@ -39,8 +37,7 @@ export function DashboardSection() {
               Pick a segment and the dashboard ranks its indices, sectors,
               industries and stocks by 55-day change. Below it, the Harvest
               Results list every stock that qualified in the latest completed
-              week, what came in and went out since last week, and the backtest
-              of how many qualified in every past week.
+              week.
             </p>
           </Reveal>
         </div>
@@ -48,8 +45,6 @@ export function DashboardSection() {
         <Reveal delay={0.15} className="mt-12 flex flex-col gap-4">
           <PlatformWidgetsVisual />
           <PlatformHarvestTableVisual />
-          <PlatformWeeklyChangesVisual />
-          <PlatformBacktestVisual />
         </Reveal>
       </div>
     </section>

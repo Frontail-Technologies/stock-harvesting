@@ -26,9 +26,11 @@ function niceMaxFor(value: number) {
 
 export function PlatformBacktestVisual({
   weeks: weekCount = 52,
+  chartHeight = CHART_HEIGHT,
   className,
 }: {
   weeks?: number;
+  chartHeight?: number;
   className?: string;
 }) {
   const weeks = buildBacktestExampleWeeks(weekCount);
@@ -104,7 +106,7 @@ export function PlatformBacktestVisual({
       <div className="flex">
         <div
           className="relative shrink-0 text-right text-[0.6875rem] text-muted-foreground tabular-nums"
-          style={{ width: AXIS_WIDTH, height: CHART_HEIGHT }}
+          style={{ width: AXIS_WIDTH, height: chartHeight }}
         >
           {ticks.map((tick) => (
             <span
@@ -119,16 +121,16 @@ export function PlatformBacktestVisual({
         <div className="relative min-w-0 flex-1">
           <div
             className="relative border-l border-border"
-            style={{ height: CHART_HEIGHT }}
+            style={{ height: chartHeight }}
           >
             <svg
-              viewBox={`0 0 100 ${CHART_HEIGHT}`}
+              viewBox={`0 0 100 ${chartHeight}`}
               preserveAspectRatio="none"
               className="absolute inset-0 size-full overflow-visible"
               aria-hidden="true"
             >
               {ticks.map((tick) => {
-                const y = (1 - tick / niceMax) * CHART_HEIGHT;
+                const y = (1 - tick / niceMax) * chartHeight;
                 return (
                   <line
                     key={tick}
@@ -143,9 +145,9 @@ export function PlatformBacktestVisual({
                 );
               })}
               {weeks.map((week, index) => {
-                let cursor = CHART_HEIGHT;
+                let cursor = chartHeight;
                 return week.sectors.map((entry) => {
-                  const height = (entry.count / niceMax) * CHART_HEIGHT;
+                  const height = (entry.count / niceMax) * chartHeight;
                   cursor -= height;
                   return (
                     <rect
@@ -166,7 +168,7 @@ export function PlatformBacktestVisual({
               })}
               <rect
                 x={selectedIndex * slot}
-                y={CHART_HEIGHT - 2}
+                y={chartHeight - 2}
                 width={slot}
                 height={2}
                 className="fill-primary"
@@ -186,11 +188,8 @@ export function PlatformBacktestVisual({
               }}
             />
             <div
-              className="absolute z-10 w-max -translate-x-1/2 rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground shadow-md"
-              style={{
-                left: `${(hoverIndex + 0.36) * slot}%`,
-                bottom: `calc(${(hoverWeek.total / niceMax) * 100}% + 12px)`,
-              }}
+              className="absolute top-1 z-10 ml-3 w-max rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground shadow-md"
+              style={{ left: `${(hoverIndex + 0.36) * slot}%` }}
             >
               <div className="text-xs font-semibold text-foreground">
                 {formatWeek(hoverWeek.weekEnding, true)}
