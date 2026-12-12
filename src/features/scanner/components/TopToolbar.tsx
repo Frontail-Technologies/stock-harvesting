@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import type { Stock } from "@/types/market";
-import { ChevronDown, Maximize, Minimize } from "lucide-react";
+import { ChevronDown, LogIn, Maximize, Minimize } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,10 +55,20 @@ type TopToolbarProps = {
   chartType: ScannerChartType;
   timeframe: Timeframe;
   lookbackMultiplier: ScannerLookbackMultiplier;
+  signedIn: boolean;
   onChartTypeChange: (chartType: ScannerChartType) => void;
   onTimeframeChange: (timeframe: Timeframe) => void;
   onLookbackMultiplierChange: (value: ScannerLookbackMultiplier) => void;
 };
+
+function GuestLoginButton() {
+  return (
+    <Link href="/login" className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-8 shrink-0 gap-1.5")}>
+      <LogIn className="size-3.5" />
+      Log in
+    </Link>
+  );
+}
 
 function LookbackDropdown({
   lookbackMultiplier,
@@ -131,6 +143,7 @@ export function TopToolbar({
   chartType,
   timeframe,
   lookbackMultiplier,
+  signedIn,
   onChartTypeChange,
   onTimeframeChange,
   onLookbackMultiplierChange,
@@ -144,14 +157,16 @@ export function TopToolbar({
         <div className="min-w-0 flex-1">
           <GlobalSearchNavbarField className="h-8" />
         </div>
-        <ScannerWatchlistToggle />
-        <ScannerPriceAlertMenu
-          key={`${stock.exchange}:${stock.symbol}`}
-          stock={stock}
-          disabled={!hasStock}
-        />
+        {signedIn && <ScannerWatchlistToggle />}
+        {signedIn && (
+          <ScannerPriceAlertMenu
+            key={`${stock.exchange}:${stock.symbol}`}
+            stock={stock}
+            disabled={!hasStock}
+          />
+        )}
         <ChartFullscreenButton />
-        <ScannerAccountMenu />
+        {signedIn ? <ScannerAccountMenu /> : <GuestLoginButton />}
       </div>
 
       <MobileStockStrip stock={stock} />
@@ -159,12 +174,14 @@ export function TopToolbar({
       <div className="flex h-10 items-center gap-1 border-t border-border/40 px-1 sm:hidden">
         <TimeframeSelector value={timeframe} onChange={onTimeframeChange} />
         <div className="min-w-0 flex-1" aria-hidden />
-        <LookbackDropdown
-          lookbackMultiplier={lookbackMultiplier}
-          onLookbackMultiplierChange={onLookbackMultiplierChange}
-          className="h-8 bg-muted/50 px-2"
-          align="end"
-        />
+        {signedIn && (
+          <LookbackDropdown
+            lookbackMultiplier={lookbackMultiplier}
+            onLookbackMultiplierChange={onLookbackMultiplierChange}
+            className="h-8 bg-muted/50 px-2"
+            align="end"
+          />
+        )}
         <ThemeToggle
           className={SCANNER_GHOST_TRIGGER_CLASS}
           tooltipPortalClassName="scanner-portal"
@@ -174,18 +191,22 @@ export function TopToolbar({
       <div className="hidden items-center gap-1.5 sm:flex">
         <ChartTypeSelector value={chartType} onChange={onChartTypeChange} />
         <TimeframeSelector value={timeframe} onChange={onTimeframeChange} />
-        <Separator orientation="vertical" className="mx-1 h-5 bg-border/50" />
-        <LookbackDropdown
-          lookbackMultiplier={lookbackMultiplier}
-          onLookbackMultiplierChange={onLookbackMultiplierChange}
-        />
+        {signedIn && (
+          <>
+            <Separator orientation="vertical" className="mx-1 h-5 bg-border/50" />
+            <LookbackDropdown
+              lookbackMultiplier={lookbackMultiplier}
+              onLookbackMultiplierChange={onLookbackMultiplierChange}
+            />
+          </>
+        )}
       </div>
 
       <div className="hidden min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex">
         {hasStock && (
           <>
             <ChartDataThroughLabel symbol={stock.symbol} exchange={stock.exchange} timeframe={timeframe} />
-            <ChartRefreshButton symbol={stock.symbol} exchange={stock.exchange} />
+            {signedIn && <ChartRefreshButton symbol={stock.symbol} exchange={stock.exchange} />}
             <Separator orientation="vertical" className="mx-0.5 h-5 bg-border/50" />
           </>
         )}
@@ -198,12 +219,14 @@ export function TopToolbar({
         <Separator orientation="vertical" className="mx-0.5 h-5 bg-border/50" />
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <ScannerWatchlistToggle />
-          <ScannerPriceAlertMenu
-            key={`${stock.exchange}:${stock.symbol}`}
-            stock={stock}
-            disabled={!hasStock}
-          />
+          {signedIn && <ScannerWatchlistToggle />}
+          {signedIn && (
+            <ScannerPriceAlertMenu
+              key={`${stock.exchange}:${stock.symbol}`}
+              stock={stock}
+              disabled={!hasStock}
+            />
+          )}
           <ChartFullscreenButton />
           <ThemeToggle
             className={SCANNER_GHOST_TRIGGER_CLASS}
@@ -217,7 +240,7 @@ export function TopToolbar({
           <div className="w-40 max-w-[30vw] md:w-56 lg:w-72">
             <GlobalSearchNavbarField />
           </div>
-          <ScannerAccountMenu />
+          {signedIn ? <ScannerAccountMenu /> : <GuestLoginButton />}
         </div>
       </div>
     </div>

@@ -197,7 +197,7 @@ export function StockPublicChart({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-4 py-2.5">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Lock className="size-3.5 shrink-0" />
-            Want drawing tools, alerts and advanced analysis?
+            Want Harvest signals, alerts and saved drawings?
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>

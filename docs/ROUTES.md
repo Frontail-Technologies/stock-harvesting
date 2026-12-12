@@ -63,7 +63,7 @@ are cached: 15 min in the backend, 30 min in Next's fetch cache.
 
 | Path | File | Notes |
 |---|---|---|
-| `/charts` | `src/app/(app)/charts/page.tsx` | Renders `ScannerPage` — the canonical charting workspace. Has its own `AuthGuard` + toolbar, not wrapped in `AppShell` |
+| `/charts` | `src/app/(app)/charts/page.tsx` | Renders `ScannerPage` — the canonical charting workspace. **Open to signed-out visitors** (chart only; Harvest signals, backtest, saved drawings and watchlists need login — see [CHARTS.md](./CHARTS.md) "Signed-out visitors"). Has its own toolbar, not wrapped in `AppShell` |
 | `/dashboard` | `src/app/(app)/dashboard/page.tsx` | Live in all environments (the `NODE_ENV=production` redirect that used to gate this was removed — see `docs/KNOWN_ISSUES.md`) |
 | `/dashboard/collections/[code]` | `.../dashboard/collections/[code]/page.tsx` | Always `redirect(`/dashboard?segment=${code}`)` — no independent rendering |
 | `/watchlists` | `src/app/(app)/watchlists/page.tsx` | `WatchlistsPage`, wrapped in `AppShell` |

@@ -14,6 +14,7 @@ type ChartScaleControlsProps = {
   percentageScale: boolean;
   showBacktestStats: boolean;
   scannerHighlightsVisible: boolean;
+  analysisAvailable: boolean;
   onToggleAutoScale: () => void;
   onTogglePercentageScale: () => void;
   onToggleBacktestStats: () => void;
@@ -101,6 +102,7 @@ export function ChartScaleControls({
   percentageScale,
   showBacktestStats,
   scannerHighlightsVisible,
+  analysisAvailable,
   onToggleAutoScale,
   onTogglePercentageScale,
   onToggleBacktestStats,
@@ -124,18 +126,22 @@ export function ChartScaleControls({
         active={percentageScale}
         onClick={onTogglePercentageScale}
       />
-      <ScaleToggle
-        label="Stats"
-        title={showBacktestStats ? "Hide performance stats" : "Show performance stats"}
-        active={showBacktestStats}
-        onClick={onToggleBacktestStats}
-      />
-      <IconToggle
-        title={scannerHighlightTitle}
-        active={scannerHighlightsVisible}
-        icon={scannerHighlightsVisible ? Eye : EyeOff}
-        onClick={onToggleScannerHighlights}
-      />
+      {analysisAvailable && (
+        <>
+          <ScaleToggle
+            label="Stats"
+            title={showBacktestStats ? "Hide performance stats" : "Show performance stats"}
+            active={showBacktestStats}
+            onClick={onToggleBacktestStats}
+          />
+          <IconToggle
+            title={scannerHighlightTitle}
+            active={scannerHighlightsVisible}
+            icon={scannerHighlightsVisible ? Eye : EyeOff}
+            onClick={onToggleScannerHighlights}
+          />
+        </>
+      )}
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { queryKeys } from "@/features/api";
 import { AdPlacement, AdsenseScript } from "@/features/adsense";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { Stock } from "@/types/market";
-import { AuthGuard, useSessionStore } from "@/features/auth";
+import { useSessionStore } from "@/features/auth";
 import { useCurrentDayCandle } from "@/features/market-data";
 import { useMarketStream, type MarketStreamEvent } from "@/features/market-stream";
 import { useSearchModalStore } from "@/features/global-search/stores/search-modal-store";
@@ -45,6 +45,7 @@ import { SCANNER_LOOKBACK_OPTIONS } from "../types";
 import { ChartsEmptyIllustration } from "./ChartsEmptyIllustration";
 import { ChartToolsBar } from "./ChartToolsBar";
 import { RangeFilterTabs } from "./RangeFilterTabs";
+import { ScannerGuestPrompt } from "./ScannerGuestPrompt";
 import { ScannerChart } from "./ScannerChart";
 import { ScannerWatchlistSidebar } from "./ScannerWatchlistSidebar";
 import { TopToolbar } from "./TopToolbar";
@@ -102,6 +103,8 @@ export function ScannerPage() {
   const pathname = usePathname();
   const { theme } = useTheme();
   const openSearchModal = useSearchModalStore((state) => state.open);
+  const authStatus = useSessionStore((state) => state.status);
+  const signedIn = authStatus === "authenticated";
   const launchSearchHandledRef = useRef(false);
   
   
@@ -303,12 +306,6 @@ export function ScannerPage() {
   }, [pathname, router, searchParams, selectedExchange, selectedSymbol, symbolParam, exchangeParam]);
 
   return (
-    <AuthGuard
-      className={cn(
-        getScannerThemeClass(theme),
-        "grid h-dvh w-screen place-items-center bg-(--scanner-shell-bg) text-foreground"
-      )}
-    >
       <div
         className={cn(
           getScannerThemeClass(theme),
@@ -322,10 +319,12 @@ export function ScannerPage() {
           chartType={chartType}
           timeframe={timeframe}
           lookbackMultiplier={lookbackMultiplier}
+          signedIn={signedIn}
           onChartTypeChange={setChartType}
           onTimeframeChange={setTimeframe}
           onLookbackMultiplierChange={setLookbackMultiplier}
         />
+        {authStatus === "guest" && <ScannerGuestPrompt />}
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden">
           {selectedStock ? (
@@ -353,14 +352,15 @@ export function ScannerPage() {
             <ScannerEmptyState onOpenSearch={() => openSearchModal()} />
           )}
           
-          <ScannerWatchlistSidebar
-            selectedSymbol={selectedStock?.symbol ?? ""}
-            selectedExchange={selectedStock?.exchange ?? ""}
-            onSelectStock={handleSelectStock}
-          />
+          {signedIn && (
+            <ScannerWatchlistSidebar
+              selectedSymbol={selectedStock?.symbol ?? ""}
+              selectedExchange={selectedStock?.exchange ?? ""}
+              onSelectStock={handleSelectStock}
+            />
+          )}
         </div>
       </div>
-    </AuthGuard>
   );
 }
 
@@ -530,7 +530,7 @@ function ScannerDrawingWorkspace({
   );
   const visibleBacktestStats = backtestQuery.stats;
   const scannerAnalysisReady =
-    !scannerResultsQuery.isPending && !backtestQuery.isPending;
+    authStatus === "guest" || (!scannerResultsQuery.isPending && !backtestQuery.isPending);
   const workspaceDrawingsQuery = useScannerWorkspaceDrawings(stock.symbol, timeframe);
   const { mutate: saveDrawings } = useSaveScannerDrawings(stock.symbol, timeframe);
   const { replaceDrawings } = drawing;
@@ -545,6 +545,7 @@ function ScannerDrawingWorkspace({
   useMarketStream({
     symbols: streamSymbols,
     enabled:
+      authStatus === "authenticated" &&
       Boolean(stock.symbol) &&
       candleQuery.isSuccess &&
       (candleQuery.data?.length ?? 0) > 0,
@@ -788,6 +789,7 @@ function ScannerDrawingWorkspace({
           percentageScale={percentageScale}
           showBacktestStats={showBacktestStats}
           scannerHighlightsVisible={scannerHighlightsVisible}
+          analysisAvailable={authStatus === "authenticated"}
           onToggleAutoScale={onToggleAutoScale}
           onTogglePercentageScale={onTogglePercentageScale}
           onToggleBacktestStats={onToggleBacktestStats}

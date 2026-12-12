@@ -10,8 +10,26 @@ renaming files wholesale; do use "Charts" in any new user-facing copy.
 
 `/charts` → `src/app/(app)/charts/page.tsx` → `ScannerPage`
 (`src/features/scanner/components/ScannerPage.tsx`). Has its own
-`AuthGuard` and toolbar — not wrapped in `AppShell`/`AppHeader`. Legacy
-`/scanner` 308-redirects here (`next.config.ts`).
+toolbar — not wrapped in `AppShell`/`AppHeader`. Legacy `/scanner`
+308-redirects here (`next.config.ts`). Still `noindex` (the `(app)` group).
+
+## Signed-out visitors
+
+`/charts` has no `AuthGuard`: a signed-out visitor gets the free chart
+view. What each session state gets:
+
+| | Signed out (`guest`) | Signed in |
+|---|---|---|
+| Daily/weekly/monthly candles, history range, chart types, range tabs, auto/% scale | Yes — `GET /charts/:symbol/candles` and `/history-range` are public, database-only routes | Yes |
+| Drawing tools, snapshot, share, full screen, theme, stock search | Yes (drawings are local only, never saved) | Yes (drawings auto-save) |
+| Harvest scan bands, backtest stats, lookback (1x/3x/5x), Stats/highlight toggles | No — hidden; the scanner hooks only run when authenticated | Yes |
+| Current-day delayed candle, candle ensure-fresh, Refresh button, live market stream | No — these reach GlobalDataFeeds, so anonymous traffic must not trigger them (`useCurrentDayCandle`, the `ensureFresh` option of `useCandles`/`useProgressiveCandles`, and `useMarketStream` are gated on `authenticated`) | Yes |
+| Watchlist sidebar/toggle, price alerts, account menu | No — a "Log in" button replaces the account menu | Yes |
+
+`ScannerGuestPrompt` (a bar under the toolbar) invites guests to sign up
+for Harvest signals, backtest stats and saved drawings. For guests the
+chart is never blurred waiting on scanner analysis (`scannerAnalysisReady`
+is true for `guest`).
 
 ## Bare `/charts` behavior
 

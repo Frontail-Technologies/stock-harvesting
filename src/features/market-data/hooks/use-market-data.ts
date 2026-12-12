@@ -304,7 +304,7 @@ export function useHistoryRange(input: HistoryRangeInput) {
     queryKey: queryKeys.marketData.historyRange(input),
     queryFn: () => getHistoryRange(input),
     enabled:
-      authStatus === "authenticated" &&
+      authStatus !== "unknown" &&
       Boolean(input.symbol) &&
       Boolean(input.exchange),
     retry: false,
@@ -317,7 +317,7 @@ export function useCandles(
   options: { ensureFresh?: boolean } = {}
 ) {
   const authStatus = useSessionStore((state) => state.status);
-  const ensureFresh = options.ensureFresh ?? false;
+  const ensureFresh = (options.ensureFresh ?? false) && authStatus === "authenticated";
   const queryClient = useQueryClient();
   const ensuredKeyRef = useRef<string | null>(null);
 
@@ -364,7 +364,7 @@ export function useProgressiveCandles(
   options: { ensureFresh?: boolean } = {}
 ) {
   const authStatus = useSessionStore((state) => state.status);
-  const ensureFresh = options.ensureFresh ?? false;
+  const ensureFresh = (options.ensureFresh ?? false) && authStatus === "authenticated";
   const queryClient = useQueryClient();
   const ensuredKeyRef = useRef<string | null>(null);
   const queryInput = { ...input, limit: PROGRESSIVE_CANDLE_PAGE_SIZE };
@@ -419,7 +419,7 @@ export function useCurrentDayCandle(
     queryKey: queryKeys.marketData.currentDayCandle(input),
     queryFn: () => getCurrentDayCandle(input),
     enabled:
-      authStatus !== "unknown" &&
+      authStatus === "authenticated" &&
       enabled &&
       Boolean(input.symbol) &&
       Boolean(input.exchange) &&
