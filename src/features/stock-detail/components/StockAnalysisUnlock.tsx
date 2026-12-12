@@ -26,8 +26,7 @@ export function StockAnalysisUnlock({ symbol }: StockAnalysisUnlockProps) {
           See the Harvest signal for {symbol}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Create a free account to check whether {symbol} qualifies in this week&apos;s Harvest results,
-          review its backtest, and use advanced charts, drawing tools and alerts.
+          {`Create a free account to check whether ${symbol} qualifies in this week's Harvest results, review its backtest, and use advanced charts, drawing tools and alerts.`}
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
           <Link href="/login" className={cn(buttonVariants({ variant: "default" }), "gap-1.5")}>
