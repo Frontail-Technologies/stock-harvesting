@@ -199,7 +199,7 @@
      (the same bright yellow) unchanged. */
   --landing-accent: var(--brand-gold);
   --landing-accent-text: #8a6000;
-  --landing-accent-heading: #a26f00;
+  --landing-accent-heading: var(--brand-gold);
 }
 .scanner-shell,
 .scanner-portal {
@@ -582,7 +582,7 @@ html.lenis body {
   background-color: var(--landing-bg);
   color: var(--landing-text-body);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-manrope), var(--font-sans);
 }
 
