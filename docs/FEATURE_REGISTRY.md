@@ -178,6 +178,12 @@ imports these components. Treat reviving either as a real feature task.
   and Disclaimer content, `SUPPORT_EMAIL`, `LEGAL_LINKS`/`COMPANY_LINKS`
   (used by the footer) and `buildPublicPageMetadata`.
 - `src/features/company` — `AboutPage`, `ContactPage`.
+- `LandingSectionHeading` / `LandingTitleText` (`src/features/landing/components`)
+  — the one heading shape for landing sections: a mono numbered eyebrow and a
+  title given as `[before, phrase, after]`, where the one phrase is marked with
+  `.landing-mark` (yellow text over a dashed gold "price line" that draws in on
+  scroll). Centred by default, `align="left"` beside other content (Market
+  coverage). Alternate sections sit on `.landing-band` (How it works, FAQ).
 - `PublicPageShell` (`src/features/landing/components`) — navbar + footer
   wrapper for these pages. See [ROUTES.md](./ROUTES.md).
 - `src/features/marketing-visuals` — marketing illustrations that are

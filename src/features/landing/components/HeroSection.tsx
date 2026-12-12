@@ -25,7 +25,7 @@ export function HeroSection() {
           className="landing-hero-title landing-reveal mt-4 max-w-4xl text-balance"
           style={{ "--landing-reveal-delay": "0.06s" } as CSSProperties}
         >
-          Thousands of BSE stocks. <span className="landing-gradient-text">One short list a week.</span>
+          Thousands of BSE stocks. <span className="landing-mark">One short list</span> a week.
         </h1>
 
         <p

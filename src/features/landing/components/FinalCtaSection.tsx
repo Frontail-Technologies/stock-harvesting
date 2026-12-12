@@ -26,7 +26,7 @@ export function FinalCtaSection() {
             <div className="px-6 pt-10 sm:px-10 lg:py-16 lg:pr-0 lg:pl-14">
               <p className="landing-eyebrow">Start now</p>
               <h2 id="cta-heading" className="landing-section-heading mt-4 text-balance">
-                This week&rsquo;s list is <span className="landing-gradient-text">already out.</span>
+                This week&rsquo;s list is <span className="landing-mark">already out</span>.
               </h2>
               <p className="mt-4 max-w-md text-base text-landing-text-secondary">
                 Open any BSE stock on the chart, free. Sign up when you want the weekly list.

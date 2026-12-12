@@ -649,6 +649,39 @@ html.lenis body {
   color: var(--landing-accent-heading);
 }
 
+.landing-mark {
+  color: var(--landing-accent-heading);
+  padding-bottom: 0.1em;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--brand-gold) 0 0.32em,
+    transparent 0.32em 0.52em
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.075em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-mark {
+      animation: landing-mark-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 30%;
+    }
+  }
+}
+@keyframes landing-mark-draw {
+  from {
+    background-size: 0% 0.075em;
+  }
+}
+
+.landing-band {
+  background-color: color-mix(in oklab, var(--landing-bg) 93%, rgb(var(--landing-fg-rgb)));
+}
+
 .landing-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -836,10 +869,6 @@ html.lenis body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--landing-text-muted);
-}
-
-#workflow.landing-section {
-  background-color: var(--landing-bg);
 }
 
 .landing-workflow-rows {
@@ -1530,10 +1559,6 @@ html.lenis body {
 .landing-market-note {
   font-size: 0.75rem;
   color: var(--landing-text-muted);
-}
-
-#faq.landing-section {
-  background-color: var(--landing-bg);
 }
 
 .landing-faq-grid {

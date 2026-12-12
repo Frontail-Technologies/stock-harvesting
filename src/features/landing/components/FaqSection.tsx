@@ -1,11 +1,12 @@
 import { FaqAccordion } from "./FaqAccordion";
+import { LandingSectionHeading } from "./LandingSectionHeading";
 import { Reveal } from "./Reveal";
 
 export function FaqSection() {
   return (
     <section
       id="faq"
-      className="landing-section relative overflow-hidden border-t border-landing-border"
+      className="landing-section landing-band relative overflow-hidden border-y border-landing-border"
       aria-labelledby="faq-heading"
     >
       <div className="absolute inset-0 landing-container" aria-hidden="true">
@@ -14,16 +15,11 @@ export function FaqSection() {
       </div>
 
       <div className="landing-container relative">
-        <div className="text-center">
-          <Reveal className="text-center">
-            <p className="landing-eyebrow">04 / FAQ</p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 id="faq-heading" className="landing-section-heading mx-auto mt-4 max-w-xl text-center text-balance">
-              Questions before you start?
-            </h2>
-          </Reveal>
-        </div>
+        <LandingSectionHeading
+          id="faq-heading"
+          eyebrow="04 / FAQ"
+          title={["Questions ", "before you start", "?"]}
+        />
 
         <Reveal delay={0.1} className="mx-auto mt-10 max-w-3xl md:mt-12">
           <FaqAccordion />

@@ -17,7 +17,8 @@ import {
   PlatformWidgetsVisual,
 } from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
-import { Reveal, Stagger, StaggerItem } from "./Reveal";
+import { Stagger, StaggerItem } from "./Reveal";
+import { LandingSectionHeading } from "./LandingSectionHeading";
 
 type Feature = {
   title: string;
@@ -85,18 +86,11 @@ export function WorkspaceFeaturesSection() {
       </div>
 
       <div className="landing-container relative">
-        <Reveal className="text-center">
-          <p className="landing-eyebrow">01 / The workspace</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2
-            id="workspace-heading"
-            className="landing-section-heading mx-auto mt-4 max-w-2xl text-center text-balance"
-          >
-            Everything for a stock review,{" "}
-            <span className="landing-gradient-text">in one place.</span>
-          </h2>
-        </Reveal>
+        <LandingSectionHeading
+          id="workspace-heading"
+          eyebrow="01 / The workspace"
+          title={["Everything for a stock review, ", "in one place", "."]}
+        />
 
         <Stagger className="mt-10 grid gap-4 lg:grid-cols-3">
           {FEATURES.map((feature) => (

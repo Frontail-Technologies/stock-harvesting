@@ -8,7 +8,7 @@ import {
   PlatformWatchlistVisual,
 } from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
-import { Reveal } from "./Reveal";
+import { LandingSectionHeading } from "./LandingSectionHeading";
 
 const STEPS: Array<{
   label: string;
@@ -74,7 +74,7 @@ export function WorkflowSection() {
   return (
     <section
       id="workflow"
-      className="landing-section relative"
+      className="landing-section landing-band relative border-y border-landing-border"
       aria-labelledby="workflow-heading"
     >
       <div className="absolute inset-0 landing-container" aria-hidden="true">
@@ -83,18 +83,11 @@ export function WorkflowSection() {
       </div>
 
       <div className="landing-container relative">
-        <Reveal className="text-center">
-          <p className="landing-eyebrow">02 / How it works</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2
-            id="workflow-heading"
-            className="landing-section-heading mx-auto mt-4 max-w-2xl text-center text-balance"
-          >
-            From a segment to a chart,{" "}
-            <span className="landing-gradient-text">in four steps.</span>
-          </h2>
-        </Reveal>
+        <LandingSectionHeading
+          id="workflow-heading"
+          eyebrow="02 / How it works"
+          title={["From a segment to a chart, ", "in four steps", "."]}
+        />
 
         <div className="mt-12 grid gap-12 lg:mt-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="relative">
