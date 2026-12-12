@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { formatCurrencyValue } from "@/features/currency/lib/currency-formatters";
+import { formatMediumDate } from "@/features/dashboard/lib/format-as-of-date";
 import { ShareMenu } from "@/features/scanner/components/ShareMenu";
 import type { Stock } from "@/types/market";
 import { changeColorClass, formatSignedChange } from "@/utils/formatters";
@@ -15,8 +16,9 @@ type StockDetailHeaderProps = {
   price: number | null;
   changeAbs: number | null;
   changePct: number | null;
-  sector: string;
-  industry: string;
+  priceDate: string | null;
+  sector: string | null;
+  industry: string | null;
   currency: string;
 };
 
@@ -26,6 +28,7 @@ export function StockDetailHeader({
   price,
   changeAbs,
   changePct,
+  priceDate,
   sector,
   industry,
   currency,
@@ -33,12 +36,13 @@ export function StockDetailHeader({
   const initials = getAvatarInitials(companyName || stock.symbol, stock.symbol);
   const hasChange = changeAbs !== null && changePct !== null;
   const signed = hasChange ? formatSignedChange(changeAbs, changePct) : null;
+  const subtitle = [stock.symbol, stock.exchange, sector, industry].filter(Boolean).join(" · ");
 
   return (
     <header className="flex flex-col gap-5">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
-        <Link href="/charts" className="hover:text-foreground">
-          Charts
+        <Link href="/" className="hover:text-foreground">
+          Home
         </Link>
         <ChevronRight className="size-3" />
         <span>{stock.exchange}</span>
@@ -59,7 +63,7 @@ export function StockDetailHeader({
               {companyName || stock.symbol}
             </h1>
             <p className="mt-1 truncate text-sm text-muted-foreground">
-              {stock.symbol} &middot; {stock.exchange} &middot; {sector} &middot; {industry}
+              {subtitle}
             </p>
           </div>
         </div>
@@ -87,7 +91,9 @@ export function StockDetailHeader({
           <span className="text-sm text-muted-foreground">No market data available</span>
         )}
         {price !== null && (
-          <span className="text-xs text-muted-foreground">Latest available close</span>
+          <span className="text-xs text-muted-foreground">
+            {priceDate ? `Close on ${formatMediumDate(priceDate)}` : "Latest available close"}
+          </span>
         )}
       </div>
     </header>

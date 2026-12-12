@@ -30,6 +30,9 @@ export const API_ROUTES = {
     ensureFreshCandles: "/api/market-data/candles/ensure-fresh",
     publicCandles: (symbol: string) =>
       `/api/market-data/public/candles/${encodeURIComponent(symbol)}`,
+    publicStockSummary: (symbol: string) =>
+      `/api/market-data/public/stocks/${encodeURIComponent(symbol)}/summary`,
+    publicIndexableStocks: "/api/market-data/public/stocks/indexable",
     historyRange: "/api/market-data/history-range",
     exchanges: "/api/market-data/exchanges",
     indexRelativeStrength: "/api/market-data/index-relative-strength",

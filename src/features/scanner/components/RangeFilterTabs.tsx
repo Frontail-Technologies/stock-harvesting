@@ -26,6 +26,7 @@ type RangeFilterTabsProps = {
   percentageScale: boolean;
   showBacktestStats: boolean;
   scannerHighlightsVisible: boolean;
+  analysisAvailable: boolean;
   onToggleAutoScale: () => void;
   onTogglePercentageScale: () => void;
   onToggleBacktestStats: () => void;
@@ -80,6 +81,7 @@ export function RangeFilterTabs({
   percentageScale,
   showBacktestStats,
   scannerHighlightsVisible,
+  analysisAvailable,
   onToggleAutoScale,
   onTogglePercentageScale,
   onToggleBacktestStats,
@@ -135,6 +137,7 @@ export function RangeFilterTabs({
             percentageScale={percentageScale}
             showBacktestStats={showBacktestStats}
             scannerHighlightsVisible={scannerHighlightsVisible}
+            analysisAvailable={analysisAvailable}
             onToggleAutoScale={onToggleAutoScale}
             onTogglePercentageScale={onTogglePercentageScale}
             onToggleBacktestStats={onToggleBacktestStats}
@@ -158,12 +161,14 @@ export function RangeFilterTabs({
             active={autoScale}
             onClick={onToggleAutoScale}
           />
-          <MobileBarButton
-            icon={BarChart3}
-            label="Stats"
-            active={mobileSheet === "stats"}
-            onClick={() => setMobileSheet("stats")}
-          />
+          {analysisAvailable && (
+            <MobileBarButton
+              icon={BarChart3}
+              label="Stats"
+              active={mobileSheet === "stats"}
+              onClick={() => setMobileSheet("stats")}
+            />
+          )}
           <MobileBarButton
             icon={SlidersHorizontal}
             label="Display"
@@ -227,14 +232,16 @@ export function RangeFilterTabs({
                 <SheetTitle>Display</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={onToggleScannerHighlights}
-                  className="flex h-11 cursor-pointer items-center justify-between rounded-md border border-border bg-muted/50 px-3 text-sm font-semibold text-foreground"
-                >
-                  <span>Chart highlights</span>
-                  {scannerHighlightsVisible ? <Eye className="size-4 text-primary" /> : <EyeOff className="size-4 text-muted-foreground" />}
-                </button>
+                {analysisAvailable && (
+                  <button
+                    type="button"
+                    onClick={onToggleScannerHighlights}
+                    className="flex h-11 cursor-pointer items-center justify-between rounded-md border border-border bg-muted/50 px-3 text-sm font-semibold text-foreground"
+                  >
+                    <span>Chart highlights</span>
+                    {scannerHighlightsVisible ? <Eye className="size-4 text-primary" /> : <EyeOff className="size-4 text-muted-foreground" />}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onTogglePercentageScale}
@@ -243,14 +250,16 @@ export function RangeFilterTabs({
                   <span>Percentage scale</span>
                   <span className={cn("text-xs", percentageScale ? "text-primary" : "text-muted-foreground")}>{percentageScale ? "On" : "Off"}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={onToggleBacktestStats}
-                  className="flex h-11 cursor-pointer items-center justify-between rounded-md border border-border bg-muted/50 px-3 text-sm font-semibold text-foreground"
-                >
-                  <span>Desktop stats panel</span>
-                  <span className={cn("text-xs", showBacktestStats ? "text-primary" : "text-muted-foreground")}>{showBacktestStats ? "On" : "Off"}</span>
-                </button>
+                {analysisAvailable && (
+                  <button
+                    type="button"
+                    onClick={onToggleBacktestStats}
+                    className="flex h-11 cursor-pointer items-center justify-between rounded-md border border-border bg-muted/50 px-3 text-sm font-semibold text-foreground"
+                  >
+                    <span>Desktop stats panel</span>
+                    <span className={cn("text-xs", showBacktestStats ? "text-primary" : "text-muted-foreground")}>{showBacktestStats ? "On" : "Off"}</span>
+                  </button>
+                )}
               </div>
             </>
           )}

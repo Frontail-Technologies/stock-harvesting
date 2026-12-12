@@ -1,6 +1,11 @@
 import { formatCurrencyValue } from "@/features/currency/lib/currency-formatters";
 import { cn } from "@/utils/cn";
-import type { StockPriceRange } from "../lib/stock-detail-range";
+
+export type StockPriceRange = {
+  low: number;
+  high: number;
+  current: number;
+};
 
 type StockRangeSummaryProps = {
   dayRange: StockPriceRange | null;
