@@ -192,4 +192,10 @@ imports these components. Treat reviving either as a real feature task.
   example stocks marked as example data and shows only a "Qualified"
   tag — never screening thresholds or logic. Do not copy layouts, copy
   structure or artwork from other products (including VakilMaster);
-  build from this product's own visual language. Used by the About page.
+  build from this product's own visual language. Also:
+  `WorkspaceHeroVisual` (the landing hero: chart workspace with tool rail,
+  gold Harvest band, example backtest panel and range tabs) and the six
+  `Mini*Visual` feature thumbnails (`FeatureMiniVisuals.tsx`). Example
+  candles come from `buildExampleCandles` (seeded, so every render is the
+  same). Used by the About page and the landing page (`HeroSection`,
+  `NarrowingSection`, `WorkspaceFeaturesSection`, `WorkflowSection`).

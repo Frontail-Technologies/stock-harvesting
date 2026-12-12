@@ -1,8 +1,8 @@
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
-import { AnalysisSection } from "./AnalysisSection";
-import { ChartWorkspaceSection } from "./ChartWorkspaceSection";
-import { ReviewWorkflowSection } from "./ReviewWorkflowSection";
+import { NarrowingSection } from "./NarrowingSection";
+import { WorkspaceFeaturesSection } from "./WorkspaceFeaturesSection";
+import { WorkflowSection } from "./WorkflowSection";
 import { MarketCoverageSection } from "./MarketCoverageSection";
 import { FaqSection } from "./FaqSection";
 import { FinalCtaSection } from "./FinalCtaSection";
@@ -12,9 +12,9 @@ import { PublicPageShell } from "./PublicPageShell";
 export {
   Navbar,
   HeroSection,
-  AnalysisSection,
-  ChartWorkspaceSection,
-  ReviewWorkflowSection,
+  NarrowingSection,
+  WorkspaceFeaturesSection,
+  WorkflowSection,
   MarketCoverageSection,
   FaqSection,
   FinalCtaSection,
