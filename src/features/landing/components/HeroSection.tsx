@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Link from "next/link";
-import { PlatformChartVisual } from "@/features/marketing-visuals";
+import { HeroWorldMap } from "./HeroWorldMap";
+import { HeroWorldMapMobile } from "./HeroWorldMapMobile";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 
 const TRUST_POINTS = ["5,000+ BSE stocks", "Updated every trading day", "Free charts, no card", "Research tool, not advice"];
@@ -62,13 +63,11 @@ export function HeroSection() {
         </ul>
       </div>
 
-      <div
-        className="landing-reveal landing-container relative z-10 mt-12 md:mt-16"
-        style={{ "--landing-reveal-delay": "0.22s" } as CSSProperties}
-      >
-        <div className="relative">
+      <div className="relative z-10 mt-10 flex flex-col items-center px-6 md:mt-12 md:px-10">
+        <div className="landing-hero-map-wrap relative mx-auto w-full sm:w-11/12 md:w-3/4">
           <div className="landing-hero-visual-glow" aria-hidden="true" />
-          <PlatformChartVisual className="relative" />
+          <HeroWorldMap />
+          <HeroWorldMapMobile />
         </div>
       </div>
     </section>

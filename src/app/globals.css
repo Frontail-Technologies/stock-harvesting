@@ -177,6 +177,7 @@
   --landing-border: rgb(var(--landing-fg-rgb) / 0.13);
   --landing-grid-line: rgb(var(--landing-fg-rgb) / 0.08);
   --landing-dot: rgb(var(--landing-fg-rgb) / 0.16);
+  --landing-map-dot: rgb(var(--landing-fg-rgb) / 0.22);
   --landing-watermark: rgb(var(--landing-fg-rgb) / 0.035);
   /* Diagram/illustration stroke weights - same reasoning as the text tiers
      above, tuned for line art rather than type. */
@@ -401,6 +402,7 @@
   --landing-border: rgb(var(--landing-fg-rgb) / 0.08);
   --landing-grid-line: rgb(var(--landing-fg-rgb) / 0.045);
   --landing-dot: rgb(var(--landing-fg-rgb) / 0.08);
+  --landing-map-dot: rgb(var(--landing-fg-rgb) / 0.2);
   --landing-watermark: rgb(var(--landing-fg-rgb) / 0.024);
   --landing-diagram-primary: rgb(var(--landing-fg-rgb) / 0.45);
   --landing-diagram-secondary: rgb(var(--landing-fg-rgb) / 0.25);
