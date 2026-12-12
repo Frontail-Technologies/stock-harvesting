@@ -34,10 +34,7 @@ export function DashboardSection() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="landing-section-subheading mt-4">
-              Pick a segment and the dashboard ranks its indices, sectors,
-              industries and stocks by 55-day change. Below it, the Harvest
-              Results list every stock that qualified in the latest completed
-              week.
+              Strongest indices, sectors and stocks first, then this week&rsquo;s qualified list.
             </p>
           </Reveal>
         </div>

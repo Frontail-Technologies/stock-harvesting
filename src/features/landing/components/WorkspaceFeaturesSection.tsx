@@ -31,7 +31,7 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     title: "Free charts",
-    text: "Daily, weekly and monthly candles for every BSE stock, with drawing tools. No account needed.",
+    text: "Every BSE stock, daily to monthly. No sign-up.",
     icon: CandlestickChart,
     free: true,
     wide: true,
@@ -39,32 +39,32 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Weekly Harvest results",
-    text: "A short list of the stocks that qualified this week, refreshed after every weekly close.",
+    text: "This week's qualified stocks, after every close.",
     icon: Star,
     visual: <PlatformHarvestTableVisual rows={5} compact />,
   },
   {
     title: "Segments and sectors",
-    text: "Index, sector, industry and stock widgets for any segment, ranked by 55-day change.",
+    text: "Indices, sectors and industries ranked by strength.",
     icon: LayoutGrid,
     visual: <PlatformWidgetsVisual count={1} />,
   },
   {
     title: "Backtest history",
-    text: "How many stocks qualified in every past week, grouped by sector, plus hit ratio and returns on each chart.",
+    text: "How many stocks qualified each week, by sector.",
     icon: BarChart3,
     wide: true,
     visual: <PlatformBacktestVisual weeks={40} chartHeight={110} />,
   },
   {
     title: "Watchlists and alerts",
-    text: "Track the stocks you follow and get a browser alert when a price level is crossed.",
+    text: "Follow stocks and get alerted on price levels.",
     icon: BellRing,
     visual: <PlatformWatchlistVisual />,
   },
   {
     title: "Snapshot and share",
-    text: "Download a clean image of a chart, or share a link that opens the same stock and view.",
+    text: "Download the chart or share a link to it.",
     icon: Share2,
     free: true,
     wide: true,

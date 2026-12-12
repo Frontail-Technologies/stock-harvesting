@@ -26,8 +26,7 @@ export function FinalCtaSection() {
             Open the workspace
           </h2>
           <p className="landing-cta-copy">
-            Search a stock, review the surfaced market context, and inspect
-            the result directly in your chart workspace.
+            Search any BSE stock. Free, no sign-up.
           </p>
 
           <div className="mt-9 flex justify-center">

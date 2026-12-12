@@ -19,13 +19,13 @@ const STEPS: Array<{
   {
     label: "Pick",
     title: "Pick a segment",
-    text: "Start from BSE 500, a sector, an index, or the whole exchange. The same weekly screening runs on whatever you choose.",
+    text: "BSE 500, a sector, an index or the whole exchange.",
     visual: PlatformSegmentVisual,
   },
   {
     label: "Screen",
     title: "See this week's list",
-    text: "After every weekly close the segment is screened and the few stocks that qualified come out as a short list.",
+    text: "After each weekly close, only the stocks that qualified.",
     visual: function ScreenStepVisual({ className }: { className?: string }) {
       return (
         <PlatformHarvestTableVisual rows={4} compact className={className} />
@@ -35,7 +35,7 @@ const STEPS: Array<{
   {
     label: "Review",
     title: "Review on the chart",
-    text: "Open any result on a clean chart with the gold highlight on the qualifying weeks and its backtest beside it.",
+    text: "Qualifying weeks highlighted, backtest beside it.",
     visual: function ReviewStepVisual({ className }: { className?: string }) {
       return <PlatformChartVisual compact className={className} />;
     },
@@ -43,7 +43,7 @@ const STEPS: Array<{
   {
     label: "Track",
     title: "Track what matters",
-    text: "Add it to a watchlist, set a price alert, or share the exact chart view with someone else.",
+    text: "Watchlist, price alerts and a shareable chart link.",
     visual: PlatformWatchlistVisual,
   },
 ];

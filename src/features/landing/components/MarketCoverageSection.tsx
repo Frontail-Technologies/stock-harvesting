@@ -45,9 +45,7 @@ export function MarketCoverageSection() {
 
         <Reveal delay={0.1}>
           <p className="landing-section-subheading mt-4 max-w-lg">
-            Stock Harvesting brings the same focused analysis and chart-review
-            experience across supported markets, with broader exchange coverage
-            being built over time.
+            BSE today. More exchanges on the way.
           </p>
         </Reveal>
 

@@ -23,11 +23,6 @@ export function FaqSection() {
               Questions before you start?
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="landing-section-subheading mt-4 max-w-sm">
-              Everything you need to know before opening the workspace.
-            </p>
-          </Reveal>
         </div>
 
         <Reveal delay={0.1} from="right">

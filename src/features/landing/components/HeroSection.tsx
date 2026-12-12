@@ -32,8 +32,7 @@ export function HeroSection() {
           className="landing-reveal mt-5 max-w-2xl text-base leading-relaxed text-landing-text-secondary md:text-lg"
           style={{ "--landing-reveal-delay": "0.12s" } as CSSProperties}
         >
-          Stock Harvesting screens 5,000+ BSE stocks every week, highlights the ones worth a closer look, and opens
-          each of them on a clean chart with its backtest history.
+          Every week, the few BSE stocks worth a closer look, on a clean chart.
         </p>
 
         <div
