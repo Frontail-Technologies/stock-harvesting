@@ -85,13 +85,13 @@ export function WorkspaceFeaturesSection() {
       </div>
 
       <div className="landing-container relative">
-        <Reveal>
+        <Reveal className="text-center">
           <p className="landing-eyebrow">01 / The workspace</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2
             id="workspace-heading"
-            className="landing-section-heading mt-4 max-w-2xl text-balance"
+            className="landing-section-heading mx-auto mt-4 max-w-2xl text-center text-balance"
           >
             Everything for a stock review,{" "}
             <span className="landing-gradient-text">in one place.</span>

@@ -83,13 +83,13 @@ export function WorkflowSection() {
       </div>
 
       <div className="landing-container relative">
-        <Reveal>
+        <Reveal className="text-center">
           <p className="landing-eyebrow">02 / How it works</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2
             id="workflow-heading"
-            className="landing-section-heading mt-4 max-w-2xl text-balance"
+            className="landing-section-heading mx-auto mt-4 max-w-2xl text-center text-balance"
           >
             From a segment to a chart,{" "}
             <span className="landing-gradient-text">in four steps.</span>

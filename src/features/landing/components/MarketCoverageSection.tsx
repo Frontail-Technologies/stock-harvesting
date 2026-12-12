@@ -30,21 +30,21 @@ export function MarketCoverageSection() {
       </div>
 
       <div className="landing-container relative">
-        <Reveal>
+        <Reveal className="text-center">
           <p className="landing-eyebrow">03 / Market Coverage</p>
         </Reveal>
 
         <Reveal delay={0.05}>
           <h2
             id="markets-heading"
-            className="landing-section-heading mt-4 max-w-2xl text-balance"
+            className="landing-section-heading mx-auto mt-4 max-w-2xl text-center text-balance"
           >
             Built for markets beyond borders.
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="landing-section-subheading mt-4 max-w-lg">
+          <p className="landing-section-subheading mx-auto mt-4 max-w-lg text-center">
             BSE today. More exchanges on the way.
           </p>
         </Reveal>
