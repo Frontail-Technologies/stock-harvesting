@@ -16,7 +16,7 @@ export function FaqSection() {
       <div className="landing-container relative landing-faq-grid">
         <div>
           <Reveal>
-            <p className="landing-eyebrow">05 / FAQ</p>
+            <p className="landing-eyebrow">04 / FAQ</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="faq-heading" className="landing-section-heading mt-4 max-w-sm text-balance">

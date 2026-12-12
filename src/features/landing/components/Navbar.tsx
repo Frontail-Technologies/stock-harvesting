@@ -12,7 +12,6 @@ import { useLandingCta } from "../hooks/use-landing-cta";
 export type LandingNavLink = { label: string; href: string };
 
 const LANDING_NAV_LINKS: LandingNavLink[] = [
-  { label: "Dashboard", href: "#scanner-method" },
   { label: "Features", href: "#workspace" },
   { label: "How it works", href: "#workflow" },
   { label: "About", href: "/about" },

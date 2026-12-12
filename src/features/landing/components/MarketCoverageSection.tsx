@@ -31,7 +31,7 @@ export function MarketCoverageSection() {
 
       <div className="landing-container relative">
         <Reveal>
-          <p className="landing-eyebrow">04 / Market Coverage</p>
+          <p className="landing-eyebrow">03 / Market Coverage</p>
         </Reveal>
 
         <Reveal delay={0.05}>

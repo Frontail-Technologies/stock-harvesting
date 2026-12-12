@@ -2,7 +2,6 @@ import { AdPlacement, AdsenseScript } from "@/features/adsense";
 import {
   Navbar,
   HeroSection,
-  DashboardSection,
   WorkspaceFeaturesSection,
   WorkflowSection,
   MarketCoverageSection,
@@ -20,7 +19,6 @@ export function LandingPage() {
       <AdsenseScript placementKeys={["landing_primary", "landing_secondary"]} />
       <main>
         <HeroSection />
-        <DashboardSection />
         <WorkspaceFeaturesSection />
         <AdPlacement placementKey="landing_primary" variant="landing" />
         <WorkflowSection />

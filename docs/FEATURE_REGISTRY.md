@@ -201,7 +201,7 @@ imports these components. Treat reviving either as a real feature task.
   only a "Signal"/qualified marker is shown — never screening thresholds or
   logic. When a platform screen changes, update its replica. Do not copy
   layouts, copy structure or artwork from other products (including
-  VakilMaster). Used by `AboutPage` and the landing page (`DashboardSection` = widgets + Harvest Results only,
+  VakilMaster). Used by `AboutPage` and the landing page (`FinalCtaSection` = tilted compact chart,
   `WorkspaceFeaturesSection` = a bento grid with one cropped replica per
   feature card, `WorkflowSection`). Scan-band colours come from the `--marketing-scan-band` /
   `--marketing-scan-edge` tokens in `globals.css`. The landing hero keeps

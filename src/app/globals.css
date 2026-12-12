@@ -660,10 +660,6 @@ html.lenis body {
   color: var(--landing-accent-text);
 }
 
-#scanner-method.landing-section {
-  background-color: var(--landing-bg);
-}
-
 .landing-analysis-grid {
   display: grid;
   gap: 3rem;

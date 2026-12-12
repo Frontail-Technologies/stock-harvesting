@@ -84,7 +84,7 @@ export function WorkflowSection() {
 
       <div className="landing-container relative">
         <Reveal>
-          <p className="landing-eyebrow">03 / How it works</p>
+          <p className="landing-eyebrow">02 / How it works</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2

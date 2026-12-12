@@ -86,7 +86,7 @@ export function WorkspaceFeaturesSection() {
 
       <div className="landing-container relative">
         <Reveal>
-          <p className="landing-eyebrow">02 / The workspace</p>
+          <p className="landing-eyebrow">01 / The workspace</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2
