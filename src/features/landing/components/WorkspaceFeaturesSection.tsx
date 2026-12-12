@@ -1,45 +1,37 @@
-import type { ComponentType } from "react";
-import {
-  MiniAlertVisual,
-  MiniBacktestVisual,
-  MiniChartVisual,
-  MiniSectorsVisual,
-  MiniShareVisual,
-  MiniShortlistVisual,
-} from "@/features/marketing-visuals";
+import { BarChart3, BellRing, CandlestickChart, LayoutGrid, Share2, Star, type LucideIcon } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
-const FEATURES: Array<{ title: string; text: string; visual: ComponentType; free?: boolean }> = [
+const FEATURES: Array<{ title: string; text: string; icon: LucideIcon; free?: boolean }> = [
   {
     title: "Free charts",
     text: "Daily, weekly and monthly candles for every BSE stock, with drawing tools. No account needed.",
-    visual: MiniChartVisual,
+    icon: CandlestickChart,
     free: true,
   },
   {
     title: "Weekly Harvest results",
     text: "A short list of the stocks that qualified this week, refreshed after every weekly close.",
-    visual: MiniShortlistVisual,
+    icon: Star,
   },
   {
     title: "Backtest history",
-    text: "See how the screening would have behaved on a stock's own past data before you spend time on it.",
-    visual: MiniBacktestVisual,
+    text: "Hit ratio, total return, drawdown and more, from the screening applied to a stock's own past data.",
+    icon: BarChart3,
   },
   {
     title: "Segments and sectors",
-    text: "Compare BSE indices, sectors and industries side by side and jump into any stock's chart.",
-    visual: MiniSectorsVisual,
+    text: "Index, sector, industry and stock widgets for any segment, ranked by 55-day change.",
+    icon: LayoutGrid,
   },
   {
     title: "Watchlists and alerts",
-    text: "Track the stocks you follow and get a browser alert when a price level is reached.",
-    visual: MiniAlertVisual,
+    text: "Track the stocks you follow and get a browser alert when a price level is crossed.",
+    icon: BellRing,
   },
   {
     title: "Snapshot and share",
     text: "Download a clean image of a chart, or share a link that opens the same stock and view.",
-    visual: MiniShareVisual,
+    icon: Share2,
     free: true,
   },
 ];
@@ -62,14 +54,18 @@ export function WorkspaceFeaturesSection() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-10 grid gap-px overflow-hidden rounded-[3px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature) => (
-            <StaggerItem key={feature.title} className="flex flex-col gap-4 bg-background p-5 sm:p-6">
-              <feature.visual />
+            <StaggerItem key={feature.title} className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-gold/15 text-landing-accent-text">
+                <feature.icon className="size-5" />
+              </span>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-semibold text-foreground">{feature.title}</h3>
                 {feature.free && (
-                  <span className="font-mono text-[0.65rem] tracking-[0.18em] text-landing-accent-text uppercase">Free</span>
+                  <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.65rem] font-semibold text-landing-accent-text">
+                    Free
+                  </span>
                 )}
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">{feature.text}</p>

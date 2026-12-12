@@ -1,14 +1,5 @@
-export {
-  MiniAlertVisual,
-  MiniBacktestVisual,
-  MiniChartVisual,
-  MiniSectorsVisual,
-  MiniShareVisual,
-  MiniShortlistVisual,
-} from "./components/FeatureMiniVisuals";
-export { HarvestReviewVisual } from "./components/HarvestReviewVisual";
-export { SegmentPickVisual } from "./components/SegmentPickVisual";
-export { TrackVisual } from "./components/TrackVisual";
-export { UniverseToShortlistVisual } from "./components/UniverseToShortlistVisual";
-export { ExampleTag, MonoLabel, QualifiedTag, VisualPanel, VisualStage } from "./components/VisualStage";
-export { WorkspaceHeroVisual } from "./components/WorkspaceHeroVisual";
+export { PlatformChartVisual } from "./components/platform/PlatformChartVisual";
+export { PlatformHarvestTableVisual } from "./components/platform/PlatformHarvestTableVisual";
+export { PlatformSegmentVisual } from "./components/platform/PlatformSegmentVisual";
+export { PlatformWatchlistVisual } from "./components/platform/PlatformWatchlistVisual";
+export { PlatformWidgetsVisual } from "./components/platform/PlatformWidgetsVisual";

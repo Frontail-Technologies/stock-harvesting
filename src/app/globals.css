@@ -78,6 +78,7 @@
   --color-landing-dot: var(--landing-dot);
   --color-landing-accent: var(--landing-accent);
   --color-landing-accent-text: var(--landing-accent-text);
+  --color-landing-accent-heading: var(--landing-accent-heading);
   --color-landing-diagram-primary: var(--landing-diagram-primary);
   --color-landing-diagram-secondary: var(--landing-diagram-secondary);
   --color-landing-diagram-faint: var(--landing-diagram-faint);
@@ -200,6 +201,8 @@
   --landing-accent: var(--brand-gold);
   --landing-accent-text: #8a6000;
   --landing-accent-heading: var(--brand-gold);
+  --marketing-scan-band: rgba(250, 240, 88, 0.3);
+  --marketing-scan-edge: rgba(217, 119, 6, 0.3);
 }
 .scanner-shell,
 .scanner-portal {
@@ -408,6 +411,8 @@
   --landing-accent: var(--brand-gold);
   --landing-accent-text: var(--brand-gold);
   --landing-accent-heading: var(--brand-gold);
+  --marketing-scan-band: rgba(250, 240, 88, 0.2);
+  --marketing-scan-edge: rgba(250, 204, 21, 0.25);
 }
 .admin-shell {
   --background: #f3f1ea;

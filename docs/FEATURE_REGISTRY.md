@@ -180,22 +180,24 @@ imports these components. Treat reviving either as a real feature task.
 - `src/features/company` — `AboutPage`, `ContactPage`.
 - `PublicPageShell` (`src/features/landing/components`) — navbar + footer
   wrapper for these pages. See [ROUTES.md](./ROUTES.md).
-- `src/features/marketing-visuals` — illustrations built from HTML and
-  inline SVG (no images), in Stock Harvesting's own landing language
-  (mono uppercase labels, pixel squares, 1px lines, gold glow, square
-  corners): `VisualStage` (dotted stage, gold corner marks, contents
-  scale with its width via container units), `VisualPanel`, `MonoLabel`,
-  `QualifiedTag`, `ExampleTag`, `HarvestReviewVisual` (weekly chart with
-  the gold Harvest highlight + this week's list) and
-  `UniverseToShortlistVisual` (the BSE universe as a pixel grid, a few
-  gold picks traced to a weekly shortlist). Every visual uses fictional
-  example stocks marked as example data and shows only a "Qualified"
-  tag — never screening thresholds or logic. Do not copy layouts, copy
-  structure or artwork from other products (including VakilMaster);
-  build from this product's own visual language. Also:
-  `WorkspaceHeroVisual` (the landing hero: chart workspace with tool rail,
-  gold Harvest band, example backtest panel and range tabs) and the six
-  `Mini*Visual` feature thumbnails (`FeatureMiniVisuals.tsx`). Example
-  candles come from `buildExampleCandles` (seeded, so every render is the
-  same). Used by the About page and the landing page (`HeroSection`,
-  `NarrowingSection`, `WorkspaceFeaturesSection`, `WorkflowSection`).
+- `src/features/marketing-visuals` — marketing illustrations that are
+  HTML + inline SVG replicas of the real platform screens (no images), so
+  the landing and About pages show what the product actually looks like:
+  `PlatformChartVisual` (the Charts workspace: toolbar, tool rail, weekly
+  candles with the yellow scan bands, Performance panel, range tabs;
+  `compact` drops the outer chrome), `PlatformWidgetsVisual` (the four
+  dashboard Harvest widgets, colours from `colorForDashboardLabel`),
+  `PlatformHarvestTableVisual` (the Harvest Results card; `rows`, and
+  `compact` hides Stock Name / In Since for narrow slots),
+  `PlatformSegmentVisual` (dashboard Country/Segment picker) and
+  `PlatformWatchlistVisual` (watchlist, price alert, share link). Data
+  lives in `lib/platform-example-data.ts` and seeded candles in
+  `lib/example-candles.ts` (`buildExampleCandles`), so every render is the
+  same. Stocks are fictional and every visual is labelled "Example data";
+  only a "Signal"/qualified marker is shown — never screening thresholds or
+  logic. When a platform screen changes, update its replica. Do not copy
+  layouts, copy structure or artwork from other products (including
+  VakilMaster). Used by `AboutPage` and the landing page (`HeroSection`,
+  `DashboardSection`, `WorkflowSection`); `WorkspaceFeaturesSection` uses
+  icon cards. Scan-band colours come from the `--marketing-scan-band` /
+  `--marketing-scan-edge` tokens in `globals.css`.

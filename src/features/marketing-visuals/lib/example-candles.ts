@@ -1,6 +1,15 @@
-export type ExampleCandle = { open: number; high: number; low: number; close: number };
+export type ExampleCandle = {
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
-export function buildExampleCandles(count: number, seed: number, trendFrom = 0.55): ExampleCandle[] {
+export function buildExampleCandles(
+  count: number,
+  seed: number,
+  trendFrom = 0.55,
+): ExampleCandle[] {
   let state = seed;
   const next = () => {
     state = (state * 1103515245 + 12345) % 2147483648;
@@ -20,10 +29,15 @@ export function buildExampleCandles(count: number, seed: number, trendFrom = 0.5
   return candles;
 }
 
-export function candleScale(candles: ExampleCandle[], width: number, height: number) {
+export function candleScale(
+  candles: ExampleCandle[],
+  width: number,
+  height: number,
+) {
   const max = Math.max(...candles.map((candle) => candle.high));
   const min = Math.min(...candles.map((candle) => candle.low));
   const slot = width / candles.length;
-  const y = (price: number) => height - ((price - min) / (max - min || 1)) * height;
+  const y = (price: number) =>
+    height - ((price - min) / (max - min || 1)) * height;
   return { slot, y };
 }

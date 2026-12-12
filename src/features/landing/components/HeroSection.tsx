@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Link from "next/link";
-import { WorkspaceHeroVisual } from "@/features/marketing-visuals";
+import { PlatformChartVisual } from "@/features/marketing-visuals";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 
 const TRUST_POINTS = ["5,000+ BSE stocks", "Updated every trading day", "Free charts, no card", "Research tool, not advice"];
@@ -68,7 +68,7 @@ export function HeroSection() {
       >
         <div className="relative">
           <div className="landing-hero-visual-glow" aria-hidden="true" />
-          <WorkspaceHeroVisual className="relative" />
+          <PlatformChartVisual className="relative" />
         </div>
       </div>
     </section>
