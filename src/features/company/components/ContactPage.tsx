@@ -37,7 +37,7 @@ function mailtoHref(subject: string): string {
 
 export function ContactPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
+    <div className="flex w-full flex-col gap-10">
       <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Contact us</h1>
         <p className="text-base leading-relaxed text-muted-foreground">
@@ -51,7 +51,7 @@ export function ContactPage() {
 
       <section>
         <h2 className="text-lg font-semibold text-foreground">What can we help with?</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {TOPICS.map((topic) => (
             <li key={topic.title}>
               <a

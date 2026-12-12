@@ -65,7 +65,7 @@ function Eyebrow({ children }: { children: string }) {
 
 export function AboutPage() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 sm:gap-24">
+    <div className="flex w-full flex-col gap-20 sm:gap-24">
       <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="flex flex-col gap-4">
           <Eyebrow>About / Stock Harvesting</Eyebrow>

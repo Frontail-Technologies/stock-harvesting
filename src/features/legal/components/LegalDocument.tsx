@@ -11,13 +11,13 @@ type LegalDocumentProps = {
 
 export function LegalDocument({ content, currentPath }: LegalDocumentProps) {
   return (
-    <article className="mx-auto w-full max-w-3xl">
+    <article className="w-full">
       <header className="border-b border-border pb-6">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{content.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">Last updated: {formatMediumDate(LEGAL_LAST_UPDATED)}</p>
       </header>
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-6 flex max-w-3xl flex-col gap-3">
         {content.intro.map((paragraph) => (
           <p key={paragraph} className="text-base leading-relaxed text-foreground/90">
             {paragraph}
@@ -25,7 +25,7 @@ export function LegalDocument({ content, currentPath }: LegalDocumentProps) {
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col gap-8">
+      <div className="mt-8 flex max-w-3xl flex-col gap-8">
         {content.sections.map((section) => (
           <section key={section.heading}>
             <h2 className="text-lg font-semibold text-foreground">{section.heading}</h2>
