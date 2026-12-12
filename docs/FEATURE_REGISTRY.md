@@ -180,4 +180,16 @@ imports these components. Treat reviving either as a real feature task.
 - `src/features/company` — `AboutPage`, `ContactPage`.
 - `PublicPageShell` (`src/features/landing/components`) — navbar + footer
   wrapper for these pages. See [ROUTES.md](./ROUTES.md).
+- `src/features/marketing-visuals` — illustrations built from HTML and
+  inline SVG (no images): `VisualStage` (ruled stage that scales its
+  contents with its own width via container units), `VisualPanel`,
+  `VisualPill`, `ExampleTag`, `HarvestReviewVisual` (weekly chart with a
+  gold highlight + "This week's Harvest" list), `NoiseToShortlistVisual`
+  (tips, videos, tabs and spreadsheets joined to one weekly list) and
+  `CandleLineArt` (faint line art for CTA bands). Every visual uses
+  fictional example stocks with an "Example" tag and shows only a
+  "Qualified" pill — never screening thresholds or logic. Heading marks:
+  `.marketing-title-highlight` (gold highlighter) and
+  `.marketing-title-line` (hand-drawn gold underline, drawn on scroll) in
+  `globals.css`. Used by the About page; meant for the landing redesign.
 

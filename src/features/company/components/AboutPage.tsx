@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BellRing, CandlestickChart, LineChart, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, BarChart3, BellRing, CandlestickChart, LineChart, Share2, ShieldCheck, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { CandleLineArt, HarvestReviewVisual, NoiseToShortlistVisual } from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
 
 const CAPABILITIES = [
@@ -12,7 +13,7 @@ const CAPABILITIES = [
   {
     icon: Star,
     title: "Weekly Harvest results",
-    text: "Each week we highlight the stocks that match our screening methodology, so you start your review with a short list instead of thousands of charts.",
+    text: "Each week we highlight the stocks that match our screening methodology, so you start with a short list instead of thousands of charts.",
   },
   {
     icon: BarChart3,
@@ -27,8 +28,20 @@ const CAPABILITIES = [
   {
     icon: BellRing,
     title: "Watchlists and alerts",
-    text: "Keep the stocks you are following in watchlists and get a browser alert when a price level is reached.",
+    text: "Keep the stocks you follow in watchlists and get a browser alert when a price level is reached.",
   },
+  {
+    icon: Share2,
+    title: "Snapshot and share",
+    text: "Capture a clean image of any chart, or share a link that opens the same stock and view.",
+  },
+];
+
+const FACTS = [
+  { value: "5,000+", label: "BSE stocks covered" },
+  { value: "Weekly", label: "Harvest results" },
+  { value: "Daily", label: "Price updates" },
+  { value: "Free", label: "Charts, no account needed" },
 ];
 
 const PRINCIPLES = [
@@ -38,7 +51,7 @@ const PRINCIPLES = [
   },
   {
     title: "Honest about the data",
-    text: "Prices come from a licensed market-data provider. We say what is covered today, and what is not, instead of promising coverage we do not have.",
+    text: "Prices come from a licensed market-data provider. We say what is covered today instead of promising coverage we do not have.",
   },
   {
     title: "Your data stays yours",
@@ -48,80 +61,120 @@ const PRINCIPLES = [
 
 export function AboutPage() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-14">
-      <header className="flex flex-col gap-4">
-        <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">About Stock Harvesting</p>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-          A focused place to research Indian stocks.
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Stock Harvesting helps investors and traders cut through thousands of listed stocks: it highlights the
-          ones worth a closer look each week and lets you review each of them on a clean chart, with its history in
-          one place.
-        </p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Link href="/charts" className={cn(buttonVariants({ variant: "default" }), "gap-1.5")}>
-            Open free charts
-            <ArrowRight className="size-4" />
-          </Link>
-          <Link href="/login" className={buttonVariants({ variant: "outline" })}>
-            Create free account
-          </Link>
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 sm:gap-24">
+      <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="flex flex-col gap-4">
+          <span className="w-fit rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+            Stock research for Indian investors
+          </span>
+          <h1 className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
+            A focused place to find <span className="marketing-title-highlight">strong stocks</span>.
+          </h1>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Stock Harvesting cuts through thousands of listed stocks: every week it highlights the ones worth a closer
+            look, and lets you review each of them on a clean chart with its history in one place.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Link href="/charts" className={cn(buttonVariants({ variant: "default", size: "lg" }), "gap-1.5")}>
+              Open free charts
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link href="/login" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              Create free account
+            </Link>
+          </div>
+          <p className="text-xs text-muted-foreground">Charts are free. No card needed.</p>
         </div>
+        <HarvestReviewVisual />
       </header>
 
-      <section>
-        <h2 className="text-xl font-semibold text-foreground sm:text-2xl">What you can do</h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+        {FACTS.map((fact) => (
+          <div key={fact.label} className="flex flex-col gap-1 bg-background px-5 py-6">
+            <span className="text-2xl font-semibold tracking-tight text-brand-gold sm:text-3xl">{fact.value}</span>
+            <span className="text-sm text-muted-foreground">{fact.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            Stop scrolling <span className="marketing-title-line">5,000 charts</span>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            Tips in chat groups, &quot;top 5&quot; videos, a dozen screener tabs and a spreadsheet nobody updates.
+            Stock Harvesting replaces the noise with one weekly shortlist you can actually review.
+          </p>
+        </div>
+        <NoiseToShortlistVisual />
+      </section>
+
+      <section className="flex flex-col gap-8">
+        <h2 className="mx-auto max-w-2xl text-center text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          What Stock Harvesting gives you, <span className="marketing-title-line">stock by stock</span>
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((capability) => (
-            <li key={capability.title} className="flex gap-3 rounded-xl border border-border bg-card p-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
-                <capability.icon className="size-4.5" />
+            <li key={capability.title} className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-brand-gold/12 text-brand-gold">
+                <capability.icon className="size-5" />
               </span>
-              <span>
-                <span className="block text-sm font-semibold text-foreground">{capability.title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{capability.text}</span>
-              </span>
+              <span className="text-base font-semibold text-foreground">{capability.title}</span>
+              <span className="text-sm leading-relaxed text-muted-foreground">{capability.text}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section>
-        <h2 className="text-xl font-semibold text-foreground sm:text-2xl">Coverage today</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Stock Harvesting currently covers 5,000+ stocks listed on BSE (Bombay Stock Exchange), including BSE indices,
-          sectors and industries. Prices are end-of-day and updated every trading day. Other exchanges are planned and
-          will be listed here when they are available.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-xl font-semibold text-foreground sm:text-2xl">How we work</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            How we <span className="marketing-title-line">work</span>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            Stock Harvesting covers 5,000+ BSE stocks today, including BSE indices, sectors and industries. Prices are
+            end-of-day and updated every trading day. Other exchanges will be listed when they are available.
+          </p>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            Stock Harvesting is a research tool and does not provide investment advice. Read our{" "}
+            <Link href="/disclaimer" className="text-foreground underline underline-offset-2">
+              Disclaimer
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
           {PRINCIPLES.map((principle) => (
-            <div key={principle.title} className="rounded-xl border border-border p-4">
-              <ShieldCheck className="size-4.5 text-primary" />
-              <p className="mt-2 text-sm font-semibold text-foreground">{principle.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{principle.text}</p>
+            <div key={principle.title} className="flex gap-4 rounded-2xl border border-border p-5">
+              <ShieldCheck className="size-5 shrink-0 text-brand-gold" />
+              <div>
+                <p className="text-sm font-semibold text-foreground">{principle.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{principle.text}</p>
+              </div>
             </div>
           ))}
         </div>
-        <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-          Stock Harvesting is a research tool and does not provide investment advice. Read our{" "}
-          <Link href="/disclaimer" className="text-foreground underline underline-offset-2">
-            Disclaimer
-          </Link>
-          .
-        </p>
       </section>
 
-      <section className="rounded-xl border border-border bg-card p-6">
-        <h2 className="text-lg font-semibold text-foreground">Questions or feedback?</h2>
-        <p className="mt-1 text-sm text-muted-foreground">We read every message.</p>
-        <Link href="/contact" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-4")}>
-          Contact us
-        </Link>
+      <section className="relative isolate overflow-hidden rounded-3xl border border-brand-gold/20 bg-card px-6 py-14 text-center sm:px-12 sm:py-16">
+        <CandleLineArt className="-z-10 text-brand-gold/15" />
+        <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+          Start with a <span className="marketing-title-line">free chart</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
+          Open any BSE stock on a clean chart, no account needed. Create a free account to see the weekly Harvest
+          results.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/charts" className={cn(buttonVariants({ variant: "default", size: "lg" }), "gap-1.5")}>
+            Open free charts
+            <ArrowRight className="size-4" />
+          </Link>
+          <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            Talk to us
+          </Link>
+        </div>
       </section>
     </div>
   );
