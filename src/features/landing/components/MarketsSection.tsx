@@ -65,30 +65,30 @@ export function MarketsSection() {
           ))}
         </Reveal>
 
-        <Stagger className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-landing-border bg-landing-border lg:grid-cols-4">
+        <Stagger className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-y-10 lg:grid-cols-4">
           {FACTS.map((fact) => (
-            <StaggerItem key={fact.label} className="bg-card p-6">
-              <p className="text-3xl font-extrabold tracking-tight text-foreground">
+            <StaggerItem key={fact.label} className="text-center">
+              <p className="font-mono text-4xl font-semibold tracking-tight text-foreground tabular-nums">
                 {fact.value}
               </p>
-              <p className="mt-1 font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase">
+              <p className="mt-2 text-sm text-landing-text-muted">
                 {fact.label}
               </p>
             </StaggerItem>
           ))}
         </Stagger>
 
-        <Reveal delay={0.1} className="mt-14">
-          <h3 className="text-center text-base font-semibold text-foreground">
+        <Reveal delay={0.1} className="mt-16">
+          <h3 className="text-center font-mono text-xs tracking-[0.16em] text-landing-text-muted uppercase">
             Free charts for popular stocks
           </h3>
-          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+          <ul className="mx-auto mt-5 flex max-w-4xl flex-wrap justify-center gap-x-5 gap-y-2">
             {POPULAR_STOCKS.map((stock) => (
               <li key={stock.symbol}>
                 <Link
                   href={buildStockPageHref(stock.symbol, DEFAULT_EXCHANGE)}
                   title={stock.name}
-                  className="inline-flex rounded-lg border border-landing-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-brand-gold/60 hover:text-landing-accent-text"
+                  className="text-sm text-landing-text-body underline-offset-4 transition-colors hover:text-landing-accent-text hover:underline"
                 >
                   {stock.name}
                 </Link>

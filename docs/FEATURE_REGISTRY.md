@@ -184,17 +184,26 @@ imports these components. Treat reviving either as a real feature task.
   title given as `[before, phrase, after]`; the phrase is yellow (`.landing-mark`), and only the hero adds
   the dashed gold "price line" underline (`.landing-mark-line`, draws in on
   scroll). Centred by default, `align="left"` beside other content (Market
-  coverage). Alternate sections sit on `.landing-band` (How it works, Research
-  not tips).
-- Landing page order (`src/features/landing/LandingPage.tsx`): `HeroSection`
-  (left: headline + `HeroStockSearch`, which opens the shared
-  `GlobalStockSearchModal`, and popular-stock chips to `/charts`; right:
-  `HeroHarvestPanel` = `HarvestField` canvas — a field of dots swept by a gold
-  scan line, a few light up into an example "This week's list" — plus
-  `NextScanCountdown`, next Friday 16:00 IST, client-side), `NoiseVsListSection`,
-  `WorkflowSection`, `WorkspaceFeaturesSection`, `MarketsSection` (coverage
-  facts, exchange chips, popular-stock links to `/stocks/[exchange]/[symbol]`),
-  `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`.
+  coverage).
+- Landing page (`src/features/landing/LandingPage.tsx`) is positioned as
+  "we take the research burden off you" — the weekly standouts are one feature
+  among six, never the headline. Order: `HeroSection` (centred headline, "Open free
+  charts" + account CTA; `HeroShowcase` = a large `PlatformChartVisual` over the
+  `HarvestField` dot-field canvas, with example update notes floating around
+  it), `NoiseVsListSection`, `FeatureTabsSection` (tabs that swap a large
+  product view: charts, sectors, weekly standouts, backtest, alerts, share —
+  each with a burden → relief line),
+  `WorkflowSection` (3 steps; `UpdatesStackVisual`), `FreeVsAccountSection`,
+  `MarketsSection`, `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`
+  (full-width brand-gold banner with dark buttons and dashboard widgets
+  peeking from the bottom). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),
+  one page background (no section bands), numbers only for the real steps.
+  Landing type: headings in Archivo (`--font-archivo`, `font-stretch: 112%`)
+  via `.landing-hero-title` / `.landing-section-heading` /
+  `.landing-feature-title`; body Manrope; prices and labels IBM Plex Mono.
+  `.landing-root` re-tints the app colour tokens (`--background`, `--card`,
+  `--popover`, `--muted`, `--border`) to the landing field palette so the
+  product replicas sit on it naturally.
 - `src/features/landing/lib/market-coverage.ts` — `LANDING_COVERAGE`
   (stock count, exchanges with `live`/`soon`), `DEFAULT_EXCHANGE`,
   `POPULAR_STOCKS`. Marketing copy never names an exchange directly ("Indian
@@ -217,17 +226,16 @@ imports these components. Treat reviving either as a real feature task.
   `PlatformWeeklyChangesVisual` (Stocks In / Stocks Out This Week) and
   `PlatformWatchlistVisual` (watchlist, price alert, share link),
   `PlatformShareVisual` (a saved snapshot thumbnail plus a copied share link) and
-  `WeeklyListStackVisual` (this week's list card with sparklines, stacked on
-  earlier weeks, with a "new list" notification). Data
+  `UpdatesStackVisual` (a feed of example updates: sector strength, weekly
+  standouts, backtest ready, price alert). Data
   lives in `lib/platform-example-data.ts` and seeded candles in
   `lib/example-candles.ts` (`buildExampleCandles`), so every render is the
   same. Stocks are fictional and every visual is labelled "Example data";
   only a "Signal"/qualified marker is shown — never screening thresholds or
   logic. When a platform screen changes, update its replica. Do not copy
   layouts, copy structure or artwork from other products (including
-  VakilMaster). Used by `AboutPage` and the landing page (`FinalCtaSection` = `WeeklyListStackVisual`,
-  `WorkspaceFeaturesSection` = a bento grid with one cropped replica per
-  feature card, `WorkflowSection`). Scan-band colours come from the `--marketing-scan-band` /
+  VakilMaster). Used by `AboutPage` and the landing page (`HeroShowcase`,
+  `FeatureTabsSection`, `WorkflowSection`, `FinalCtaSection`). Scan-band colours come from the `--marketing-scan-band` /
   `--marketing-scan-edge` tokens in `globals.css`. The Performance panel in
   `PlatformChartVisual` shows its labels with blank value bars on purpose:
   marketing must not show return / hit-ratio figures (SEBI advertising rules

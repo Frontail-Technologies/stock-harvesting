@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Script from "next/script";
-import { Geist, IBM_Plex_Mono, Manrope } from "next/font/google";
+import { Archivo, Geist, IBM_Plex_Mono, Manrope } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toast";
 import { GoogleAnalyticsScript } from "@/features/analytics";
@@ -112,6 +112,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
@@ -154,7 +161,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`h-full antialiased ${geist.variable} ${ibmPlexMono.variable} ${manrope.variable}`}
+      className={`h-full antialiased ${geist.variable} ${ibmPlexMono.variable} ${manrope.variable} ${archivo.variable}`}
       suppressHydrationWarning
     >
       <head>

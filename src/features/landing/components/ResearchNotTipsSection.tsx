@@ -7,7 +7,7 @@ const PROMISES = [
   {
     icon: Ban,
     title: "No tips or calls",
-    text: "We show what qualified. We never say buy or sell.",
+    text: "We organise the data. We never say buy or sell.",
   },
   {
     icon: Scale,
@@ -17,7 +17,7 @@ const PROMISES = [
   {
     icon: ShieldCheck,
     title: "You decide",
-    text: "Every result opens on a chart for your own review.",
+    text: "Everything opens on a chart for your own review.",
   },
 ];
 
@@ -25,7 +25,7 @@ export function ResearchNotTipsSection() {
   return (
     <section
       id="trust"
-      className="landing-section landing-band relative border-y border-landing-border"
+      className="landing-section relative"
       aria-labelledby="trust-heading"
     >
       <div className="absolute inset-0 landing-container" aria-hidden="true">
@@ -40,13 +40,10 @@ export function ResearchNotTipsSection() {
           title={["Research, ", "not tips", "."]}
         />
 
-        <Stagger className="mt-12 grid gap-4 md:grid-cols-3">
+        <Stagger className="mx-auto mt-12 grid max-w-5xl gap-10 md:grid-cols-3 md:gap-12">
           {PROMISES.map((promise) => (
-            <StaggerItem
-              key={promise.title}
-              className="rounded-2xl border border-landing-border bg-card p-6"
-            >
-              <promise.icon className="size-5 text-landing-accent-text" />
+            <StaggerItem key={promise.title} className="text-center md:text-left">
+              <promise.icon className="size-5 text-landing-accent-text max-md:mx-auto" />
               <h3 className="mt-4 text-base font-semibold text-foreground">
                 {promise.title}
               </h3>

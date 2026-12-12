@@ -72,13 +72,13 @@ function SparkGrid({ highlight }: { highlight: boolean }) {
 const PANELS = [
   {
     highlight: false,
-    label: "By hand",
-    caption: "Every chart asks for the same attention.",
+    label: "Without Stock Harvesting",
+    caption: "Every chart, by hand, every week.",
   },
   {
     highlight: true,
     label: "With Stock Harvesting",
-    caption: "The few that qualified this week stand out.",
+    caption: "What changed is already sorted for you.",
   },
 ];
 
@@ -97,20 +97,15 @@ export function NoiseVsListSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="why-heading"
-          eyebrow="Why a weekly list"
+          eyebrow="The problem"
           title={["Stop opening ", "chart after chart", "."]}
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
           {PANELS.map((panel, index) => (
             <Reveal key={panel.label} delay={0.08 + index * 0.08}>
               <figure
-                className={cn(
-                  "rounded-2xl border bg-card p-5 sm:p-6",
-                  panel.highlight
-                    ? "border-brand-gold/40"
-                    : "border-landing-border",
-                )}
+                className="flex flex-col"
               >
                 <div className="text-landing-text-secondary">
                   <SparkGrid highlight={panel.highlight} />

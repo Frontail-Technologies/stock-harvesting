@@ -12,7 +12,7 @@ import { useLandingCta } from "../hooks/use-landing-cta";
 export type LandingNavLink = { label: string; href: string };
 
 const LANDING_NAV_LINKS: LandingNavLink[] = [
-  { label: "Features", href: "#workspace" },
+  { label: "Features", href: "#features" },
   { label: "How it works", href: "#workflow" },
   { label: "Stocks", href: "#stocks" },
   { label: "About", href: "/about" },
@@ -78,13 +78,13 @@ export function Navbar({
           )}
 
           <Link
-            href={cta.href}
+            href={signedIn ? cta.href : "/charts"}
             className={cn(
               "landing-btn-primary hidden h-9 items-center px-4 text-sm sm:inline-flex",
               cta.status === "loading" && "invisible",
             )}
           >
-            {cta.label}
+            {signedIn ? cta.label : "Open free charts"}
           </Link>
 
           <div className={cn("flex items-center", !signedIn && "lg:hidden")}>

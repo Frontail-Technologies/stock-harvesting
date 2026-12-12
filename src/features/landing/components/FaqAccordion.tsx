@@ -8,26 +8,26 @@ const FAQ_ITEMS = [
   {
     question: "Is this investment advice?",
     answer:
-      "No. Stock Harvesting is a research tool. It shows which stocks qualified in a weekly scan and lets you review them on a chart. It never tells you to buy or sell.",
+      "No. Stock Harvesting is a research tool. It organises market data so you can review stocks faster. It never tells you to buy or sell.",
   },
   {
     question: "Which stocks are covered?",
     answer: `${LANDING_COVERAGE.stockCount} Indian listed stocks on ${liveExchangeLabels()}, with their indices and sectors. More exchanges will be added over time.`,
   },
   {
-    question: "When does the weekly list update?",
+    question: "How often is the data updated?",
     answer:
-      "Every Friday, after the market closes. Prices on the charts update every trading day.",
+      "Prices update every trading day after the close. Sector strength, weekly standouts and backtests update every Friday after the close.",
   },
   {
     question: "Is it free?",
     answer:
-      "Charts for every covered stock are free, with no card and no sign-up. A free account opens the weekly list, watchlists and alerts.",
+      "Yes. Charts, stock pages and share links need no sign-up. A free account adds sector strength, weekly standouts, backtests, watchlists and price alerts.",
   },
   {
     question: "Does it work on my phone?",
     answer:
-      "Yes. The charts, the dashboard and the weekly list all work on phones and tablets.",
+      "Yes. Charts, the dashboard, watchlists and alerts all work on phones and tablets.",
   },
 ];
 

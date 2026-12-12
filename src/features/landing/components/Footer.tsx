@@ -7,7 +7,7 @@ const FOOTER_GROUPS = [
     label: "Product",
     links: [
       { label: "Charts", href: "/charts" },
-      { label: "Features", href: "/#workspace" },
+      { label: "Features", href: "/#features" },
       { label: "How It Works", href: "/#workflow" },
       { label: "Stocks", href: "/#stocks" },
     ],

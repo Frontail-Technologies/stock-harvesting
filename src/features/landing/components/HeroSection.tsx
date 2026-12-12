@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { HeroShowcase } from "./HeroShowcase";
+import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 import { LandingTitleText } from "./LandingSectionHeading";
-import { HeroHarvestPanel } from "./HeroHarvestPanel";
-import { HeroStockSearch } from "./HeroStockSearch";
 
 export function HeroSection() {
   return (
@@ -16,51 +18,51 @@ export function HeroSection() {
         <div className="landing-frame-line landing-frame-line-right" />
       </div>
 
-      <div className="landing-container relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-        <div>
+      <div className="landing-container relative z-10">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <p className="landing-hero-eyebrow landing-reveal">
-            Indian stocks · every Friday
+            Stock research for Indian investors
           </p>
 
           <h1
             id="hero-headline"
-            className="landing-hero-title landing-reveal mt-4 text-balance"
+            className="landing-hero-title landing-reveal mt-5 text-balance"
             style={{ "--landing-reveal-delay": "0.06s" } as CSSProperties}
           >
             <LandingTitleText
-              title={["Thousands of stocks. ", "One short list", " a week."]}
+              title={["Thousands of stocks. ", "We do the sorting", "."]}
               underline
             />
           </h1>
 
           <p
-            className="landing-reveal mt-6 max-w-lg text-base leading-relaxed text-landing-text-secondary md:text-lg"
+            className="landing-reveal mt-6 max-w-2xl text-base leading-relaxed text-landing-text-secondary md:text-lg"
             style={{ "--landing-reveal-delay": "0.12s" } as CSSProperties}
           >
-            We scan the market after every Friday close. You review the few that
-            qualify, on a free chart.
+            Charts, sector strength, weekly standouts, backtests and alerts. The
+            research work is done for you, so you only review what matters.
           </p>
 
           <div
-            className="landing-reveal mt-8"
+            className="landing-reveal mt-8 flex flex-wrap items-center justify-center gap-3"
             style={{ "--landing-reveal-delay": "0.18s" } as CSSProperties}
           >
-            <HeroStockSearch />
+            <Link
+              href="/charts"
+              className="landing-btn-primary landing-btn-lg inline-flex items-center gap-2"
+            >
+              Open free charts
+              <ArrowRight className="size-4" />
+            </Link>
+            <LandingOpenWorkspaceLink className="landing-btn-ghost landing-btn-lg inline-flex items-center" />
           </div>
-
-          <p
-            className="landing-reveal mt-8 font-mono text-[0.6875rem] tracking-[0.16em] text-landing-text-secondary uppercase"
-            style={{ "--landing-reveal-delay": "0.22s" } as CSSProperties}
-          >
-            Free charts · No card · Research, not advice
-          </p>
         </div>
 
         <div
           className="landing-reveal"
-          style={{ "--landing-reveal-delay": "0.2s" } as CSSProperties}
+          style={{ "--landing-reveal-delay": "0.24s" } as CSSProperties}
         >
-          <HeroHarvestPanel />
+          <HeroShowcase />
         </div>
       </div>
     </section>

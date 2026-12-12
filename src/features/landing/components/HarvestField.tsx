@@ -3,30 +3,40 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/utils/cn";
 
-const COLUMNS = 100;
-const ROWS = 50;
-const PICKS_PER_SWEEP = 6;
+export const FIELD_COLUMNS = 100;
+export const FIELD_ROWS = 50;
+const COLUMNS = FIELD_COLUMNS;
+const ROWS = FIELD_ROWS;
+const PICKS_PER_SWEEP = 4;
 const SWEEP_MS = 5200;
 const HOLD_MS = 2600;
 
-type Pick = { column: number; row: number };
+export type FieldPick = { column: number; row: number };
+type Pick = FieldPick;
 
-function seededPicks(seed: number): Pick[] {
+export function fieldSeed(cycle: number) {
+  return 11 + cycle * 7;
+}
+
+export function seededPicks(seed: number): Pick[] {
   let state = seed;
   const next = () => {
     state = (state * 1103515245 + 12345) % 2147483648;
     return state / 2147483648;
   };
   const picks: Pick[] = [];
-  while (picks.length < PICKS_PER_SWEEP) {
-    const column = 8 + Math.floor(next() * (COLUMNS - 16));
-    const row = 3 + Math.floor(next() * (ROWS - 6));
-    const underListCard = column > COLUMNS * 0.6 && row > ROWS * 0.38;
-    if (
-      !underListCard &&
-      picks.every((pick) => Math.abs(pick.column - column) > 6)
-    )
-      picks.push({ column, row });
+  for (
+    let attempt = 0;
+    picks.length < PICKS_PER_SWEEP && attempt < 400;
+    attempt += 1
+  ) {
+    const column = 6 + Math.floor(next() * (COLUMNS * 0.6));
+    const row = Math.floor(ROWS * 0.1) + Math.floor(next() * (ROWS * 0.72));
+    const apart = picks.every(
+      (pick) =>
+        Math.abs(pick.column - column) > 14 && Math.abs(pick.row - row) > 7,
+    );
+    if (apart) picks.push({ column, row });
   }
   return picks.sort((a, b) => a.column - b.column);
 }
@@ -44,7 +54,7 @@ export function HarvestField({
   onLitChange,
 }: {
   className?: string;
-  onLitChange?: (count: number) => void;
+  onLitChange?: (count: number, cycle: number) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const litRef = useRef(-1);
@@ -63,7 +73,7 @@ export function HarvestField({
     let visible = true;
     let cycle = 0;
     let cycleStart = performance.now();
-    let picks = seededPicks(11);
+    let picks = seededPicks(fieldSeed(0));
     let colors = readColors(canvas);
 
     const resize = () => {
@@ -77,9 +87,10 @@ export function HarvestField({
     };
 
     const reportLit = (count: number) => {
-      if (count !== litRef.current) {
-        litRef.current = count;
-        onLitChange?.(count);
+      const key = cycle * 10 + count;
+      if (key !== litRef.current) {
+        litRef.current = key;
+        onLitChange?.(count, cycle);
       }
     };
 
@@ -149,7 +160,7 @@ export function HarvestField({
       if (elapsed > SWEEP_MS + HOLD_MS) {
         cycle += 1;
         cycleStart = now;
-        picks = seededPicks(11 + cycle * 7);
+        picks = seededPicks(fieldSeed(cycle));
         colors = readColors(canvas);
         draw(0);
         return;

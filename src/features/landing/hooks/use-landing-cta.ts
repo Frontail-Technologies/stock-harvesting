@@ -14,12 +14,12 @@ export function useLandingCta(): LandingCta {
   const status = useSessionStore((state) => state.status);
 
   if (status === "authenticated") {
-    return { status: "authenticated", href: "/dashboard", label: "Open Dashboard" };
+    return { status: "authenticated", href: "/dashboard", label: "Open dashboard" };
   }
 
   if (status === "unknown") {
-    return { status: "loading", href: "/login", label: "Open Charts" };
+    return { status: "loading", href: "/login", label: "Create free account" };
   }
 
-  return { status: "unauthenticated", href: "/login", label: "Open Charts" };
+  return { status: "unauthenticated", href: "/login", label: "Create free account" };
 }

@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { WeeklyListStackVisual } from "@/features/marketing-visuals";
+import { ArrowRight } from "lucide-react";
+import { PlatformWidgetsVisual } from "@/features/marketing-visuals";
+import { LANDING_COVERAGE } from "../lib/market-coverage";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 import { Reveal } from "./Reveal";
-import { LANDING_COVERAGE } from "../lib/market-coverage";
-
-const CTA_POINTS = [
-  `${LANDING_COVERAGE.stockCount} Indian stocks`,
-  "Free charts, no card",
-  "New list every Friday",
-];
 
 export function FinalCtaSection() {
   return (
@@ -18,64 +12,46 @@ export function FinalCtaSection() {
       className="landing-section relative"
       aria-labelledby="cta-heading"
     >
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
-
       <div className="landing-container relative">
-        <Reveal className="relative overflow-hidden rounded-2xl border border-brand-gold/30 bg-card">
+        <Reveal className="relative overflow-hidden rounded-3xl bg-brand-gold px-6 pt-14 text-brand-charcoal sm:px-12 md:pt-20">
           <div
-            className="pointer-events-none absolute -top-32 -left-24 size-[28rem] rounded-full bg-brand-gold/15 blur-3xl"
+            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgb(20_20_20/0.22)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
             aria-hidden="true"
           />
-          <div
-            className="landing-hero-dot-grid pointer-events-none absolute inset-0 opacity-60"
-            aria-hidden="true"
-          />
-
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
-            <div className="px-6 pt-10 sm:px-10 lg:py-16 lg:pr-0 lg:pl-14">
-              <p className="landing-eyebrow">Start now</p>
-              <h2
-                id="cta-heading"
-                className="landing-section-heading mt-4 text-balance"
+          <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+            <h2 id="cta-heading" className="landing-hero-title text-balance"
+              style={{ color: "var(--brand-charcoal)" }}>
+              Let the market{" "}
+              <span className="underline decoration-brand-charcoal/40 decoration-dashed decoration-[0.08em] underline-offset-[0.18em]">
+                come to you
+              </span>
+              .
+            </h2>
+            <p className="mt-5 max-w-lg text-base font-medium text-brand-charcoal/75 md:text-lg">
+              {LANDING_COVERAGE.stockCount} Indian stocks, sorted and kept up to
+              date. Start with a free chart.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/charts"
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-charcoal px-6 text-sm font-bold text-brand-gold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-gold focus-visible:outline-none"
               >
-                This week&rsquo;s list is{" "}
-                <span className="landing-mark">already out</span>.
-              </h2>
-              <p className="mt-4 max-w-md text-base text-landing-text-secondary">
-                Open any stock on the chart, free. Sign up when you want the
-                weekly list.
-              </p>
-
-              <ul className="mt-6 flex flex-col gap-2.5">
-                {CTA_POINTS.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-center gap-2.5 text-sm text-foreground"
-                  >
-                    <span className="flex size-5 items-center justify-center rounded-full bg-brand-gold/20 text-landing-accent-text">
-                      <Check className="size-3" />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <LandingOpenWorkspaceLink />
-                <Link
-                  href="/login"
-                  className="landing-btn-ghost landing-btn-lg inline-flex items-center"
-                >
-                  Create free account
-                </Link>
-              </div>
+                Open free charts
+                <ArrowRight className="size-4" />
+              </Link>
+              <LandingOpenWorkspaceLink className="inline-flex h-12 items-center rounded-lg border-2 border-brand-charcoal/80 px-6 text-sm font-bold text-brand-charcoal transition-colors hover:bg-brand-charcoal/10 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:outline-none" />
             </div>
+          </div>
 
-            <div className="flex justify-center px-6 pt-6 pb-14 sm:px-10 lg:py-16 lg:pr-14 lg:pl-0">
-              <WeeklyListStackVisual className="w-full max-w-md" />
+          <div
+            className="relative mx-auto mt-12 max-w-4xl translate-y-6 md:mt-16"
+            aria-hidden="true"
+          >
+            <div className="dark rounded-t-2xl border border-b-0 border-black/20 bg-[#11140f] p-4 shadow-2xl">
+              <PlatformWidgetsVisual
+                count={4}
+                className="sm:grid-cols-2 lg:grid-cols-4"
+              />
             </div>
           </div>
         </Reveal>

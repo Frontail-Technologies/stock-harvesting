@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import {
-  PlatformChartVisual,
-  PlatformHarvestTableVisual,
-  PlatformSegmentVisual,
-  PlatformWatchlistVisual,
-} from "@/features/marketing-visuals";
+import { PlatformSegmentVisual, PlatformWatchlistVisual, UpdatesStackVisual } from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
 import { LandingSectionHeading } from "./LandingSectionHeading";
 
@@ -17,33 +12,21 @@ const STEPS: Array<{
   visual: ComponentType<{ className?: string }>;
 }> = [
   {
-    label: "Pick",
-    title: "Pick a segment",
-    text: "An index, a sector, or the whole market.",
+    label: "Choose",
+    title: "Search a stock or pick a segment",
+    text: "One stock, an index, a sector, or the whole market.",
     visual: PlatformSegmentVisual,
   },
   {
-    label: "Screen",
-    title: "See this week's list",
-    text: "After each weekly close, only the stocks that qualified.",
-    visual: function ScreenStepVisual({ className }: { className?: string }) {
-      return (
-        <PlatformHarvestTableVisual rows={4} compact className={className} />
-      );
-    },
+    label: "We update",
+    title: "We keep it up to date",
+    text: "Prices every trading day. Sector strength, standouts and backtests every week.",
+    visual: UpdatesStackVisual,
   },
   {
-    label: "Review",
-    title: "Review on the chart",
-    text: "Qualifying weeks highlighted, backtest beside it.",
-    visual: function ReviewStepVisual({ className }: { className?: string }) {
-      return <PlatformChartVisual compact className={className} />;
-    },
-  },
-  {
-    label: "Track",
-    title: "Track what matters",
-    text: "Watchlist, price alerts and a shareable chart link.",
+    label: "You review",
+    title: "You review and get alerted",
+    text: "Open anything on a chart, and get a ping when a price level is crossed.",
     visual: PlatformWatchlistVisual,
   },
 ];
@@ -74,7 +57,7 @@ export function WorkflowSection() {
   return (
     <section
       id="workflow"
-      className="landing-section landing-band relative border-y border-landing-border"
+      className="landing-section relative"
       aria-labelledby="workflow-heading"
     >
       <div className="absolute inset-0 landing-container" aria-hidden="true">
@@ -86,7 +69,7 @@ export function WorkflowSection() {
         <LandingSectionHeading
           id="workflow-heading"
           eyebrow="How it works"
-          title={["From a segment to a chart, ", "in four steps", "."]}
+          title={["Three steps, ", "no busywork", "."]}
         />
 
         <div className="mt-12 grid gap-12 lg:mt-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
@@ -127,7 +110,7 @@ export function WorkflowSection() {
                       </p>
                       <h3
                         className={cn(
-                          "text-2xl font-semibold transition-colors duration-300 lg:text-3xl",
+                          "landing-feature-title transition-colors duration-300 lg:text-3xl",
                           isActive
                             ? "text-foreground"
                             : "lg:text-foreground/35",
@@ -146,7 +129,9 @@ export function WorkflowSection() {
                         {step.text}
                       </p>
                     </div>
-                    <step.visual className="lg:hidden" />
+                    <div className="landing-unframed lg:hidden">
+                      <step.visual />
+                    </div>
                   </li>
                 );
               })}
@@ -166,7 +151,9 @@ export function WorkflowSection() {
                       : "pointer-events-none translate-y-4 opacity-0",
                   )}
                 >
-                  <step.visual className="w-full" />
+                  <div className="landing-unframed w-full">
+                    <step.visual className="w-full" />
+                  </div>
                 </div>
               ))}
               <div

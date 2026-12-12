@@ -142,9 +142,9 @@
      pattern as every other token above - dark values here match the
      page's original hardcoded charcoal palette exactly (zero visual
      change in dark mode), light values are the new warm-light palette. */
-  --landing-bg: #fbfaf6;
-  --landing-fg-rgb: 23 24 22;
-  --landing-shadow: rgb(23 24 22 / 0.14);
+  --landing-bg: #f6f7f2;
+  --landing-fg-rgb: 20 23 18;
+  --landing-shadow: rgb(20 23 18 / 0.14);
 
   /* Text/border/grid contrast tiers - independently tuned per theme, not
      a mirrored opacity. The original light-mode pass reused each dark
@@ -383,8 +383,8 @@
   --scrollbar-track: rgba(255, 255, 255, 0.04);
   --scrollbar-thumb: rgba(245, 184, 0, 0.32);
   --scrollbar-thumb-hover: rgba(245, 184, 0, 0.55);
-  --landing-bg: #141414;
-  --landing-fg-rgb: 255 255 255;
+  --landing-bg: #11140f;
+  --landing-fg-rgb: 236 238 230;
   --landing-shadow: rgb(0 0 0 / 0.3);
   /* Unchanged from the original per-rule dark literals (see :root above
      for the light-mode reasoning) - dark landing must not visually move.
@@ -589,6 +589,26 @@ html.lenis body {
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-manrope), var(--font-sans);
+  --background: #f6f7f2;
+  --card: #fbfcf8;
+  --popover: #fbfcf8;
+  --muted: #e9ebe3;
+  --border: rgb(20 23 18 / 0.12);
+  --input: rgb(20 23 18 / 0.16);
+}
+.dark .landing-root {
+  --background: #11140f;
+  --card: #171b14;
+  --popover: #1b1f18;
+  --muted: #22271e;
+  --border: rgb(236 238 230 / 0.1);
+  --input: rgb(236 238 230 / 0.14);
+}
+
+.landing-hero-title,
+.landing-section-heading {
+  font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
+  font-stretch: 112%;
 }
 
 .landing-container {
@@ -629,12 +649,59 @@ html.lenis body {
   color: var(--landing-text-muted);
 }
 
+.landing-float-note {
+  animation: landing-note-in 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--landing-note-delay, 0.5s);
+}
+@keyframes landing-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-float-note {
+    animation: none;
+  }
+}
+
+.landing-tab-swap {
+  animation: landing-tab-swap 0.35s ease-out both;
+}
+@keyframes landing-tab-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-tab-swap {
+    animation: none;
+  }
+}
+
+.landing-feature-title {
+  font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
+  font-stretch: 112%;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: rgb(var(--landing-fg-rgb));
+}
+
+.landing-unframed > [role="img"] {
+  border-color: transparent;
+  box-shadow: none;
+  background-color: transparent;
+}
+
 .landing-section-heading {
   font-size: clamp(1.875rem, 3.2vw, 2.375rem);
-  font-weight: 800;
+  font-weight: 700;
   color: rgb(var(--landing-fg-rgb));
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .landing-section-subheading {
@@ -674,9 +741,6 @@ html.lenis body {
   }
 }
 
-.landing-band {
-  background-color: color-mix(in oklab, var(--landing-bg) 93%, rgb(var(--landing-fg-rgb)));
-}
 
 .landing-eyebrow {
   display: inline-flex;
@@ -1088,7 +1152,7 @@ html.lenis body {
 
 .landing-hero-title {
   font-size: clamp(2.375rem, 5.5vw, 3rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: rgb(var(--landing-fg-rgb));

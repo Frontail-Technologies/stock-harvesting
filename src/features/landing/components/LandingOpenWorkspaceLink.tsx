@@ -18,7 +18,6 @@ export function LandingOpenWorkspaceLink({ id, className }: LandingOpenWorkspace
       className={className ?? "landing-btn-primary landing-btn-lg gap-2 inline-flex items-center"}
     >
       {cta.label}
-      <span aria-hidden="true">-&gt;</span>
     </Link>
   );
 }

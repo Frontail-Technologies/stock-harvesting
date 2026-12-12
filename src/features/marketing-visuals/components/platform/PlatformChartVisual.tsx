@@ -395,7 +395,7 @@ export function PlatformChartVisual({
             )}
           </div>
 
-          <div className="absolute top-1/2 left-3 w-42 -translate-y-1/2 rounded-md border border-border/60 bg-popover/80 backdrop-blur-sm">
+          <div className="absolute top-1/2 left-3 hidden w-42 sm:block -translate-y-1/2 rounded-md border border-border/60 bg-popover/80 backdrop-blur-sm">
             <div className="flex items-center justify-between px-2 py-1">
               <span className="font-mono text-[0.5625rem] font-semibold tracking-widest text-muted-foreground uppercase">
                 Performance

@@ -49,4 +49,3 @@ export const POPULAR_STOCKS: Array<{ symbol: string; name: string }> = [
   { symbol: "ADANIPORTS", name: "Adani Ports" },
 ];
 
-export const HERO_STOCK_CHIPS = POPULAR_STOCKS.slice(0, 5);
