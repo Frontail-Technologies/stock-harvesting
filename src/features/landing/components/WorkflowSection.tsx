@@ -85,7 +85,7 @@ export function WorkflowSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="workflow-heading"
-          eyebrow="02 / How it works"
+          eyebrow="How it works"
           title={["From a segment to a chart, ", "in four steps", "."]}
         />
 

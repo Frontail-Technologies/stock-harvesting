@@ -36,7 +36,7 @@ export function ResearchNotTipsSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="trust-heading"
-          eyebrow="05 / Our line"
+          eyebrow="Our line"
           title={["Research, ", "not tips", "."]}
         />
 

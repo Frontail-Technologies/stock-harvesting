@@ -88,7 +88,7 @@ export function WorkspaceFeaturesSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="workspace-heading"
-          eyebrow="03 / The workspace"
+          eyebrow="The workspace"
           title={["Everything for a stock review, ", "in one place", "."]}
         />
 

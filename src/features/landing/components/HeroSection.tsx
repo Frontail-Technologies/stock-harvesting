@@ -29,6 +29,7 @@ export function HeroSection() {
           >
             <LandingTitleText
               title={["Thousands of stocks. ", "One short list", " a week."]}
+              underline
             />
           </h1>
 

@@ -9,13 +9,15 @@ export type LandingTitle = readonly [
 
 export function LandingTitleText({
   title: [before, phrase, after],
+  underline = false,
 }: {
   title: LandingTitle;
+  underline?: boolean;
 }) {
   return (
     <>
       {before}
-      <span className="landing-mark">{phrase}</span>
+      <span className={cn("landing-mark", underline && "landing-mark-line")}>{phrase}</span>
       {after}
     </>
   );

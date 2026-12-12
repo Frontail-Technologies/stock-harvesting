@@ -97,7 +97,7 @@ export function NoiseVsListSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="why-heading"
-          eyebrow="01 / Why a weekly list"
+          eyebrow="Why a weekly list"
           title={["Stop opening ", "chart after chart", "."]}
         />
 

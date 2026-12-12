@@ -31,7 +31,7 @@ export function MarketsSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="stocks-heading"
-          eyebrow="04 / Coverage"
+          eyebrow="Coverage"
           title={["Built for ", "Indian markets", "."]}
         />
 

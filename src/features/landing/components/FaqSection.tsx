@@ -17,7 +17,7 @@ export function FaqSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="faq-heading"
-          eyebrow="06 / FAQ"
+          eyebrow="FAQ"
           title={["Questions ", "before you start", "?"]}
         />
 

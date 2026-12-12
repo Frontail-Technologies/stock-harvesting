@@ -645,6 +645,8 @@ html.lenis body {
 
 .landing-mark {
   color: var(--landing-accent-heading);
+}
+.landing-mark-line {
   padding-bottom: 0.1em;
   background-image: repeating-linear-gradient(
     to right,
@@ -659,7 +661,7 @@ html.lenis body {
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .landing-mark {
+    .landing-mark-line {
       animation: landing-mark-draw linear both;
       animation-timeline: view();
       animation-range: entry 70% cover 30%;
