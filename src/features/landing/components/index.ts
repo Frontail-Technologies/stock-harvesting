@@ -2,7 +2,9 @@ import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { WorkspaceFeaturesSection } from "./WorkspaceFeaturesSection";
 import { WorkflowSection } from "./WorkflowSection";
-import { MarketCoverageSection } from "./MarketCoverageSection";
+import { NoiseVsListSection } from "./NoiseVsListSection";
+import { MarketsSection } from "./MarketsSection";
+import { ResearchNotTipsSection } from "./ResearchNotTipsSection";
 import { FaqSection } from "./FaqSection";
 import { FinalCtaSection } from "./FinalCtaSection";
 import { Footer } from "./Footer";
@@ -13,7 +15,9 @@ export {
   HeroSection,
   WorkspaceFeaturesSection,
   WorkflowSection,
-  MarketCoverageSection,
+  NoiseVsListSection,
+  MarketsSection,
+  ResearchNotTipsSection,
   FaqSection,
   FinalCtaSection,
   Footer,

@@ -19,7 +19,7 @@ const STEPS: Array<{
   {
     label: "Pick",
     title: "Pick a segment",
-    text: "BSE 500, a sector, an index or the whole exchange.",
+    text: "An index, a sector, or the whole market.",
     visual: PlatformSegmentVisual,
   },
   {

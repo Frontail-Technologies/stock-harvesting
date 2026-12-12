@@ -2,37 +2,32 @@
 
 import { useState } from "react";
 import { cn } from "@/utils/cn";
+import { LANDING_COVERAGE, liveExchangeLabels } from "../lib/market-coverage";
 
 const FAQ_ITEMS = [
   {
-    question: "Is Stock Harvesting a trading platform?",
+    question: "Is this investment advice?",
     answer:
-      "No. Stock Harvesting is a stock analysis and chart-review workspace. It helps you surface and inspect market behaviour, but it does not place trades on your behalf.",
+      "No. Stock Harvesting is a research tool. It shows which stocks qualified in a weekly scan and lets you review them on a chart. It never tells you to buy or sell.",
   },
   {
-    question: "What does Stock Harvesting surface?",
-    answer:
-      "Stock Harvesting uses a proprietary analysis methodology to identify relevant market behaviour and display the result directly in chart context.",
+    question: "Which stocks are covered?",
+    answer: `${LANDING_COVERAGE.stockCount} Indian listed stocks on ${liveExchangeLabels()}, with their indices and sectors. More exchanges will be added over time.`,
   },
   {
-    question: "Can I review different historical ranges?",
+    question: "When does the weekly list update?",
     answer:
-      "Yes. The workspace includes historical range controls so you can review the same stock across different periods without leaving the workspace.",
+      "Every Friday, after the market closes. Prices on the charts update every trading day.",
   },
   {
-    question: "Which markets does Stock Harvesting support?",
+    question: "Is it free?",
     answer:
-      "Stock Harvesting currently covers BSE, with broader exchange support planned over time.",
+      "Charts for every covered stock are free, with no card and no sign-up. A free account opens the weekly list, watchlists and alerts.",
   },
   {
-    question: "Can I use Stock Harvesting on smaller screens?",
+    question: "Does it work on my phone?",
     answer:
-      "The workspace is designed to remain usable across screen sizes, with controls adapting to available space.",
-  },
-  {
-    question: "Does Stock Harvesting guarantee profitable trades?",
-    answer:
-      "No. Stock Harvesting is a research and chart-review tool. Analysis results and historical context should be used as part of your own analysis and do not guarantee future market performance.",
+      "Yes. The charts, the dashboard and the weekly list all work on phones and tablets.",
   },
 ];
 
@@ -61,7 +56,9 @@ function FaqItem({
         </span>
       </button>
 
-      <div className={cn("landing-faq-answer", open && "landing-faq-answer-open")}>
+      <div
+        className={cn("landing-faq-answer", open && "landing-faq-answer-open")}
+      >
         <p className="landing-faq-answer-inner">{answer}</p>
       </div>
     </div>

@@ -9,7 +9,7 @@ const FOOTER_GROUPS = [
       { label: "Charts", href: "/charts" },
       { label: "Features", href: "/#workspace" },
       { label: "How It Works", href: "/#workflow" },
-      { label: "Markets", href: "/#markets" },
+      { label: "Stocks", href: "/#stocks" },
     ],
   },
   { label: "Company", links: COMPANY_LINKS },
@@ -61,9 +61,13 @@ export function Footer() {
         </div>
 
         <p className="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-          Stock Harvesting is a research tool and does not provide investment advice. Market data may be delayed.
-          Investing in securities involves risk. See the{" "}
-          <Link href="/disclaimer" className="underline underline-offset-2 hover:text-foreground">
+          Stock Harvesting is a research tool and does not provide investment
+          advice. Market data may be delayed. Investing in securities involves
+          risk. See the{" "}
+          <Link
+            href="/disclaimer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
             Disclaimer
           </Link>
           .

@@ -410,14 +410,9 @@ export function PlatformChartVisual({
                 >
                   <span className="text-muted-foreground">{row.label}</span>
                   <span
-                    className={cn(
-                      "font-semibold",
-                      row.tone === "positive" && "text-brand-green",
-                      row.tone === "negative" && "text-brand-red",
-                    )}
-                  >
-                    {row.value}
-                  </span>
+                    aria-hidden="true"
+                    className="h-1.5 w-8 self-center rounded-full bg-muted-foreground/25"
+                  />
                 </div>
               ))}
               {!compact && <div className="my-0.5 h-px bg-border/60" />}
@@ -429,15 +424,9 @@ export function PlatformChartVisual({
                   >
                     <span className="text-muted-foreground">{row.label}</span>
                     <span
-                      className={cn(
-                        "font-semibold",
-                        row.tone === "positive"
-                          ? "text-brand-green"
-                          : "text-brand-red",
-                      )}
-                    >
-                      {row.value}
-                    </span>
+                      aria-hidden="true"
+                      className="h-1.5 w-8 self-center rounded-full bg-muted-foreground/25"
+                    />
                   </div>
                 ))}
             </div>

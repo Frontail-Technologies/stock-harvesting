@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LandingPage } from "@/features/landing";
 import { SITE_NAME, absoluteUrl, getSiteUrl } from "@/utils/seo";
 
-const LANDING_TITLE = "Stock Charting & Review Workspace";
+const LANDING_TITLE = "Weekly Stock Screening & Free Charts for Indian Stocks";
 const LANDING_DESCRIPTION =
-  "Stock Harvesting helps investors surface relevant market behaviour, review stocks in a focused chart workspace, save insights, and explore markets across global exchanges.";
+  "Stock Harvesting scans thousands of Indian stocks after every Friday close and gives you one short list to review, with free charts for every stock. Research tool, not investment advice.";
 // Brand first: the root layout's `title.template` only applies to child segments, so
 // without `absolute` the home page's <title> had no brand name in it at all.
 const SOCIAL_TITLE = `${SITE_NAME} | ${LANDING_TITLE}`;

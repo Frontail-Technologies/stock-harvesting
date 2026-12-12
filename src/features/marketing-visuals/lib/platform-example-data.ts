@@ -122,17 +122,14 @@ export const HARVEST_EXAMPLE_ROWS: HarvestExampleRow[] = [
 
 export const PERFORMANCE_EXAMPLE = {
   primary: [
-    { label: "Hit Ratio", value: "62.5%" },
-    { label: "Total Return", value: "+48.2%", tone: "positive" as const },
-    { label: "Max Drawdown", value: "-9.4%", tone: "negative" as const },
-    { label: "Profit Factor", value: "2.31" },
-    { label: "Signals", value: "16" },
-    { label: "Avg Holding", value: "34D" },
-  ],
-  secondary: [
-    { label: "Largest Winner", value: "+21.6%", tone: "positive" as const },
-    { label: "Largest Loser", value: "-6.8%", tone: "negative" as const },
-  ],
+    "Hit Ratio",
+    "Total Return",
+    "Max Drawdown",
+    "Profit Factor",
+    "Signals",
+    "Avg Holding",
+  ].map((label) => ({ label })),
+  secondary: ["Largest Winner", "Largest Loser"].map((label) => ({ label })),
 };
 
 export const WATCHLIST_EXAMPLE = [

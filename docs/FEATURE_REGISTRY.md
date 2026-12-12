@@ -183,7 +183,22 @@ imports these components. Treat reviving either as a real feature task.
   title given as `[before, phrase, after]`, where the one phrase is marked with
   `.landing-mark` (yellow text over a dashed gold "price line" that draws in on
   scroll). Centred by default, `align="left"` beside other content (Market
-  coverage). Alternate sections sit on `.landing-band` (How it works, FAQ).
+  coverage). Alternate sections sit on `.landing-band` (How it works, Research
+  not tips).
+- Landing page order (`src/features/landing/LandingPage.tsx`): `HeroSection`
+  (left: headline + `HeroStockSearch`, which opens the shared
+  `GlobalStockSearchModal`, and popular-stock chips to `/charts`; right:
+  `HeroHarvestPanel` = `HarvestField` canvas — a field of dots swept by a gold
+  scan line, a few light up into an example "This week's list" — plus
+  `NextScanCountdown`, next Friday 16:00 IST, client-side), `NoiseVsListSection`,
+  `WorkflowSection`, `WorkspaceFeaturesSection`, `MarketsSection` (coverage
+  facts, exchange chips, popular-stock links to `/stocks/[exchange]/[symbol]`),
+  `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`.
+- `src/features/landing/lib/market-coverage.ts` — `LANDING_COVERAGE`
+  (stock count, exchanges with `live`/`soon`), `DEFAULT_EXCHANGE`,
+  `POPULAR_STOCKS`. Marketing copy never names an exchange directly ("Indian
+  stocks"); anything that needs one reads it from here, so adding an exchange
+  is a one-line change. Used by the landing page and `AboutPage`.
 - `PublicPageShell` (`src/features/landing/components`) — navbar + footer
   wrapper for these pages. See [ROUTES.md](./ROUTES.md).
 - `src/features/marketing-visuals` — marketing illustrations that are
@@ -212,6 +227,7 @@ imports these components. Treat reviving either as a real feature task.
   VakilMaster). Used by `AboutPage` and the landing page (`FinalCtaSection` = `WeeklyListStackVisual`,
   `WorkspaceFeaturesSection` = a bento grid with one cropped replica per
   feature card, `WorkflowSection`). Scan-band colours come from the `--marketing-scan-band` /
-  `--marketing-scan-edge` tokens in `globals.css`. The landing hero keeps
-  the dotted world map (`HeroWorldMap` / `HeroWorldMapMobile` on
-  `components/ui/dotted-map`, dots coloured by `--landing-map-dot`).
+  `--marketing-scan-edge` tokens in `globals.css`. The Performance panel in
+  `PlatformChartVisual` shows its labels with blank value bars on purpose:
+  marketing must not show return / hit-ratio figures (SEBI advertising rules
+  on past performance).

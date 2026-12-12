@@ -14,6 +14,7 @@ export type LandingNavLink = { label: string; href: string };
 const LANDING_NAV_LINKS: LandingNavLink[] = [
   { label: "Features", href: "#workspace" },
   { label: "How it works", href: "#workflow" },
+  { label: "Stocks", href: "#stocks" },
   { label: "About", href: "/about" },
 ];
 
@@ -22,7 +23,10 @@ type NavbarProps = {
   sticky?: boolean;
 };
 
-export function Navbar({ links = LANDING_NAV_LINKS, sticky = false }: NavbarProps) {
+export function Navbar({
+  links = LANDING_NAV_LINKS,
+  sticky = false,
+}: NavbarProps) {
   const cta = useLandingCta();
   const signedIn = cta.status === "authenticated";
 
@@ -38,7 +42,10 @@ export function Navbar({ links = LANDING_NAV_LINKS, sticky = false }: NavbarProp
           <BrandLogo size="sm" textClassName="text-lg" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          aria-label="Main navigation"
+        >
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="landing-nav-link">
               {link.label}
@@ -54,12 +61,17 @@ export function Navbar({ links = LANDING_NAV_LINKS, sticky = false }: NavbarProp
             <GlobalSearchMobileSheet className="rounded-md border border-landing-border" />
           </div>
 
-          {!signedIn && <ThemeToggle className="hidden border-landing-border lg:inline-flex" />}
+          {!signedIn && (
+            <ThemeToggle className="hidden border-landing-border lg:inline-flex" />
+          )}
 
           {!signedIn && (
             <Link
               href="/login"
-              className={cn("landing-nav-link hidden sm:inline-flex", cta.status === "loading" && "invisible")}
+              className={cn(
+                "landing-nav-link hidden sm:inline-flex",
+                cta.status === "loading" && "invisible",
+              )}
             >
               Log in
             </Link>
@@ -76,7 +88,10 @@ export function Navbar({ links = LANDING_NAV_LINKS, sticky = false }: NavbarProp
           </Link>
 
           <div className={cn("flex items-center", !signedIn && "lg:hidden")}>
-            <AccountMenu className="border border-landing-border" extraLinks={signedIn ? undefined : links} />
+            <AccountMenu
+              className="border border-landing-border"
+              extraLinks={signedIn ? undefined : links}
+            />
           </div>
         </div>
       </div>

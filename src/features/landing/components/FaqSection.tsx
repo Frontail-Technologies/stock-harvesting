@@ -6,7 +6,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="landing-section landing-band relative overflow-hidden border-y border-landing-border"
+      className="landing-section relative overflow-hidden"
       aria-labelledby="faq-heading"
     >
       <div className="absolute inset-0 landing-container" aria-hidden="true">
@@ -17,7 +17,7 @@ export function FaqSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="faq-heading"
-          eyebrow="04 / FAQ"
+          eyebrow="06 / FAQ"
           title={["Questions ", "before you start", "?"]}
         />
 

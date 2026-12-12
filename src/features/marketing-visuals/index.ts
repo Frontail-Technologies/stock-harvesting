@@ -9,3 +9,4 @@ export {
 } from "./components/platform/PlatformBacktestVisual";
 export { PlatformShareVisual } from "./components/platform/PlatformShareVisual";
 export { WeeklyListStackVisual } from "./components/platform/WeeklyListStackVisual";
+export { HARVEST_EXAMPLE_ROWS } from "./lib/platform-example-data";

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, BellRing, CandlestickChart, LineChart, Share2, ShieldCheck, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PlatformChartVisual, PlatformHarvestTableVisual } from "@/features/marketing-visuals";
+import { LANDING_COVERAGE, liveExchangeLabels } from "@/features/landing/lib/market-coverage";
 import { cn } from "@/utils/cn";
 
 const CAPABILITIES = [
   {
     icon: CandlestickChart,
     title: "Free charts",
-    text: "Daily, weekly and monthly charts for BSE stocks, with drawing tools, snapshots and sharing. No account needed.",
+    text: "Daily, weekly and monthly charts for Indian stocks, with drawing tools, snapshots and sharing. No account needed.",
   },
   {
     icon: Star,
@@ -23,7 +24,7 @@ const CAPABILITIES = [
   {
     icon: LineChart,
     title: "Segments and sectors",
-    text: "Review BSE indices, sectors and industries side by side and move straight into any stock's chart.",
+    text: "Review indices, sectors and industries side by side and move straight into any stock's chart.",
   },
   {
     icon: BellRing,
@@ -38,7 +39,7 @@ const CAPABILITIES = [
 ];
 
 const FACTS = [
-  { value: "5,000+", label: "BSE stocks covered" },
+  { value: LANDING_COVERAGE.stockCount, label: "Indian stocks covered" },
   { value: "Weekly", label: "Harvest results" },
   { value: "Daily", label: "Price updates" },
   { value: "Free", label: "Charts, no account needed" },
@@ -73,7 +74,7 @@ export function AboutPage() {
             Thousands of stocks. <span className="text-landing-accent-heading">One short list a week.</span>
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Stock Harvesting screens BSE-listed stocks every week, highlights the ones worth a closer look, and lets
+            Stock Harvesting screens Indian listed stocks every week, highlights the ones worth a closer look, and lets
             you review each of them on a clean chart with its history in one place.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -107,7 +108,7 @@ export function AboutPage() {
             From 5,000+ stocks to <span className="text-landing-accent-heading">the few worth a look</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Every week the whole BSE universe goes through the same screening. Most stocks drop out; the ones that
+            Every week the whole market goes through the same screening. Most stocks drop out; the ones that
             stand out land on a short list you can open straight on a chart.
           </p>
         </div>
@@ -139,7 +140,7 @@ export function AboutPage() {
             Research, <span className="text-landing-accent-heading">not tips</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Stock Harvesting covers 5,000+ BSE stocks today, including BSE indices, sectors and industries. Prices are
+            Stock Harvesting covers {LANDING_COVERAGE.stockCount} Indian stocks on {liveExchangeLabels()} today, including their indices, sectors and industries. Prices are
             end-of-day and updated every trading day. Other exchanges will be listed when they are available.
           </p>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
@@ -171,7 +172,7 @@ export function AboutPage() {
         </span>
         <Eyebrow>Start here</Eyebrow>
         <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-          Open any BSE stock on a free chart
+          Open any stock on a free chart
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
           No account needed for charts. Create a free account to see the weekly Harvest results.

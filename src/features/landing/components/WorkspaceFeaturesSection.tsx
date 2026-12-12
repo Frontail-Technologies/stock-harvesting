@@ -32,7 +32,7 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     title: "Free charts",
-    text: "Every BSE stock, daily to monthly. No sign-up.",
+    text: "Every covered stock, daily to monthly. No sign-up.",
     icon: CandlestickChart,
     free: true,
     wide: true,
@@ -88,7 +88,7 @@ export function WorkspaceFeaturesSection() {
       <div className="landing-container relative">
         <LandingSectionHeading
           id="workspace-heading"
-          eyebrow="01 / The workspace"
+          eyebrow="03 / The workspace"
           title={["Everything for a stock review, ", "in one place", "."]}
         />
 

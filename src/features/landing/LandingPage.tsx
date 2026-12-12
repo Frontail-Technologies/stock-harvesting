@@ -4,7 +4,9 @@ import {
   HeroSection,
   WorkspaceFeaturesSection,
   WorkflowSection,
-  MarketCoverageSection,
+  NoiseVsListSection,
+  MarketsSection,
+  ResearchNotTipsSection,
   FaqSection,
   FinalCtaSection,
   Footer,
@@ -19,11 +21,13 @@ export function LandingPage() {
       <AdsenseScript placementKeys={["landing_primary", "landing_secondary"]} />
       <main>
         <HeroSection />
-        <WorkspaceFeaturesSection />
-        <AdPlacement placementKey="landing_primary" variant="landing" />
+        <NoiseVsListSection />
         <WorkflowSection />
-        <MarketCoverageSection />
+        <AdPlacement placementKey="landing_primary" variant="landing" />
+        <WorkspaceFeaturesSection />
+        <MarketsSection />
         <AdPlacement placementKey="landing_secondary" variant="landing" />
+        <ResearchNotTipsSection />
         <FaqSection />
         <FinalCtaSection />
       </main>

@@ -17,7 +17,7 @@ type RouteParams = { exchange: string; symbol: string };
 const STOCK_DETAIL_NAV_LINKS = [
   { label: "Charts", href: "/charts" },
   { label: "Features", href: "/#workspace" },
-  { label: "Markets", href: "/#markets" },
+  { label: "Stocks", href: "/#stocks" },
 ];
 
 export async function generateMetadata({

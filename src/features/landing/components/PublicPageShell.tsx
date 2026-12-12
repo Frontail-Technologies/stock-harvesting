@@ -5,7 +5,7 @@ import { Navbar, type LandingNavLink } from "./Navbar";
 const PUBLIC_PAGE_NAV_LINKS: LandingNavLink[] = [
   { label: "Charts", href: "/charts" },
   { label: "How it Works", href: "/#workflow" },
-  { label: "Markets", href: "/#markets" },
+  { label: "Stocks", href: "/#stocks" },
   { label: "About", href: "/about" },
 ];
 
@@ -14,7 +14,10 @@ type PublicPageShellProps = {
   links?: LandingNavLink[];
 };
 
-export function PublicPageShell({ children, links = PUBLIC_PAGE_NAV_LINKS }: PublicPageShellProps) {
+export function PublicPageShell({
+  children,
+  links = PUBLIC_PAGE_NAV_LINKS,
+}: PublicPageShellProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
       <Navbar links={links} sticky />

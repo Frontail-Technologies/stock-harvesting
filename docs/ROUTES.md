@@ -21,7 +21,7 @@ below for its exact rewrite/redirect logic.
 
 - `/about`, `/contact`, `/privacy`, `/terms` and `/disclaimer` render inside
   `PublicPageShell` (`src/features/landing/components`): the landing
-  `Navbar` with absolute links (`/charts`, `/#workflow`, `/#markets`,
+  `Navbar` with absolute links (`/charts`, `/#workflow`, `/#stocks`,
   `/about`) and the shared `Footer`.
 - Legal text lives as data in `src/features/legal/content/*.ts`, rendered by
   `LegalDocument`. `LEGAL_LAST_UPDATED` and `SUPPORT_EMAIL` are in
