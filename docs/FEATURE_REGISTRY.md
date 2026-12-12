@@ -193,15 +193,17 @@ imports these components. Treat reviving either as a real feature task.
   widgets), `PlatformBacktestVisual` (the Harvest Backtest stacked-by-sector
   chart with legend, period tabs and a hover tooltip),
   `PlatformWeeklyChangesVisual` (Stocks In / Stocks Out This Week) and
-  `PlatformWatchlistVisual` (watchlist, price alert, share link) and
-  `PlatformShareVisual` (chart with the share menu open). Data
+  `PlatformWatchlistVisual` (watchlist, price alert, share link),
+  `PlatformShareVisual` (a saved snapshot thumbnail plus a copied share link) and
+  `WeeklyListStackVisual` (this week's list card with sparklines, stacked on
+  earlier weeks, with a "new list" notification). Data
   lives in `lib/platform-example-data.ts` and seeded candles in
   `lib/example-candles.ts` (`buildExampleCandles`), so every render is the
   same. Stocks are fictional and every visual is labelled "Example data";
   only a "Signal"/qualified marker is shown — never screening thresholds or
   logic. When a platform screen changes, update its replica. Do not copy
   layouts, copy structure or artwork from other products (including
-  VakilMaster). Used by `AboutPage` and the landing page (`FinalCtaSection` = tilted compact chart,
+  VakilMaster). Used by `AboutPage` and the landing page (`FinalCtaSection` = `WeeklyListStackVisual`,
   `WorkspaceFeaturesSection` = a bento grid with one cropped replica per
   feature card, `WorkflowSection`). Scan-band colours come from the `--marketing-scan-band` /
   `--marketing-scan-edge` tokens in `globals.css`. The landing hero keeps

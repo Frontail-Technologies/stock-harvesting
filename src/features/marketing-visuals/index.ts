@@ -8,3 +8,4 @@ export {
   PlatformWeeklyChangesVisual,
 } from "./components/platform/PlatformBacktestVisual";
 export { PlatformShareVisual } from "./components/platform/PlatformShareVisual";
+export { WeeklyListStackVisual } from "./components/platform/WeeklyListStackVisual";

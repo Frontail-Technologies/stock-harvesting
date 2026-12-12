@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { PlatformChartVisual } from "@/features/marketing-visuals";
+import { WeeklyListStackVisual } from "@/features/marketing-visuals";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 import { Reveal } from "./Reveal";
 
@@ -51,11 +51,8 @@ export function FinalCtaSection() {
               </div>
             </div>
 
-            <div className="relative h-72 sm:h-96 lg:h-[30rem]">
-              <PlatformChartVisual
-                compact
-                className="absolute top-0 left-6 w-[52rem] max-w-none rotate-[-2deg] sm:left-10 lg:top-12 lg:left-0"
-              />
+            <div className="flex justify-center px-6 pt-6 pb-14 sm:px-10 lg:py-16 lg:pr-14 lg:pl-0">
+              <WeeklyListStackVisual className="w-full max-w-md" />
             </div>
           </div>
         </Reveal>
