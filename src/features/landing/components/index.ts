@@ -7,6 +7,7 @@ import { MarketCoverageSection } from "./MarketCoverageSection";
 import { FaqSection } from "./FaqSection";
 import { FinalCtaSection } from "./FinalCtaSection";
 import { Footer } from "./Footer";
+import { PublicPageShell } from "./PublicPageShell";
 
 export {
   Navbar,
@@ -18,4 +19,5 @@ export {
   FaqSection,
   FinalCtaSection,
   Footer,
+  PublicPageShell,
 };

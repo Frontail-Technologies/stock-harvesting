@@ -3,13 +3,13 @@ import { Reveal } from "./Reveal";
 const SEARCH_RESULTS = [
   {
     symbol: "RELIANCE",
-    name: "Reliance Industries Limited Â· India",
+    name: "Reliance Industries Limited · India",
     active: true,
   },
-  { symbol: "AAPL", name: "Apple Inc. Â· United States", active: false },
-  { symbol: "BHP", name: "BHP Group Â· Australia", active: false },
-  { symbol: "HSBC", name: "HSBC Holdings Â· United Kingdom", active: false },
-  { symbol: "SONY", name: "Sony Group Â· Japan", active: false },
+  { symbol: "AAPL", name: "Apple Inc. · United States", active: false },
+  { symbol: "BHP", name: "BHP Group · Australia", active: false },
+  { symbol: "HSBC", name: "HSBC Holdings · United Kingdom", active: false },
+  { symbol: "SONY", name: "Sony Group · Japan", active: false },
 ];
 
 function SearchVisual() {
@@ -470,7 +470,7 @@ export function ReviewWorkflowSection() {
         <Reveal delay={0.1}>
           <p className="landing-section-subheading mt-4 max-w-lg">
             Search across markets, inspect what Stock Harvesting surfaces, and
-            save or share the review â€” all inside the same workspace.
+            save or share the review — all inside the same workspace.
           </p>
         </Reveal>
 

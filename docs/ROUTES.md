@@ -8,9 +8,31 @@ below for its exact rewrite/redirect logic.
 
 | Path | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | Landing page. The only indexable, sitemap-listed page |
+| `/` | `src/app/page.tsx` | Landing page. Indexable, sitemap-listed |
+| `/about` | `src/app/(public)/about/page.tsx` | `AboutPage` (`src/features/company`). Indexable |
+| `/contact` | `src/app/(public)/contact/page.tsx` | `ContactPage` — mailto links to `SUPPORT_EMAIL` (no backend form). Indexable |
+| `/privacy` | `src/app/(public)/privacy/page.tsx` | Privacy Policy (`LegalDocument` + `PRIVACY_POLICY`, `src/features/legal`). Indexable |
+| `/terms` | `src/app/(public)/terms/page.tsx` | Terms of Use (`TERMS_OF_USE`). Indexable |
+| `/disclaimer` | `src/app/(public)/disclaimer/page.tsx` | Not-investment-advice disclaimer (`DISCLAIMER`). Indexable |
 | `/stocks/[exchange]/[symbol]` | `src/app/(public)/stocks/[exchange]/[symbol]/page.tsx` | Server-rendered public stock page (`StockDetailPage`). **`noindex, follow`** while its fundamentals/financials/peers/FAQ sections render mock data (`getMockStockDetail`) |
 | `/login` | `src/app/(app)/login/page.tsx` | `LoginScreen`, USER portal login (noindex via the `(app)` layout) |
+
+## Public pages: shell, legal content and footer
+
+- `/about`, `/contact`, `/privacy`, `/terms` and `/disclaimer` render inside
+  `PublicPageShell` (`src/features/landing/components`): the landing
+  `Navbar` with absolute links (`/charts`, `/#workflow`, `/#markets`,
+  `/about`) and the shared `Footer`.
+- Legal text lives as data in `src/features/legal/content/*.ts`, rendered by
+  `LegalDocument`. `LEGAL_LAST_UPDATED` and `SUPPORT_EMAIL` are in
+  `src/features/legal/constants.ts` — bump the date whenever a policy text
+  changes. The Privacy Policy lists the third parties the code actually
+  uses (Google Sign-In, Cloudflare Turnstile, Google Analytics, Google
+  AdSense, Google Gemini for AI chart review, push notifications); keep it
+  in step when one is added or removed.
+- The `Footer` (landing, stock pages and public pages) has Product,
+  Company and Legal groups and a one-line not-investment-advice notice.
+  Its product links are absolute (`/#workflow`), so they work from any page.
 
 ## Search indexing
 
@@ -20,7 +42,8 @@ below for its exact rewrite/redirect logic.
 - The root layout sets **no** `alternates.canonical`. A parent canonical
   is inherited by every page that doesn't override it, so each indexable
   page sets its own.
-- `src/app/sitemap.ts` lists only indexable pages (currently just `/`).
+- `src/app/sitemap.ts` lists only indexable pages: `/`, `/about`, `/contact`,
+  `/privacy`, `/terms` and `/disclaimer`.
   `src/app/robots.ts` disallows `/admin`, `/dashboard` and `/api/`. Other
   private pages rely on `noindex` instead, because a robots.txt disallow
   would stop crawlers from ever seeing the tag.

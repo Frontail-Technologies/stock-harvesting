@@ -8,13 +8,13 @@ const flagUri = (code: string) =>
 
 const MARKET_STATUS = [
   { market: "BSE", region: "India", flag: "IN", stocks: "5,000+", status: "Available", active: true },
-  { market: "US Markets", region: "United States", flag: "US", stocks: "6,000+", status: "Available", active: true },
-  { market: "Japan", region: "Asia", flag: "JP", stocks: "3,800+", status: "Expanding", active: false },
-  { market: "United Kingdom", region: "Europe", flag: "GB", stocks: "1,900+", status: "Expanding", active: false },
-  { market: "Australia", region: "Oceania", flag: "AU", stocks: "2,000+", status: "Expanding", active: false },
-  { market: "Canada", region: "North America", flag: "CA", stocks: "3,300+", status: "Expanding", active: false },
-  { market: "Singapore", region: "Asia", flag: "SG", stocks: "600+", status: "Expanding", active: false },
-  { market: "Worldwide", region: "Global", flag: null, stocks: "50,000+", status: "Expanding", active: false },
+  { market: "US Markets", region: "United States", flag: "US", stocks: "6,000+", status: "Coming soon", active: false },
+  { market: "Japan", region: "Asia", flag: "JP", stocks: "3,800+", status: "Coming soon", active: false },
+  { market: "United Kingdom", region: "Europe", flag: "GB", stocks: "1,900+", status: "Coming soon", active: false },
+  { market: "Australia", region: "Oceania", flag: "AU", stocks: "2,000+", status: "Coming soon", active: false },
+  { market: "Canada", region: "North America", flag: "CA", stocks: "3,300+", status: "Coming soon", active: false },
+  { market: "Singapore", region: "Asia", flag: "SG", stocks: "600+", status: "Coming soon", active: false },
+  { market: "Worldwide", region: "Global", flag: null, stocks: "50,000+", status: "Coming soon", active: false },
 ];
 
 export function MarketCoverageSection() {

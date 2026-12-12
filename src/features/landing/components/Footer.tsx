@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { COMPANY_LINKS, LEGAL_LINKS } from "@/features/legal";
 
-const PRODUCT_LINKS = [
-  { label: "Analysis", href: "#scanner-method" },
-  { label: "How It Works", href: "#workflow" },
-  { label: "Markets", href: "#markets" },
+const FOOTER_GROUPS = [
+  {
+    label: "Product",
+    links: [
+      { label: "Charts", href: "/charts" },
+      { label: "Analysis", href: "/#scanner-method" },
+      { label: "How It Works", href: "/#workflow" },
+      { label: "Markets", href: "/#markets" },
+    ],
+  },
+  { label: "Company", links: COMPANY_LINKS },
+  { label: "Legal", links: LEGAL_LINKS },
 ];
 
 export function Footer() {
@@ -33,21 +42,32 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="landing-footer-links">
-            <div className="landing-footer-group">
-              <p className="landing-footer-group-label">Product</p>
-              <ul className="landing-footer-group-list">
-                {PRODUCT_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="landing-footer-link">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="landing-footer-links flex-wrap gap-x-14 gap-y-8">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.label} className="landing-footer-group">
+                <p className="landing-footer-group-label">{group.label}</p>
+                <ul className="landing-footer-group-list">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="landing-footer-link">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
+
+        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+          Stock Harvesting is a research tool and does not provide investment advice. Market data may be delayed.
+          Investing in securities involves risk. See the{" "}
+          <Link href="/disclaimer" className="underline underline-offset-2 hover:text-foreground">
+            Disclaimer
+          </Link>
+          .
+        </p>
 
         <div className="landing-footer-bottom">
           <p className="landing-footer-copyright">
@@ -59,4 +79,3 @@ export function Footer() {
     </footer>
   );
 }
-

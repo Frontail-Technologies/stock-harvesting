@@ -1,15 +1,19 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/utils/seo";
 
-// Only indexable pages belong here. The (app) route group (charts, dashboard, login,
-// billing, ...) is noindex, and public stock pages are noindex while they still render
-// mock data - see src/app/(public)/stocks/[exchange]/[symbol]/page.tsx.
+const STATIC_PAGES: Array<{ path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }> = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: absoluteUrl("/"),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  return STATIC_PAGES.map((page) => ({
+    url: absoluteUrl(page.path),
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
 }

@@ -33,12 +33,12 @@ const FOCUS_POINTS = [
 ];
 
 const LABELED_SOURCES = [
-  { label: "FII", x: 60, y: 66, anchor: "start" as const, path: "M60 66 C 180 140, 300 250, 402 336" },
-  { label: "DII", x: 168, y: 46, anchor: "start" as const, path: "M168 46 C 260 150, 350 260, 430 352" },
-  { label: "Technicals", x: 286, y: 64, anchor: "start" as const, path: "M286 64 C 350 150, 410 260, 458 344" },
-  { label: "Fundamentals", x: 150, y: 138, anchor: "start" as const, path: "M150 138 C 250 210, 360 290, 444 340" },
-  { label: "Fund Size", x: 352, y: 150, anchor: "start" as const, path: "M352 150 C 410 220, 450 300, 486 360" },
-  { label: "Ownership", x: 452, y: 86, anchor: "end" as const, path: "M452 86 C 484 180, 482 280, 470 368" },
+  { label: "Price History", x: 60, y: 66, anchor: "start" as const, path: "M60 66 C 180 140, 300 250, 402 336" },
+  { label: "Weekly Candles", x: 168, y: 46, anchor: "start" as const, path: "M168 46 C 260 150, 350 260, 430 352" },
+  { label: "Volume", x: 286, y: 64, anchor: "start" as const, path: "M286 64 C 350 150, 410 260, 458 344" },
+  { label: "Sectors", x: 150, y: 138, anchor: "start" as const, path: "M150 138 C 250 210, 360 290, 444 340" },
+  { label: "Indices", x: 352, y: 150, anchor: "start" as const, path: "M352 150 C 410 220, 450 300, 486 360" },
+  { label: "Segments", x: 452, y: 86, anchor: "end" as const, path: "M452 86 C 484 180, 482 280, 470 368" },
 ];
 
 export function AnalysisSection() {

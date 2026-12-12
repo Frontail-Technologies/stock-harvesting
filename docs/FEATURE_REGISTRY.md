@@ -171,3 +171,13 @@ other code imports its components).
 
 Both routes unconditionally redirect to `/charts`; nothing else in `src`
 imports these components. Treat reviving either as a real feature task.
+
+## Public company and legal pages
+
+- `src/features/legal` — `LegalDocument`, the Privacy Policy, Terms of Use
+  and Disclaimer content, `SUPPORT_EMAIL`, `LEGAL_LINKS`/`COMPANY_LINKS`
+  (used by the footer) and `buildPublicPageMetadata`.
+- `src/features/company` — `AboutPage`, `ContactPage`.
+- `PublicPageShell` (`src/features/landing/components`) — navbar + footer
+  wrapper for these pages. See [ROUTES.md](./ROUTES.md).
+
