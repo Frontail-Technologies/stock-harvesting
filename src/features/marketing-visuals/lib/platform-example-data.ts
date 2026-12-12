@@ -163,3 +163,68 @@ export const WATCHLIST_EXAMPLE = [
     changePct: 1.27,
   },
 ];
+
+export const BACKTEST_EXAMPLE_SECTORS = [
+  "Financial Services",
+  "Information Technology",
+  "Automobile",
+  "Healthcare",
+  "Consumer Durables",
+  "Realty",
+];
+
+export type BacktestExampleWeek = {
+  weekEnding: string;
+  sectors: { sector: string; count: number }[];
+  total: number;
+};
+
+const BACKTEST_LAST_WEEK_UTC = Date.UTC(2026, 11, 11);
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+export function buildBacktestExampleWeeks(
+  count: number,
+  seed = 7,
+): BacktestExampleWeek[] {
+  let state = seed;
+  const next = () => {
+    state = (state * 1103515245 + 12345) % 2147483648;
+    return state / 2147483648;
+  };
+  const weeks: BacktestExampleWeek[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const wave = 0.55 + 0.45 * Math.sin((index / count) * Math.PI * 3.2 - 0.6);
+    const sectors = BACKTEST_EXAMPLE_SECTORS.map((sector, sectorIndex) => ({
+      sector,
+      count: Math.max(
+        0,
+        Math.round(wave * (5 - sectorIndex * 0.6) + (next() - 0.35) * 3),
+      ),
+    })).filter((entry) => entry.count > 0);
+    const weekEnding = new Date(
+      BACKTEST_LAST_WEEK_UTC - (count - 1 - index) * WEEK_MS,
+    )
+      .toISOString()
+      .slice(0, 10);
+    weeks.push({
+      weekEnding,
+      sectors,
+      total: sectors.reduce((sum, entry) => sum + entry.count, 0),
+    });
+  }
+  return weeks;
+}
+
+export type MembershipExampleRow = { symbol: string; name: string };
+
+export const MEMBERSHIP_EXAMPLE = {
+  entered: [
+    { symbol: "DECCANBIO", name: "Deccan Biotech Ltd" },
+    { symbol: "VEDANTSTL", name: "Vedant Steel Ltd" },
+    { symbol: "MALABARIT", name: "Malabar IT Services" },
+  ] satisfies MembershipExampleRow[],
+  exited: [
+    { symbol: "SUNDERWAVE", name: "Sunderwave Textiles Ltd" },
+    { symbol: "PALASHFIN", name: "Palash Finance Ltd" },
+  ] satisfies MembershipExampleRow[],
+};

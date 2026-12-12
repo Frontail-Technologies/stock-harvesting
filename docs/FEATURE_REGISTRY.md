@@ -189,7 +189,10 @@ imports these components. Treat reviving either as a real feature task.
   dashboard Harvest widgets, colours from `colorForDashboardLabel`),
   `PlatformHarvestTableVisual` (the Harvest Results card; `rows`, and
   `compact` hides Stock Name / In Since for narrow slots),
-  `PlatformSegmentVisual` (dashboard Country/Segment picker) and
+  `PlatformSegmentVisual` (dashboard Country/Segment picker open over the
+  widgets), `PlatformBacktestVisual` (the Harvest Backtest stacked-by-sector
+  chart with legend, period tabs and a hover tooltip),
+  `PlatformWeeklyChangesVisual` (Stocks In / Stocks Out This Week) and
   `PlatformWatchlistVisual` (watchlist, price alert, share link). Data
   lives in `lib/platform-example-data.ts` and seeded candles in
   `lib/example-candles.ts` (`buildExampleCandles`), so every render is the

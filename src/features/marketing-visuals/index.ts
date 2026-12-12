@@ -3,3 +3,7 @@ export { PlatformHarvestTableVisual } from "./components/platform/PlatformHarves
 export { PlatformSegmentVisual } from "./components/platform/PlatformSegmentVisual";
 export { PlatformWatchlistVisual } from "./components/platform/PlatformWatchlistVisual";
 export { PlatformWidgetsVisual } from "./components/platform/PlatformWidgetsVisual";
+export {
+  PlatformBacktestVisual,
+  PlatformWeeklyChangesVisual,
+} from "./components/platform/PlatformBacktestVisual";
