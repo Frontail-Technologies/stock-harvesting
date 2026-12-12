@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getCurrencyForExchange } from "@/features/currency/lib/currency-formatters";
 import { Footer, Navbar } from "@/features/landing/components";
-import { normalizeStockRouteParams, StockDetailPage } from "@/features/stock-detail";
+import {
+  buildStockMetaDescription,
+  buildStockPageHref,
+  describeStockName,
+  fetchPublicExchanges,
+  fetchPublicStockSummary,
+  normalizeStockRouteParams,
+  StockDetailPage,
+} from "@/features/stock-detail";
 
 type RouteParams = { exchange: string; symbol: string };
 
@@ -23,16 +32,27 @@ export async function generateMetadata({
     return { title: "Stock Not Found", robots: { index: false, follow: false } };
   }
 
+  const [summary, exchanges] = await Promise.all([
+    fetchPublicStockSummary(normalized.symbol, normalized.exchange),
+    fetchPublicExchanges(),
+  ]);
+
+  if (!summary) {
+    return { title: "Stock Not Found", robots: { index: false, follow: false } };
+  }
+
+  const currency = getCurrencyForExchange(normalized.exchange, exchanges);
+  const name = describeStockName(summary);
+  const title = `${name} Share Price Today, Chart & History`;
+  const description = buildStockMetaDescription(summary, currency);
+  const canonical = buildStockPageHref(normalized.symbol, normalized.exchange);
+
   return {
-    title: `${normalized.symbol} (${normalized.exchange}) Share Price & Analysis`,
-    description: `View price, charts, and analysis for ${normalized.symbol} on ${normalized.exchange}.`,
-    alternates: {
-      canonical: `/stocks/${normalized.exchange}/${normalized.symbol}`,
-    },
-    // Kept out of search until the page's fundamentals/financials/peers/FAQ sections stop
-    // rendering mock preview data (getMockStockDetail) - indexing placeholder financials
-    // is a trust/quality risk. Flip back to indexable once that data is real or removed.
-    robots: { index: false, follow: true },
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, type: "website" },
+    robots: { index: summary.indexable, follow: true },
   };
 }
 

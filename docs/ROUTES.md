@@ -8,8 +8,8 @@ below for its exact rewrite/redirect logic.
 
 | Path | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | Landing page. The only indexable, sitemap-listed page |
-| `/stocks/[exchange]/[symbol]` | `src/app/(public)/stocks/[exchange]/[symbol]/page.tsx` | Server-rendered public stock page (`StockDetailPage`). **`noindex, follow`** while its fundamentals/financials/peers/FAQ sections render mock data (`getMockStockDetail`) |
+| `/` | `src/app/page.tsx` | Landing page. Indexable, sitemap-listed |
+| `/stocks/[exchange]/[symbol]` | `src/app/(public)/stocks/[exchange]/[symbol]/page.tsx` | Server-rendered public stock page (`StockDetailPage`), free without signup. See "Public stock pages" below. Indexable only for BSE 500 members; every other stock renders `noindex, follow` |
 | `/login` | `src/app/(app)/login/page.tsx` | `LoginScreen`, USER portal login (noindex via the `(app)` layout) |
 
 ## Search indexing
@@ -20,12 +20,44 @@ below for its exact rewrite/redirect logic.
 - The root layout sets **no** `alternates.canonical`. A parent canonical
   is inherited by every page that doesn't override it, so each indexable
   page sets its own.
-- `src/app/sitemap.ts` lists only indexable pages (currently just `/`).
+- `src/app/sitemap.ts` lists only indexable pages: `/` plus every BSE 500
+  stock page, from `GET /api/market-data/public/stocks/indexable`. It is
+  `force-dynamic` so `next build` never needs the API; the backend caches
+  the list for an hour.
   `src/app/robots.ts` disallows `/admin`, `/dashboard` and `/api/`. Other
   private pages rely on `noindex` instead, because a robots.txt disallow
   would stop crawlers from ever seeing the tag.
 - In production, Cloudflare's managed robots.txt block is prepended to
   this file's output (it blocks AI-training crawlers).
+
+## Public stock pages
+
+`/stocks/[exchange]/[symbol]` is the SEO entry point for every listed
+stock. Data comes from two public, **database-only** backend routes, so
+crawlers and anonymous traffic never trigger a GlobalDataFeeds call (that
+would spend the hourly quota the daily candle sync depends on):
+
+- `GET /api/market-data/public/stocks/:symbol/summary?exchange=` — name,
+  sector/industry, latest session and change, 52-week high/low with dates
+  and distance from the high, 1W/1M/3M/6M/1Y change, the last ten
+  sessions, public index memberships (the internal `BSE-CLASSIFIED`
+  universe is excluded), up to six same-industry peers, and `indexable`.
+  Every derived number comes from the backend (`summarizeDailyRows`); the
+  frontend only formats it into sentences (`stock-detail-copy.ts`).
+  404 for an instrument outside the active universe.
+- `GET /api/market-data/public/candles/:symbol?exchange=` — the daily chart.
+
+The page must not use `/api/market-data/stocks/search`: that route can
+hydrate unknown symbols from the provider. Rendered sections: header, day
+and 52-week range, chart, a generated "share price today" summary,
+performance, recent sessions table, index memberships, similar stocks
+(linked to their own pages), FAQ, and BreadcrumbList + FAQPage JSON-LD.
+No fundamentals/financials are shown (there is no data source for them),
+and no Weekly Strong/Harvest output appears — the signed-out call to action
+points to signup for that instead. `indexable` (and the sitemap) is BSE 500
+only for the first rollout (`PUBLIC_INDEXABLE_COLLECTION_CODE` in
+`backend/src/modules/market-data/market-data.public-stock.ts`). Responses
+are cached: 15 min in the backend, 30 min in Next's fetch cache.
 
 ## USER PORTAL (main host, `AuthGuard`-gated)
 

@@ -1,31 +1,24 @@
 import { notFound } from "next/navigation";
 import { getCurrencyForExchange } from "@/features/currency/lib/currency-formatters";
-import { getMockStockDetail } from "../data/mock-stock-detail";
+import type { Stock } from "@/types/market";
+import { buildStockFaq, buildStockSummaryParagraphs } from "../lib/stock-detail-copy";
+import { buildFullChartHref } from "../lib/stock-detail-links";
 import {
   fetchPublicDailyCandles,
   fetchPublicExchanges,
-  fetchPublicStockIdentity,
+  fetchPublicStockSummary,
 } from "../server/stock-detail-server";
-import {
-  compute52WeekRange,
-  computeDayRange,
-  computeLatestChange,
-} from "../lib/stock-detail-range";
-import { buildFullChartHref } from "../lib/stock-detail-links";
 import { StockAnalysisUnlock } from "./StockAnalysisUnlock";
-import { StockAnalystView } from "./StockAnalystView";
-import { StockCompanyOverview } from "./StockCompanyOverview";
-import { StockCompanyProfile } from "./StockCompanyProfile";
+import { StockCollections } from "./StockCollections";
 import { StockDetailHeader } from "./StockDetailHeader";
 import { StockFaq } from "./StockFaq";
-import { StockFinancialsSection } from "./StockFinancialsSection";
-import { StockKeyMetrics } from "./StockKeyMetrics";
-import { StockLatestEarnings } from "./StockLatestEarnings";
-import { StockMockDataNotice } from "./StockMockDataNotice";
-import { StockPeerComparison } from "./StockPeerComparison";
+import { StockMarketSummary } from "./StockMarketSummary";
+import { StockPeers } from "./StockPeers";
+import { StockPerformance } from "./StockPerformance";
 import { StockPublicChart } from "./StockPublicChart";
 import { StockRangeSummary } from "./StockRangeSummary";
-import { StockStrengthsRisks } from "./StockStrengthsRisks";
+import { StockRecentSessions } from "./StockRecentSessions";
+import { StockStructuredData } from "./StockStructuredData";
 
 type StockDetailPageProps = {
   symbol: string;
@@ -33,64 +26,54 @@ type StockDetailPageProps = {
 };
 
 export async function StockDetailPage({ symbol, exchange }: StockDetailPageProps) {
-  const [rawIdentity, candles, exchanges] = await Promise.all([
-    fetchPublicStockIdentity(symbol, exchange),
+  const [summary, candles, exchanges] = await Promise.all([
+    fetchPublicStockSummary(symbol, exchange),
     fetchPublicDailyCandles(symbol, exchange),
     fetchPublicExchanges(),
   ]);
 
-  // A search miss can still return a row for the exact query string - the
-  // public search endpoint auto-hydrates unknown symbols from the provider
-  // on demand, so an unrecognized symbol comes back as a real row with no
-  // priced fields rather than no row at all. Only a row with an actual
-  // close counts as a genuine identity match for validity purposes.
-  const identity = rawIdentity && rawIdentity.close !== undefined ? rawIdentity : null;
-
-  if (!identity && candles.length === 0) {
+  if (!summary) {
     notFound();
   }
 
   const currency = getCurrencyForExchange(exchange, exchanges);
-  const companyName = identity?.name ?? "";
-  const stock = {
+  const { latest, fiftyTwoWeek } = summary;
+  const displayName = summary.stock.name || symbol;
+  const stock: Stock = {
     symbol,
     exchange,
-    name: companyName,
-    close: identity?.close ?? (candles.length > 0 ? candles[candles.length - 1].close : 0),
-    changePct: identity?.changePct ?? null,
-    volume: identity?.volume ?? (candles.length > 0 ? candles[candles.length - 1].volume : 0),
-    hasMarketData: identity !== null || candles.length > 0,
+    name: summary.stock.name,
+    close: latest?.close ?? 0,
+    changePct: latest?.changePct ?? null,
+    volume: latest?.volume ?? 0,
+    hasMarketData: latest !== null,
   };
-
-  const candleChange = computeLatestChange(candles);
-  const price = identity?.close ?? candleChange?.price ?? null;
-  const changeAbs =
-    identity?.close !== undefined && identity?.changePct !== undefined
-      ? (identity.close * identity.changePct) / (100 + identity.changePct)
-      : (candleChange?.changeAbs ?? null);
-  const changePct = identity?.changePct ?? candleChange?.changePct ?? null;
-
-  const dayRange = computeDayRange(candles);
-  const fiftyTwoWeekRange = compute52WeekRange(candles);
-  const mockDetail = getMockStockDetail(symbol, exchange);
-  const fullChartHref = buildFullChartHref(symbol, exchange);
-  const displayName = companyName || symbol;
+  const faq = buildStockFaq(summary, currency);
 
   return (
     <div className="flex flex-col">
+      <StockStructuredData symbol={symbol} exchange={exchange} displayName={displayName} faq={faq} />
+
       <div className="flex flex-col gap-5">
         <StockDetailHeader
           stock={stock}
-          companyName={companyName}
-          price={price}
-          changeAbs={changeAbs}
-          changePct={changePct}
-          sector={mockDetail.companyProfile.sector}
-          industry={mockDetail.companyProfile.industry}
+          companyName={summary.stock.name}
+          price={latest?.close ?? null}
+          changeAbs={latest?.change ?? null}
+          changePct={latest?.changePct ?? null}
+          priceDate={latest?.date ?? null}
+          sector={summary.stock.sector}
+          industry={summary.stock.industry}
           currency={currency}
         />
 
-        <StockRangeSummary dayRange={dayRange} fiftyTwoWeekRange={fiftyTwoWeekRange} currency={currency} />
+        <StockRangeSummary
+          dayRange={latest ? { low: latest.low, high: latest.high, current: latest.close } : null}
+          fiftyTwoWeekRange={
+            latest && fiftyTwoWeek ? { low: fiftyTwoWeek.low, high: fiftyTwoWeek.high, current: latest.close } : null
+          }
+          currency={currency}
+        />
       </div>
 
       <div className="mt-6">
@@ -99,44 +82,27 @@ export async function StockDetailPage({ symbol, exchange }: StockDetailPageProps
           exchange={exchange}
           currency={currency}
           candles={candles}
-          fullChartHref={fullChartHref}
+          fullChartHref={buildFullChartHref(symbol, exchange)}
         />
-      </div>
-
-      <div className="mt-4">
-        <StockMockDataNotice />
       </div>
 
       <div className="[&>section]:py-5 sm:[&>section]:py-7">
-        <StockKeyMetrics fundamentals={mockDetail.fundamentals} currency={currency} />
+        <StockMarketSummary symbol={symbol} paragraphs={buildStockSummaryParagraphs(summary, currency)} />
 
-        <StockLatestEarnings quarterly={mockDetail.financials.quarterly} currency={currency} />
+        <StockPerformance symbol={symbol} performance={summary.performance} />
 
-        <StockCompanyOverview companyName={displayName} profile={mockDetail.companyProfile} />
+        <StockRecentSessions symbol={symbol} sessions={summary.recentSessions} currency={currency} />
 
-        <section className="flex flex-col gap-6">
-          <StockStrengthsRisks
-            strengths={mockDetail.insights.strengths}
-            risks={mockDetail.insights.risks}
-          />
-          <StockAnalystView analystSummary={mockDetail.insights.analystSummary} currency={currency} />
-        </section>
+        <StockCollections symbol={symbol} collections={summary.collections} />
 
-        <StockFinancialsSection financials={mockDetail.financials} currency={currency} />
-
-        <StockPeerComparison
-          stock={stock}
-          currentPrice={price}
-          currentPeRatio={mockDetail.fundamentals.peRatio}
-          currentRoce={mockDetail.fundamentals.roce}
-          currentMarketCapCr={mockDetail.fundamentals.marketCapCr}
-          peers={mockDetail.peerComparison.peers}
+        <StockPeers
+          exchange={exchange}
+          groupLabel={summary.stock.industry ?? summary.stock.sector}
+          peers={summary.peers}
           currency={currency}
         />
 
-        <StockCompanyProfile companyName={displayName} profile={mockDetail.companyProfile} />
-
-        <StockFaq items={mockDetail.faq} />
+        {faq.length > 0 && <StockFaq items={faq} />}
       </div>
 
       <StockAnalysisUnlock symbol={symbol} />

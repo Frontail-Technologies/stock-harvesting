@@ -1,15 +1,14 @@
 export { StockDetailPage } from "./components/StockDetailPage";
-export { getMockStockDetail } from "./data/mock-stock-detail";
+export { buildStockMetaDescription, describeStockName } from "./lib/stock-detail-copy";
+export { buildStockPageHref } from "./lib/stock-detail-links";
 export { normalizeStockRouteParams } from "./lib/stock-route-params";
+export {
+  fetchPublicExchanges,
+  fetchPublicIndexableStocks,
+  fetchPublicStockSummary,
+} from "./server/stock-detail-server";
 export type {
-  StockAnalystRating,
-  StockAnalystSummary,
-  StockCompanyProfile,
-  StockDetailMockData,
+  PublicIndexableStock,
+  PublicStockSummary,
   StockFaqItem,
-  StockFinancials,
-  StockFundamentals,
-  StockInsights,
-  StockPeer,
-  StockPeerComparison,
 } from "./types";

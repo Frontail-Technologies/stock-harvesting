@@ -1,15 +1,23 @@
 import type { MetadataRoute } from "next";
+import { buildStockPageHref, fetchPublicIndexableStocks } from "@/features/stock-detail";
 import { absoluteUrl } from "@/utils/seo";
 
-// Only indexable pages belong here. The (app) route group (charts, dashboard, login,
-// billing, ...) is noindex, and public stock pages are noindex while they still render
-// mock data - see src/app/(public)/stocks/[exchange]/[symbol]/page.tsx.
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const stocks = await fetchPublicIndexableStocks();
+
   return [
     {
       url: absoluteUrl("/"),
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...stocks.map((stock) => ({
+      url: absoluteUrl(buildStockPageHref(stock.symbol, stock.exchange)),
+      lastModified: stock.lastModified ?? undefined,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
   ];
 }

@@ -11,10 +11,6 @@ type StockAnalysisUnlockProps = {
   symbol: string;
 };
 
-// The single "Open full chart" action for this page already lives on the
-// chart itself (StockPublicChart) - authenticated visitors don't need a
-// second copy of it repeated down here, so this module simply has nothing
-// to add for them and renders nothing.
 export function StockAnalysisUnlock({ symbol }: StockAnalysisUnlockProps) {
   const authStatus = useSessionStore((state) => state.status);
 
@@ -27,11 +23,11 @@ export function StockAnalysisUnlock({ symbol }: StockAnalysisUnlockProps) {
           <Sparkles className="size-4.5 text-primary" />
         </span>
         <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Unlock deeper stock analysis
+          See the Harvest signal for {symbol}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Get advanced charts, technical indicators, drawing tools, alerts and StockHarvesting
-          insights for {symbol}.
+          Create a free account to check whether {symbol} qualifies in this week&apos;s Harvest results,
+          review its backtest, and use advanced charts, drawing tools and alerts.
         </p>
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
           <Link href="/login" className={cn(buttonVariants({ variant: "default" }), "gap-1.5")}>
