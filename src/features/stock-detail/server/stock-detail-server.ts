@@ -67,10 +67,13 @@ export async function fetchPublicExchanges(): Promise<MarketExchangeInfo[]> {
 }
 
 export async function fetchPublicIndexableStocks(): Promise<PublicIndexableStock[]> {
-  const result = await publicApiGet<{ stocks: PublicIndexableStock[] }>(
-    API_ROUTES.marketData.publicIndexableStocks,
-    { cache: "no-store" },
-  );
-
-  return result?.stocks ?? [];
+  try {
+    const result = await publicApiGet<{ stocks: PublicIndexableStock[] }>(
+      API_ROUTES.marketData.publicIndexableStocks,
+      { cache: "no-store" },
+    );
+    return result?.stocks ?? [];
+  } catch {
+    return [];
+  }
 }
