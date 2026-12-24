@@ -195,7 +195,7 @@ imports these components. Treat reviving either as a real feature task.
   dotted stage showing that feature's product view: charts, sectors, weekly standouts, backtest, alerts, share —
   each with a burden → relief line),
   `WorkflowSection` (3 steps; `UpdatesStackVisual`),
-  `MarketsSection`, `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`
+  `MarketsSection` (fact list beside a dotted India map, `IndiaDotMap`), `FaqSection` (tinted band, like `WorkflowSection`), `FinalCtaSection`
   (full-width brand-gold banner with dark buttons and dashboard widgets
   peeking from the bottom). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),
   one page background (no section bands), numbers only for the real steps.

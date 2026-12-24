@@ -6,7 +6,6 @@ import {
   FeatureTabsSection,
   WorkflowSection,
   MarketsSection,
-  ResearchNotTipsSection,
   FaqSection,
   FinalCtaSection,
   Footer,
@@ -27,7 +26,6 @@ export function LandingPage() {
         <WorkflowSection />
         <MarketsSection />
         <AdPlacement placementKey="landing_secondary" variant="landing" />
-        <ResearchNotTipsSection />
         <FaqSection />
         <FinalCtaSection />
       </main>

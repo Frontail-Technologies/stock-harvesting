@@ -4,7 +4,6 @@ import { FeatureTabsSection } from "./FeatureTabsSection";
 import { WorkflowSection } from "./WorkflowSection";
 import { NoiseVsListSection } from "./NoiseVsListSection";
 import { MarketsSection } from "./MarketsSection";
-import { ResearchNotTipsSection } from "./ResearchNotTipsSection";
 import { FaqSection } from "./FaqSection";
 import { FinalCtaSection } from "./FinalCtaSection";
 import { Footer } from "./Footer";
@@ -17,7 +16,6 @@ export {
   WorkflowSection,
   NoiseVsListSection,
   MarketsSection,
-  ResearchNotTipsSection,
   FaqSection,
   FinalCtaSection,
   Footer,
