@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Lets a phone or another machine on the LAN load the dev server
+  // (e.g. DEV_ALLOWED_ORIGINS=192.168.1.8 in .env.local). Dev-only; Next
+  // ignores it in production builds.
+  allowedDevOrigins: process.env.DEV_ALLOWED_ORIGINS?.split(",").map((origin) => origin.trim()).filter(Boolean) ?? [],
   // Scanner -> Charts product rename. A framework-level redirect (not a
   // page-level `redirect()` call) so it's the canonical, permanent (308)
   // migration path: checked before the filesystem/page resolution, works
