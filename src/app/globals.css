@@ -142,7 +142,7 @@
      pattern as every other token above - dark values here match the
      page's original hardcoded charcoal palette exactly (zero visual
      change in dark mode), light values are the new warm-light palette. */
-  --landing-bg: #ffffff;
+  --landing-bg: #fafaf9;
   --landing-fg-rgb: 20 23 18;
   --landing-shadow: rgb(20 23 18 / 0.14);
 
@@ -589,7 +589,7 @@ html.lenis body {
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-manrope), var(--font-sans);
-  --background: #ffffff;
+  --background: #fafaf9;
   --card: #ffffff;
   --popover: #ffffff;
   --muted: #f2f3ef;
@@ -681,7 +681,7 @@ html.lenis body {
 }
 
 .landing-tint {
-  background-color: #f6f5f1;
+  background-color: #f3f3f0;
 }
 .dark .landing-tint {
   background-color: #171a14;
@@ -1255,7 +1255,7 @@ html.lenis body {
 }
 
 .landing-footer {
-  background-color: #f8f8f6;
+  background-color: #ffffff;
   border-top: 1px solid var(--landing-border);
 }
 .dark .landing-footer {
