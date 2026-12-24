@@ -186,7 +186,7 @@ export function LoginScreen() {
 
   return (
     <AuthLayout>
-      <div className="max-w-full overflow-hidden">
+      <div className="max-w-full overflow-hidden lg:hidden">
         <BrandLogo
           size="sm"
           className="h-10 gap-1.5 sm:h-12 sm:gap-2"
@@ -195,14 +195,14 @@ export function LoginScreen() {
         />
       </div>
 
-      <h1 className="mt-5 text-xl font-bold tracking-tight text-landing-fg">
+      <h1 className="login-title mt-6 lg:mt-0">
         {mode === "register"
           ? "Create your account"
           : mode === "otp"
             ? "Verify your email"
             : "Welcome back"}
       </h1>
-      <p className="mt-1.5 text-[13px] leading-6 text-landing-text-secondary">
+      <p className="mt-2 text-sm leading-6 text-landing-text-secondary">
         {mode === "otp"
           ? `We've sent a verification code to ${flow.pendingRegistration?.email || "your email"}.`
           : "Continue to your Stock Harvesting workspace."}

@@ -1,0 +1,163 @@
+import type { CSSProperties } from "react";
+import { BarChart3, BellRing, LayoutGrid } from "lucide-react";
+import { HARVEST_EXAMPLE_ROWS } from "@/features/marketing-visuals";
+import { cn } from "@/utils/cn";
+
+function sparklinePath(seed: number) {
+  const points = Array.from({ length: 12 }, (_, i) => {
+    const trend = i * 2.2;
+    const wave =
+      Math.sin(i * 1.3 + seed) * 4 + Math.cos(i * 0.7 + seed * 2) * 2;
+    return [i * 6, 30 - trend - wave] as const;
+  });
+  return points
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`)
+    .join(" ");
+}
+
+const BACKTEST_BARS = [38, 62, 30, 74, 48, 86, 56, 92, 44, 70];
+
+function NoteCard({
+  icon: Icon,
+  title,
+  detail,
+  className,
+  delay,
+}: {
+  icon: typeof BellRing;
+  title: string;
+  detail: string;
+  className: string;
+  delay: number;
+}) {
+  return (
+    <div
+      className={cn(
+        "landing-float-note absolute flex items-center gap-3 rounded-2xl border border-landing-border bg-card px-4 py-3 shadow-[0_16px_40px_rgb(0_0_0_/0.08)]",
+        className,
+      )}
+      style={{ "--landing-note-delay": `${delay}s` } as CSSProperties}
+    >
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-gold/15 text-landing-accent-text">
+        <Icon className="size-4" />
+      </span>
+      <span className="whitespace-nowrap">
+        <span className="block text-[0.8125rem] font-semibold text-foreground">
+          {title}
+        </span>
+        <span className="block font-mono text-[0.6875rem] text-muted-foreground">
+          {detail}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+export function AuthShowcase({ className }: { className?: string }) {
+  const rows = HARVEST_EXAMPLE_ROWS.slice(0, 3);
+
+  return (
+    <div
+      className={cn(
+        "relative mx-auto h-[22rem] w-full max-w-[34rem]",
+        className,
+      )}
+    >
+      <div className="absolute top-10 left-0 z-10 w-[19.5rem] overflow-hidden rounded-2xl border border-landing-border bg-card shadow-[0_24px_60px_rgb(0_0_0_/0.1)]">
+        <div className="flex items-center justify-between border-b border-landing-border px-4 py-3">
+          <span className="font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-landing-text-muted uppercase">
+            Weekly standouts
+          </span>
+          <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
+            This week
+          </span>
+        </div>
+        <ul className="flex flex-col p-1.5">
+          {rows.map((row, index) => (
+            <li
+              key={row.symbol}
+              className={cn(
+                "flex items-center gap-3 rounded-xl px-2.5 py-2.5",
+                index === 0 && "bg-muted/70",
+              )}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.8125rem] font-semibold text-foreground">
+                  {row.symbol}
+                </span>
+                <span className="block truncate text-[0.6875rem] text-muted-foreground">
+                  {row.name}
+                </span>
+              </span>
+              <svg
+                viewBox="0 0 66 36"
+                className="h-7 w-14 shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d={sparklinePath(index + 1)}
+                  fill="none"
+                  stroke="var(--brand-green)"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="w-14 text-right font-mono text-[0.75rem] font-semibold text-brand-green tabular-nums">
+                +{row.changePct.toFixed(2)}%
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <NoteCard
+        icon={BellRing}
+        title="Price alert"
+        detail="NORTHWIND crossed ₹1,300"
+        className="top-0 right-0"
+        delay={0.4}
+      />
+
+      <div
+        className="landing-float-note absolute right-2 bottom-4 w-[15rem] rounded-2xl border border-landing-border bg-card p-4 shadow-[0_24px_60px_rgb(0_0_0_/0.1)]"
+        style={{ "--landing-note-delay": "0.8s" } as CSSProperties}
+      >
+        <div className="flex items-center gap-2">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-brand-gold/15 text-landing-accent-text">
+            <BarChart3 className="size-3.5" />
+          </span>
+          <span className="text-[0.8125rem] font-semibold text-foreground">
+            Backtest ready
+          </span>
+          <span className="ml-auto font-mono text-[0.625rem] text-muted-foreground">
+            SAHYADRI
+          </span>
+        </div>
+        <div className="mt-4 flex h-16 items-end gap-1.5" aria-hidden="true">
+          {BACKTEST_BARS.map((height, index) => (
+            <span
+              key={index}
+              className={cn(
+                "flex-1 rounded-t-sm",
+                index % 3 === 1 ? "bg-brand-gold" : "bg-muted",
+              )}
+              style={{ height: `${height}%` }}
+            />
+          ))}
+        </div>
+        <p className="mt-2 font-mono text-[0.625rem] text-muted-foreground">
+          16 past weeks reviewed
+        </p>
+      </div>
+
+      <NoteCard
+        icon={LayoutGrid}
+        title="Sector strength updated"
+        detail="IT leads this week"
+        className="bottom-0 left-6"
+        delay={1.2}
+      />
+    </div>
+  );
+}

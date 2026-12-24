@@ -1435,7 +1435,7 @@ html.lenis body {
 }
 @media (min-width: 1024px) {
   .login-split {
-    grid-template-columns: 55fr 45fr;
+    grid-template-columns: 52fr 48fr;
   }
 }
 
@@ -1443,7 +1443,11 @@ html.lenis body {
   position: relative;
   display: none;
   overflow: hidden;
+  background-color: #f3f3f0;
   border-right: 1px solid var(--landing-border);
+}
+.dark .login-visual {
+  background-color: #171a14;
 }
 @media (min-width: 1024px) {
   .login-visual {
@@ -1457,33 +1461,26 @@ html.lenis body {
   background-image:
     linear-gradient(var(--landing-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--landing-grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(
-    ellipse 85% 70% at 50% 45%,
-    black 0%,
-    transparent 85%
-  );
+  background-size: 108px 108px;
   pointer-events: none;
 }
 
-.login-visual-mobile {
-  position: relative;
-  height: 116px;
-  margin-inline: -1rem;
-  margin-bottom: 1.25rem;
-  overflow: hidden;
-  border-bottom: 1px solid var(--landing-border);
+.login-showcase-title,
+.login-title {
+  font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgb(var(--landing-fg-rgb));
 }
-@media (min-width: 640px) {
-  .login-visual-mobile {
-    height: 140px;
-    margin-inline: -2rem;
-  }
+
+.login-showcase-title {
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  line-height: 1.1;
 }
-@media (min-width: 1024px) {
-  .login-visual-mobile {
-    display: none;
-  }
+
+.login-title {
+  font-size: 1.75rem;
+  line-height: 1.2;
 }
 
 .login-auth {
@@ -1492,23 +1489,34 @@ html.lenis body {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 1rem;
+  padding: 5rem 1.25rem 4.5rem;
+  background-color: #ffffff;
+}
+.dark .login-auth {
+  background-color: #11140f;
 }
 @media (min-width: 640px) {
   .login-auth {
-    padding: 3rem 2rem;
-  }
-}
-@media (min-width: 1024px) {
-  .login-auth {
-    padding: 3.5rem;
+    padding: 5rem 2rem 4.5rem;
   }
 }
 
 .login-auth-surface {
   width: 100%;
-  max-width: 28rem;
+  max-width: 24rem;
   margin-inline: auto;
+}
+
+.login-legal {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--landing-text-muted);
 }
 
 #cta.landing-section {

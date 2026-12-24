@@ -63,7 +63,7 @@ export function ForgotPasswordScreen() {
 
   return (
     <AuthLayout>
-      <div className="max-w-full overflow-hidden">
+      <div className="max-w-full overflow-hidden lg:hidden">
         <BrandLogo
           size="sm"
           className="h-10 gap-1.5 sm:h-12 sm:gap-2"
@@ -72,8 +72,8 @@ export function ForgotPasswordScreen() {
         />
       </div>
 
-      <h1 className="mt-5 text-xl font-bold tracking-tight text-landing-fg">Reset your password</h1>
-      <p className="mt-1.5 text-[13px] leading-6 text-landing-text-secondary">
+      <h1 className="login-title mt-6 lg:mt-0">Reset your password</h1>
+      <p className="mt-2 text-sm leading-6 text-landing-text-secondary">
         Enter the email on your account and we&apos;ll send you a link to reset your password.
       </p>
 

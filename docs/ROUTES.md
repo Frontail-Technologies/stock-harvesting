@@ -15,7 +15,7 @@ below for its exact rewrite/redirect logic.
 | `/terms` | `src/app/(public)/terms/page.tsx` | Terms of Use (`TERMS_OF_USE`). Indexable |
 | `/disclaimer` | `src/app/(public)/disclaimer/page.tsx` | Not-investment-advice disclaimer (`DISCLAIMER`). Indexable |
 | `/stocks/[exchange]/[symbol]` | `src/app/(public)/stocks/[exchange]/[symbol]/page.tsx` | Server-rendered public stock page (`StockDetailPage`), free without signup. See "Public stock pages" below. Indexable only for BSE 500 members; every other stock renders `noindex, follow` |
-| `/login` | `src/app/(app)/login/page.tsx` | `LoginScreen`, USER portal login (noindex via the `(app)` layout) |
+| `/login` | `src/app/(app)/login/page.tsx` | `LoginScreen`, USER portal login (noindex via the `(app)` layout). `AuthLayout` (shared with forgot/reset password): desktop splits into a tinted grid panel (back-to-home button, logo, "Thousands of stocks, sorted." and `AuthShowcase`, floating example-data cards) and a plain white form column with Terms/Privacy links; phones show only the form column with a back button and the logo |
 
 ## Public pages: shell, legal content and footer
 
