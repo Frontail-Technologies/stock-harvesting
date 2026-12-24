@@ -195,12 +195,19 @@ export function FeatureTabsSection() {
                     setPaused(true);
                   }}
                   className={cn(
-                    "flex w-full cursor-pointer flex-col gap-1 rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
+                    "relative flex w-full cursor-pointer flex-col gap-1 overflow-hidden rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
                     selected
-                      ? "border-landing-border border-t-4 border-t-brand-gold bg-card shadow-lg shadow-black/10"
-                      : "border-transparent hover:bg-card/60",
+                      ? "border-landing-border bg-card"
+                      : "border-transparent hover:bg-card/70",
                   )}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-brand-gold transition-opacity",
+                      selected ? "opacity-100" : "opacity-0",
+                    )}
+                  />
                   <span className="flex items-center gap-3">
                     <span
                       className={cn(
@@ -224,7 +231,9 @@ export function FeatureTabsSection() {
                   <span
                     className={cn(
                       "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
-                      selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                      selected
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0",
                     )}
                   >
                     <span className="overflow-hidden">
