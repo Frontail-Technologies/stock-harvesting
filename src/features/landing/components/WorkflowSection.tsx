@@ -61,7 +61,7 @@ export function WorkflowSection() {
   return (
     <section
       id="workflow"
-      className="landing-section relative"
+      className="landing-section landing-tint relative"
       aria-labelledby="workflow-heading"
     >
       <div className="landing-container relative">

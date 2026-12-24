@@ -52,7 +52,7 @@ function FaqItem({
         "rounded-2xl border transition-colors",
         open
           ? "border-brand-gold bg-card shadow-sm"
-          : "border-transparent bg-muted/70 hover:bg-muted",
+          : "border-landing-border bg-card hover:border-landing-border-strong",
       )}
     >
       <button

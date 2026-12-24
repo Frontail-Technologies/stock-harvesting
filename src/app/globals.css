@@ -680,6 +680,13 @@ html.lenis body {
   }
 }
 
+.landing-tint {
+  background-color: #f6f5f1;
+}
+.dark .landing-tint {
+  background-color: #171a14;
+}
+
 .landing-feature-stage {
   position: relative;
   display: flex;

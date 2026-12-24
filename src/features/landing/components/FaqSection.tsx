@@ -8,7 +8,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="landing-section relative"
+      className="landing-section landing-tint relative"
       aria-labelledby="faq-heading"
     >
       <div className="landing-container relative grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
