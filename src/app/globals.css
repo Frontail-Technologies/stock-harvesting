@@ -680,6 +680,25 @@ html.lenis body {
   }
 }
 
+.landing-feature-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  background-color: #181c15;
+  background-image: radial-gradient(rgb(236 238 230 / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px rgb(236 238 230 / 0.06);
+}
+@media (max-width: 639px) {
+  .landing-feature-stage {
+    padding: 1rem;
+  }
+}
+
 .landing-feature-title {
   font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
   font-stretch: 112%;
@@ -688,6 +707,10 @@ html.lenis body {
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: rgb(var(--landing-fg-rgb));
+}
+
+.landing-feature-title.landing-feature-item-title {
+  font-size: 1.125rem;
 }
 
 .landing-unframed > [role="img"] {

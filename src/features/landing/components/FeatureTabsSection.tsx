@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ComponentType } from "react";
+import { useEffect, useId, useState, type ComponentType } from "react";
 import {
   BarChart3,
   BellRing,
@@ -58,10 +58,7 @@ const FEATURES: Feature[] = [
     access: "Free account",
     Visual: function SectorsVisual() {
       return (
-        <PlatformWidgetsVisual
-          count={4}
-          className="sm:grid-cols-2 xl:grid-cols-2"
-        />
+        <PlatformWidgetsVisual count={2} className="w-full sm:grid-cols-2" />
       );
     },
   },
@@ -127,10 +124,23 @@ const FEATURES: Feature[] = [
   },
 ];
 
+const ADVANCE_MS = 7000;
+
 export function FeatureTabsSection() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const baseId = useId();
   const feature = FEATURES[active];
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setActive((index) => (index + 1) % FEATURES.length),
+      ADVANCE_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
     <section
@@ -150,11 +160,30 @@ export function FeatureTabsSection() {
           title={["What we take ", "off your plate", "."]}
         />
 
-        <Reveal delay={0.1} className="mt-12">
+        <ol className="mt-12 flex flex-col gap-10 lg:hidden">
+          {FEATURES.map((item) => (
+            <li key={item.id} className="flex flex-col gap-5">
+              <FeatureText feature={item} />
+              <div className="landing-feature-stage dark">
+                <item.Visual />
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <Reveal
+          delay={0.1}
+          className="mt-16 hidden items-center gap-12 lg:grid lg:grid-cols-[0.85fr_1.15fr] xl:gap-16"
+        >
           <div
             role="tablist"
             aria-label="Features"
-            className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-2xl border border-landing-border bg-card p-1.5"
+            aria-orientation="vertical"
+            className="flex flex-col gap-1.5"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
           >
             {FEATURES.map((item, index) => {
               const selected = index === active;
@@ -166,16 +195,47 @@ export function FeatureTabsSection() {
                   id={`${baseId}-tab-${item.id}`}
                   aria-selected={selected}
                   aria-controls={`${baseId}-panel`}
-                  onClick={() => setActive(index)}
+                  onClick={() => {
+                    setActive(index);
+                    setPaused(true);
+                  }}
                   className={cn(
-                    "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
+                    "flex w-full cursor-pointer flex-col gap-2 rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
                     selected
-                      ? "bg-brand-gold text-brand-charcoal"
-                      : "text-landing-text-body hover:bg-landing-border hover:text-foreground",
+                      ? "border-landing-border border-t-4 border-t-brand-gold bg-card shadow-lg shadow-black/10"
+                      : "border-transparent hover:bg-card/60",
                   )}
                 >
-                  <item.icon className="size-4" />
-                  {item.tab}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={cn(
+                        "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors",
+                        selected
+                          ? "bg-brand-gold text-brand-charcoal"
+                          : "bg-muted text-landing-text-muted",
+                      )}
+                    >
+                      <item.icon className="size-4" />
+                    </span>
+                    <span className="landing-feature-title landing-feature-item-title">
+                      {item.title}
+                    </span>
+                    {item.access === "Free" && (
+                      <span className="ml-auto rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
+                        Free
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    className={cn(
+                      "pl-11 text-sm leading-relaxed transition-colors",
+                      selected
+                        ? "text-landing-text-strong"
+                        : "text-landing-text-muted",
+                    )}
+                  >
+                    {item.burden} {item.relief}
+                  </span>
                 </button>
               );
             })}
@@ -185,34 +245,31 @@ export function FeatureTabsSection() {
             id={`${baseId}-panel`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${feature.id}`}
-            className="mt-12 grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16"
+            className="landing-feature-stage dark min-h-[30rem]"
           >
-            <div
-              key={`${feature.id}-text`}
-              className="landing-tab-swap max-w-md"
-            >
-              <span className="font-mono text-[0.6875rem] tracking-[0.16em] text-landing-accent-text uppercase">
-                {feature.access}
-              </span>
-              <h3 className="landing-feature-title mt-3">{feature.title}</h3>
-              <p className="mt-4 text-lg leading-relaxed">
-                <span className="text-landing-text-muted">
-                  {feature.burden}
-                </span>{" "}
-                <span className="text-landing-text-strong">
-                  {feature.relief}
-                </span>
-              </p>
-            </div>
-            <div
-              key={`${feature.id}-visual`}
-              className="landing-tab-swap min-w-0"
-            >
+            <div key={feature.id} className="landing-tab-swap w-full">
               <feature.Visual />
             </div>
           </div>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function FeatureText({ feature }: { feature: Feature }) {
+  return (
+    <div>
+      <span className="flex items-center gap-3">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-charcoal">
+          <feature.icon className="size-4" />
+        </span>
+        <span className="landing-feature-title text-xl">{feature.title}</span>
+      </span>
+      <p className="mt-2 pl-11 text-base leading-relaxed">
+        <span className="text-landing-text-muted">{feature.burden}</span>{" "}
+        <span className="text-landing-text-strong">{feature.relief}</span>
+      </p>
+    </div>
   );
 }

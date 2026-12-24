@@ -190,8 +190,9 @@ imports these components. Treat reviving either as a real feature task.
   among six, never the headline. Order: `HeroSection` (centred headline, "Open free
   charts" + account CTA; `HeroShowcase` = a large `PlatformChartVisual` over the
   `HarvestField` dot-field canvas, with example update notes floating around
-  it), `NoiseVsListSection`, `FeatureTabsSection` (tabs that swap a large
-  product view: charts, sectors, weekly standouts, backtest, alerts, share —
+  it), `NoiseVsListSection`, `FeatureTabsSection` (left: a vertical list of features, the active
+  one a card with a gold top edge, auto-advancing until hovered; right: a dark
+  dotted stage showing that feature's product view: charts, sectors, weekly standouts, backtest, alerts, share —
   each with a burden → relief line),
   `WorkflowSection` (3 steps; `UpdatesStackVisual`), `FreeVsAccountSection`,
   `MarketsSection`, `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`
