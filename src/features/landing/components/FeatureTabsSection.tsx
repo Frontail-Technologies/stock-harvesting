@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useId, useState, type ComponentType } from "react";
+import { useId, useState, type ComponentType } from "react";
 import {
   BarChart3,
   ChevronDown,
-  ChevronRight,
   BellRing,
   CandlestickChart,
   LayoutGrid,
@@ -31,7 +30,6 @@ type Feature = {
   title: string;
   burden: string;
   relief: string;
-  access: "Free" | "Free account";
   Visual: ComponentType;
 };
 
@@ -43,7 +41,6 @@ const FEATURES: Feature[] = [
     title: "Free charts for every stock",
     burden: "Instead of hunting for a clean chart,",
     relief: "open any stock in one search, daily to monthly.",
-    access: "Free",
     Visual: function ChartsVisual() {
       return (
         <PlatformChartVisual compact className="shadow-2xl shadow-black/20" />
@@ -57,7 +54,6 @@ const FEATURES: Feature[] = [
     title: "Sector and index strength",
     burden: "Instead of checking sectors one by one,",
     relief: "see which ones are strongest at a glance.",
-    access: "Free account",
     Visual: function SectorsVisual() {
       return (
         <PlatformWidgetsVisual count={2} className="w-full sm:grid-cols-2" />
@@ -71,7 +67,6 @@ const FEATURES: Feature[] = [
     title: "Weekly standouts",
     burden: "Instead of scanning thousands of stocks,",
     relief: "see the few showing unusual weekly strength.",
-    access: "Free account",
     Visual: function StandoutsVisual() {
       return (
         <PlatformHarvestTableVisual
@@ -89,7 +84,6 @@ const FEATURES: Feature[] = [
     title: "Backtest history",
     burden: "Instead of guessing how a setup behaved before,",
     relief: "see what happened in its past weeks.",
-    access: "Free account",
     Visual: function BacktestVisual() {
       return (
         <PlatformBacktestVisual
@@ -107,7 +101,6 @@ const FEATURES: Feature[] = [
     title: "Watchlists and price alerts",
     burden: "Instead of watching prices all day,",
     relief: "get alerted when a level is crossed.",
-    access: "Free account",
     Visual: function AlertsVisual() {
       return <PlatformWatchlistVisual className="mx-auto max-w-xl" />;
     },
@@ -119,31 +112,27 @@ const FEATURES: Feature[] = [
     title: "Snapshots and share links",
     burden: "Instead of screenshots and cropping,",
     relief: "download or share the exact chart view.",
-    access: "Free",
     Visual: function ShareVisual() {
       return <PlatformShareVisual />;
     },
   },
 ];
 
-const ADVANCE_MS = 7000;
-
 export function FeatureTabsSection() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [expanded, setExpanded] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState<number | null>(0);
   const baseId = useId();
   const feature = FEATURES[active];
 
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px)").matches) return;
-    const timer = window.setInterval(
-      () => setActive((index) => (index + 1) % FEATURES.length),
-      ADVANCE_MS,
-    );
-    return () => window.clearInterval(timer);
-  }, [paused]);
+  function selectTab(index: number) {
+    if (index === active) {
+      setExpanded((value) => !value);
+      return;
+    }
+    setActive(index);
+    setExpanded(true);
+  }
 
   return (
     <section
@@ -160,7 +149,7 @@ export function FeatureTabsSection() {
 
         <div className="mt-10 flex flex-col gap-2 lg:hidden">
           {FEATURES.map((item, index) => {
-            const open = index === active;
+            const open = index === mobileOpen;
             return (
               <div
                 key={item.id}
@@ -172,10 +161,7 @@ export function FeatureTabsSection() {
                 <button
                   type="button"
                   aria-expanded={open}
-                  onClick={() => {
-                    setActive(index);
-                    setPaused(true);
-                  }}
+                  onClick={() => setMobileOpen(open ? null : index)}
                   className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                 >
                   <span
@@ -191,11 +177,6 @@ export function FeatureTabsSection() {
                   <span className="landing-feature-title landing-feature-item-title flex-1">
                     {item.title}
                   </span>
-                  {item.access === "Free" && (
-                    <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
-                      Free
-                    </span>
-                  )}
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(
@@ -230,13 +211,10 @@ export function FeatureTabsSection() {
             aria-label="Features"
             aria-orientation="vertical"
             className="flex flex-col gap-1.5"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
           >
             {FEATURES.map((item, index) => {
               const selected = index === active;
+              const showText = selected && expanded;
               return (
                 <button
                   key={item.id}
@@ -245,10 +223,8 @@ export function FeatureTabsSection() {
                   id={`${baseId}-tab-${item.id}`}
                   aria-selected={selected}
                   aria-controls={`${baseId}-panel`}
-                  onClick={() => {
-                    setActive(index);
-                    setPaused(true);
-                  }}
+                  aria-expanded={showText}
+                  onClick={() => selectTab(index)}
                   className={cn(
                     "relative flex w-full cursor-pointer flex-col gap-1 overflow-hidden rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
                     selected
@@ -277,27 +253,20 @@ export function FeatureTabsSection() {
                     <span className="landing-feature-title landing-feature-item-title">
                       {item.title}
                     </span>
-                    <span className="ml-auto flex items-center gap-2">
-                      {item.access === "Free" && (
-                        <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
-                          Free
-                        </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn(
+                        "ml-auto size-4 shrink-0 transition-transform duration-300",
+                        showText
+                          ? "rotate-180 text-foreground"
+                          : "text-landing-text-muted",
                       )}
-                      <ChevronRight
-                        aria-hidden="true"
-                        className={cn(
-                          "size-4 shrink-0 transition-transform duration-300",
-                          selected
-                            ? "translate-x-0.5 text-foreground"
-                            : "text-landing-text-muted",
-                        )}
-                      />
-                    </span>
+                    />
                   </span>
                   <span
                     className={cn(
                       "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
-                      selected
+                      showText
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0",
                     )}

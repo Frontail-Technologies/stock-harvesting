@@ -191,8 +191,9 @@ imports these components. Treat reviving either as a real feature task.
   charts" + account CTA; `HeroShowcase` = a large `PlatformChartVisual` over the
   `HarvestField` dot-field canvas, with example update notes floating around
   it), `NoiseVsListSection`, `FeatureTabsSection` (left: a vertical list of features, the active
-  one a card with a gold top edge, auto-advancing until hovered; right: a dark
-  dotted stage showing that feature's product view: charts, sectors, weekly standouts, backtest, alerts, share —
+  one a card with a gold left edge; the first feature starts open and clicking the
+  open item toggles its text, no auto-advance and no "Free" badges; mobile is an
+  accordion that also starts on the first item and toggles; right: a dotted stage showing that feature's product view: charts, sectors, weekly standouts, backtest, alerts, share —
   each with a burden → relief line),
   `WorkflowSection` (three simple cards on a tinted band: a scaled product visual on top — segment picker, updates feed, watchlist — and the step text below),
   `MarketsSection` (fact list beside a dotted India map, `IndiaDotMap`), `FaqSection` (tinted band, like `WorkflowSection`), `FinalCtaSection`
