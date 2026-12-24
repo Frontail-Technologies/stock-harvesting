@@ -1271,7 +1271,6 @@ html.lenis body {
 
 .landing-footer {
   background-color: #ffffff;
-  border-top: 1px solid var(--landing-border);
 }
 .dark .landing-footer {
   background-color: #151812;
@@ -1282,7 +1281,7 @@ html.lenis body {
   position: relative;
   display: grid;
   gap: 2.5rem;
-  padding-block: 5.25rem 4.25rem;
+  padding-block: 3rem 4.25rem;
 }
 @media (min-width: 768px) {
   .landing-footer-main {
