@@ -107,7 +107,7 @@ export function FinalCtaSection() {
             className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgb(20_20_20/0.25)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_right,transparent,black)]"
             aria-hidden="true"
           />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_auto_auto] lg:gap-12">
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
             <div>
               <h2
                 id="cta-heading"
@@ -120,20 +120,19 @@ export function FinalCtaSection() {
                 {LANDING_COVERAGE.stockCount} Indian stocks, sorted and kept up
                 to date. Start with a free chart.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/charts"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-charcoal px-6 text-sm font-bold text-brand-gold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-gold focus-visible:outline-none"
+                >
+                  Open free charts
+                  <ArrowRight className="size-4" />
+                </Link>
+                <LandingOpenWorkspaceLink className="inline-flex h-12 items-center rounded-lg border-2 border-brand-charcoal/80 px-6 text-sm font-bold text-brand-charcoal transition-colors hover:bg-brand-charcoal/10 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:outline-none" />
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/charts"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-charcoal px-6 text-sm font-bold text-brand-gold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-gold focus-visible:outline-none"
-              >
-                Open free charts
-                <ArrowRight className="size-4" />
-              </Link>
-              <LandingOpenWorkspaceLink className="inline-flex h-12 items-center rounded-lg border-2 border-brand-charcoal/80 px-6 text-sm font-bold text-brand-charcoal transition-colors hover:bg-brand-charcoal/10 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:outline-none" />
-            </div>
-
-            <HarvestRiseArt className="hidden h-36 w-auto lg:block xl:h-40" />
+            <HarvestRiseArt className="hidden h-40 w-auto lg:block xl:h-44" />
           </div>
         </Reveal>
       </div>

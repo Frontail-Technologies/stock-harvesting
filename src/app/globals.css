@@ -608,7 +608,7 @@ html.lenis body {
 .landing-hero-title,
 .landing-section-heading {
   font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
-  font-stretch: 112%;
+  font-stretch: 100%;
 }
 
 .landing-container {
@@ -720,7 +720,7 @@ html.lenis body {
 
 .landing-feature-title {
   font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);
-  font-stretch: 112%;
+  font-stretch: 100%;
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.15;

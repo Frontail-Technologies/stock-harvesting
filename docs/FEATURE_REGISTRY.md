@@ -199,8 +199,8 @@ imports these components. Treat reviving either as a real feature task.
   (short brand-gold banner: heading, two dark buttons and a small custom
   SVG of rising candles topped with wheat). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),
   one page background (no section bands), numbers only for the real steps.
-  Landing type: headings in Archivo (`--font-archivo`, `font-stretch: 112%`)
-  via `.landing-hero-title` / `.landing-section-heading` /
+  Landing type: headings in Archivo (`--font-archivo`)
+  (normal width, `font-stretch: 100%`) via `.landing-hero-title` / `.landing-section-heading` /
   `.landing-feature-title`; body Manrope; prices and labels IBM Plex Mono.
   `.landing-root` re-tints the app colour tokens (`--background`, `--card`,
   `--popover`, `--muted`, `--border`) to the landing field palette so the
