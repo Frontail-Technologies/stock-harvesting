@@ -126,15 +126,15 @@ export function AuthShowcase({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative mx-auto h-[28rem] w-full max-w-[34rem]",
+        "relative mx-auto h-[26rem] w-full max-w-[34rem]",
         className,
       )}
     >
       <div
-        className="landing-float-note absolute top-12 right-0 left-6"
+        className="landing-float-note absolute top-0 left-0 w-[18.5rem]"
         style={{ "--landing-note-delay": "0.1s" } as CSSProperties}
       >
-        <div className="w-[40rem] [zoom:0.7]">
+        <div className="w-[40rem] [zoom:0.4625]">
           <PlatformChartVisual
             compact
             className="shadow-[0_24px_60px_rgb(0_0_0_/0.12)]"
@@ -142,7 +142,7 @@ export function AuthShowcase({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 z-10 w-[18.5rem] overflow-hidden rounded-2xl border border-landing-border bg-card shadow-[0_24px_60px_rgb(0_0_0_/0.1)]">
+      <div className="absolute top-[10rem] left-0 z-10 w-[18.5rem] overflow-hidden rounded-2xl border border-landing-border bg-card shadow-[0_24px_60px_rgb(0_0_0_/0.1)]">
         <div className="flex items-center justify-between border-b border-landing-border px-4 py-3">
           <span className="font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-landing-text-muted uppercase">
             Weekly standouts
@@ -199,12 +199,12 @@ export function AuthShowcase({ className }: { className?: string }) {
         icon={BellRing}
         title="Price alert"
         detail={scene.alert}
-        className="top-0 left-0 z-20"
+        className="top-5 right-0 z-20"
         delay={0.4}
       />
 
       <div
-        className="landing-float-note absolute right-0 bottom-0 z-10 w-[14.5rem] rounded-2xl border border-landing-border bg-card p-4 shadow-[0_24px_60px_rgb(0_0_0_/0.1)]"
+        className="landing-float-note absolute right-0 bottom-0 z-10 w-[14rem] rounded-2xl border border-landing-border bg-card p-4 shadow-[0_24px_60px_rgb(0_0_0_/0.1)]"
         style={{ "--landing-note-delay": "0.8s" } as CSSProperties}
       >
         <div className="flex items-center gap-2">
@@ -242,7 +242,7 @@ export function AuthShowcase({ className }: { className?: string }) {
         icon={LayoutGrid}
         title="Sector strength updated"
         detail={scene.sector}
-        className="top-[8.5rem] right-0 z-20"
+        className="top-[9.5rem] right-0 z-20"
         delay={1.2}
       />
     </div>
