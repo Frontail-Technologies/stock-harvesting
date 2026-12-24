@@ -24,7 +24,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     <div className="login-split bg-landing-bg">
       <div className="login-visual">
         <div
-          className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]"
+          className="pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)] dark:opacity-35"
           aria-hidden="true"
         >
           <HarvestField className="absolute inset-0" columns={56} rows={64} />

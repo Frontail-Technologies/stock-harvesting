@@ -1443,7 +1443,7 @@ html.lenis body {
   position: relative;
   display: none;
   overflow: hidden;
-  background-color: #f3f3f0;
+  background-color: #f8f8f6;
   border-right: 1px solid var(--landing-border);
 }
 .dark .login-visual {
