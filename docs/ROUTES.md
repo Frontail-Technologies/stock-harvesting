@@ -10,6 +10,8 @@ below for its exact rewrite/redirect logic.
 |---|---|---|
 | `/` | `src/app/page.tsx` | Landing page. Indexable, sitemap-listed |
 | `/about` | `src/app/(public)/about/page.tsx` | `AboutPage` (`src/features/company`). Indexable |
+| `/features` | `src/app/(public)/features/page.tsx` | `FeaturesIndexPage` (`src/features/feature-pages`): one card per feature with its product visual. Indexable, in the sitemap |
+| `/features/[slug]` | `src/app/(public)/features/[slug]/page.tsx` | `FeatureDetailPage` for `charts`, `sector-strength`, `weekly-standouts`, `backtest`, `alerts`, `snapshots` (static params, `dynamicParams = false`, anything else 404s). Sections: hero with product visual, four benefit cards with `SpotArt` illustrations, three steps, "Inside the product" rows, "What it is not" limits + disclaimer link, FAQ (+ FAQPage JSON-LD), related features, final CTA. Indexable, in the sitemap |
 | `/contact` | `src/app/(public)/contact/page.tsx` | `ContactPage` — mailto links to `SUPPORT_EMAIL` (no backend form). Indexable |
 | `/privacy` | `src/app/(public)/privacy/page.tsx` | Privacy Policy (`LegalDocument` + `PRIVACY_POLICY`, `src/features/legal`). Indexable |
 | `/terms` | `src/app/(public)/terms/page.tsx` | Terms of Use (`TERMS_OF_USE`). Indexable |

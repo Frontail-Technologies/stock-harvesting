@@ -1427,6 +1427,45 @@ html.lenis body {
   color: var(--landing-text-subtle);
 }
 
+.feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--landing-border);
+  border-radius: 999px;
+  background-color: var(--card);
+  padding: 0.375rem 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--landing-text-secondary);
+}
+.feature-pill::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: var(--brand-gold);
+  transform: rotate(45deg);
+}
+
+.spot-art {
+  --spot-gold: #f5b800;
+  --spot-gold-soft: #fde59a;
+  --spot-ink: #1c201a;
+  --spot-paper: #ffffff;
+  --spot-shade: #e7e8e1;
+  --spot-line: #c9cbc1;
+}
+.dark .spot-art {
+  --spot-gold-soft: #6b5a1c;
+  --spot-ink: #e9ebe3;
+  --spot-paper: #262b22;
+  --spot-shade: #1d211a;
+  --spot-line: #4a5043;
+}
+
 .login-split {
   display: grid;
   grid-template-columns: 1fr;

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { buildFeaturePageHref, FEATURE_PAGES } from "@/features/feature-pages";
 import { buildStockPageHref, fetchPublicIndexableStocks } from "@/features/stock-detail";
 import { absoluteUrl } from "@/utils/seo";
 
@@ -6,6 +7,12 @@ export const dynamic = "force-dynamic";
 
 const STATIC_PAGES: Array<{ path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/features", changeFrequency: "monthly", priority: 0.8 },
+  ...FEATURE_PAGES.map((feature) => ({
+    path: buildFeaturePageHref(feature.slug),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
   { path: "/about", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.4 },
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },

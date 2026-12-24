@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useState, type ComponentType } from "react";
+import Link from "next/link";
 import {
   BarChart3,
+  ArrowRight,
   ChevronDown,
   BellRing,
   CandlestickChart,
@@ -25,6 +27,7 @@ import { Reveal } from "./Reveal";
 
 type Feature = {
   id: string;
+  href: string;
   tab: string;
   icon: LucideIcon;
   title: string;
@@ -36,6 +39,7 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     id: "charts",
+    href: "/features/charts",
     tab: "Charts",
     icon: CandlestickChart,
     title: "Free charts for every stock",
@@ -49,6 +53,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: "sectors",
+    href: "/features/sector-strength",
     tab: "Sectors",
     icon: LayoutGrid,
     title: "Sector and index strength",
@@ -62,6 +67,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: "standouts",
+    href: "/features/weekly-standouts",
     tab: "Weekly standouts",
     icon: Star,
     title: "Weekly standouts",
@@ -79,6 +85,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: "backtest",
+    href: "/features/backtest",
     tab: "Backtest",
     icon: BarChart3,
     title: "Backtest history",
@@ -96,6 +103,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: "alerts",
+    href: "/features/alerts",
     tab: "Alerts",
     icon: BellRing,
     title: "Watchlists and price alerts",
@@ -107,6 +115,7 @@ const FEATURES: Feature[] = [
   },
   {
     id: "share",
+    href: "/features/snapshots",
     tab: "Share",
     icon: Share2,
     title: "Snapshots and share links",
@@ -195,6 +204,13 @@ export function FeatureTabsSection() {
                         <item.Visual />
                       </div>
                     </div>
+                    <Link
+                      href={item.href}
+                      className="mt-3 inline-flex items-center gap-1 pl-11 text-sm font-semibold text-foreground"
+                    >
+                      Learn more
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
               </div>
@@ -292,6 +308,16 @@ export function FeatureTabsSection() {
               <feature.Visual />
             </div>
           </div>
+          <Link
+            href={feature.href}
+            className="group -mt-8 inline-flex w-fit items-center gap-1 justify-self-end text-sm font-semibold text-foreground lg:col-start-2"
+          >
+            Learn more about {feature.title.toLowerCase()}
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
         </Reveal>
       </div>
     </section>

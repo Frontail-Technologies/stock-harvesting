@@ -16,7 +16,7 @@ type RouteParams = { exchange: string; symbol: string };
 
 const STOCK_DETAIL_NAV_LINKS = [
   { label: "Charts", href: "/charts" },
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/features" },
   { label: "Stocks", href: "/#stocks" },
 ];
 

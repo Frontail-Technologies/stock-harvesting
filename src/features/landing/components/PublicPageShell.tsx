@@ -4,6 +4,7 @@ import { Navbar, type LandingNavLink } from "./Navbar";
 
 const PUBLIC_PAGE_NAV_LINKS: LandingNavLink[] = [
   { label: "Charts", href: "/charts" },
+  { label: "Features", href: "/features" },
   { label: "How it Works", href: "/#workflow" },
   { label: "Stocks", href: "/#stocks" },
   { label: "About", href: "/about" },

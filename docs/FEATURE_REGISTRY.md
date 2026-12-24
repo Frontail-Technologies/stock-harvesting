@@ -178,6 +178,18 @@ imports these components. Treat reviving either as a real feature task.
   and Disclaimer content, `SUPPORT_EMAIL`, `LEGAL_LINKS`/`COMPANY_LINKS`
   (used by the footer) and `buildPublicPageMetadata`.
 - `src/features/company` — `AboutPage`, `ContactPage`.
+- `src/features/feature-pages` — public feature detail pages. All copy and
+  structure lives in `lib/feature-pages.ts` (`FEATURE_PAGES`, one entry per
+  slug); `FeatureDetailPage` / `FeaturesIndexPage` render it with the landing
+  pieces (`LandingSectionHeading`, `FaqAccordion`, `FinalCtaSection`,
+  `HarvestField`). `FeatureVisual` maps a visual key to a
+  `marketing-visuals` replica; `SpotArt` holds the 24 small benefit
+  illustrations (one SVG kit, colours from the `.spot-art` CSS variables so
+  they follow the theme). Rules: plain words, "Example data" under product
+  visuals, no Weekly Strong method or thresholds, no return or hit-ratio
+  figures, and every page states what the feature is not. Linked from the
+  landing feature list ("Learn more"), the navbar on public pages and the
+  footer.
 - `LandingSectionHeading` / `LandingTitleText` (`src/features/landing/components`)
   — the one heading shape for landing sections: a mono eyebrow label (no numbers;
   sections are not a sequence) and a
