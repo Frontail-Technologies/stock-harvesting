@@ -19,7 +19,7 @@ function HarvestRiseArt({ className }: { className?: string }) {
       <path
         d="M10 112 C 70 104, 120 88, 214 30"
         fill="none"
-        stroke="rgb(20 20 20 / 0.35)"
+        stroke="rgb(245 184 0 / 0.45)"
         strokeWidth="1.6"
         strokeDasharray="4 5"
         strokeLinecap="round"
@@ -27,7 +27,7 @@ function HarvestRiseArt({ className }: { className?: string }) {
       <path
         d="M206 26 l10 2 -4 9"
         fill="none"
-        stroke="rgb(20 20 20 / 0.45)"
+        stroke="rgb(245 184 0 / 0.7)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -42,7 +42,7 @@ function HarvestRiseArt({ className }: { className?: string }) {
               x2={candle.x}
               y1={candle.high}
               y2={candle.low}
-              stroke="#141414"
+              stroke="#f5b800"
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -52,8 +52,8 @@ function HarvestRiseArt({ className }: { className?: string }) {
               width="14"
               height={Math.max(height, 4)}
               rx="2.5"
-              fill={candle.down ? "#fff7d6" : "#141414"}
-              stroke="#141414"
+              fill={candle.down ? "#141414" : "#f5b800"}
+              stroke="#f5b800"
               strokeWidth="2"
             />
           </g>
@@ -63,7 +63,7 @@ function HarvestRiseArt({ className }: { className?: string }) {
         <path
           d="M0 0 C 1 -8, 0 -14, 0 -20"
           fill="none"
-          stroke="#141414"
+          stroke="#f5b800"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -75,7 +75,7 @@ function HarvestRiseArt({ className }: { className?: string }) {
               rx="2.4"
               ry="4"
               transform={`rotate(-26 -3 ${-22 - index * 6})`}
-              fill="#141414"
+              fill="#f5b800"
             />
             <ellipse
               cx={3}
@@ -83,11 +83,11 @@ function HarvestRiseArt({ className }: { className?: string }) {
               rx="2.4"
               ry="4"
               transform={`rotate(26 3 ${-24 - index * 6})`}
-              fill="#141414"
+              fill="#f5b800"
             />
           </g>
         ))}
-        <ellipse cx="0" cy="-42" rx="2.2" ry="4.2" fill="#141414" />
+        <ellipse cx="0" cy="-42" rx="2.2" ry="4.2" fill="#f5b800" />
       </g>
     </svg>
   );
@@ -102,9 +102,9 @@ export function FinalCtaSection() {
       aria-labelledby="cta-heading"
     >
       <div className="landing-container relative">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-brand-gold px-6 py-10 text-brand-charcoal sm:px-10 md:py-12 lg:px-14">
+        <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#141414] px-6 py-10 text-white sm:px-10 md:py-12 lg:px-14">
           <div
-            className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgb(20_20_20/0.25)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_right,transparent,black)]"
+            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgb(255_255_255/0.14)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_right,transparent,black)]"
             aria-hidden="true"
           />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
@@ -112,23 +112,24 @@ export function FinalCtaSection() {
               <h2
                 id="cta-heading"
                 className="landing-section-heading text-balance"
-                style={{ color: "var(--brand-charcoal)" }}
+                style={{ color: "#ffffff" }}
               >
-                Let the market come to you.
+                Let the market{" "}
+                <span style={{ color: "var(--brand-gold)" }}>come to you</span>.
               </h2>
-              <p className="mt-3 max-w-md text-base font-medium text-brand-charcoal/75">
+              <p className="mt-3 max-w-md text-base font-medium text-white/70">
                 {LANDING_COVERAGE.stockCount} Indian stocks, sorted and kept up
                 to date. Start with a free chart.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/charts"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-charcoal px-6 text-sm font-bold text-brand-gold transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-gold focus-visible:outline-none"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-brand-charcoal transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] focus-visible:outline-none"
                 >
                   Open free charts
                   <ArrowRight className="size-4" />
                 </Link>
-                <LandingOpenWorkspaceLink className="inline-flex h-12 items-center rounded-lg border-2 border-brand-charcoal/80 px-6 text-sm font-bold text-brand-charcoal transition-colors hover:bg-brand-charcoal/10 focus-visible:ring-2 focus-visible:ring-brand-charcoal focus-visible:outline-none" />
+                <LandingOpenWorkspaceLink className="inline-flex h-12 items-center rounded-lg border border-white/25 px-6 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:outline-none" />
               </div>
             </div>
 
