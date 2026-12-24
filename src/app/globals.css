@@ -1255,8 +1255,11 @@ html.lenis body {
 }
 
 .landing-footer {
-  background-color: var(--landing-bg);
+  background-color: #f8f8f6;
   border-top: 1px solid var(--landing-border);
+}
+.dark .landing-footer {
+  background-color: #151812;
 }
 
 
