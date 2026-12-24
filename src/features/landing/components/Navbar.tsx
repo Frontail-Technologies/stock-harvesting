@@ -37,9 +37,9 @@ export function Navbar({
         sticky ? "sticky top-0" : "fixed top-0",
       )}
     >
-      <div className="landing-container flex h-16 items-center gap-6">
+      <div className="landing-container flex h-16 items-center gap-8 md:h-20">
         <Link href="/" aria-label="Stock Harvesting home" className="shrink-0">
-          <BrandLogo size="sm" textClassName="text-lg" />
+          <BrandLogo size="sm" textClassName="text-xl md:text-2xl" />
         </Link>
 
         <nav
@@ -54,7 +54,7 @@ export function Navbar({
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <div className="hidden lg:block lg:w-52">
+          <div className="hidden lg:block lg:w-60">
             <GlobalSearchNavbarField />
           </div>
           <div className="flex lg:hidden">
@@ -80,7 +80,7 @@ export function Navbar({
           <Link
             href={signedIn ? cta.href : "/charts"}
             className={cn(
-              "landing-btn-primary hidden h-9 items-center px-4 text-sm sm:inline-flex",
+              "landing-btn-primary hidden h-10 items-center px-5 text-sm sm:inline-flex md:h-11",
               cta.status === "loading" && "invisible",
             )}
           >
