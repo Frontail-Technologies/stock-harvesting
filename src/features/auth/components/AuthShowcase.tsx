@@ -19,7 +19,11 @@ function sparklinePath(seed: number) {
 
 const SCENES = [
   {
-    rows: [0, 1, 2],
+    rows: [
+      { index: 0, move: 14.6 },
+      { index: 1, move: 12.3 },
+      { index: 2, move: 10.8 },
+    ],
     alert: "NORTHWIND crossed ₹1,300",
     sector: "IT leads this week",
     backtest: {
@@ -29,7 +33,11 @@ const SCENES = [
     },
   },
   {
-    rows: [3, 4, 5],
+    rows: [
+      { index: 3, move: 16.2 },
+      { index: 4, move: 11.9 },
+      { index: 5, move: 10.4 },
+    ],
     alert: "VEDANTSTL crossed ₹840",
     sector: "Metals moved up to 2nd",
     backtest: {
@@ -39,7 +47,11 @@ const SCENES = [
     },
   },
   {
-    rows: [2, 5, 0],
+    rows: [
+      { index: 2, move: 13.7 },
+      { index: 5, move: 12.1 },
+      { index: 0, move: 10.6 },
+    ],
     alert: "KONKANPH fell below ₹1,120",
     sector: "Pharma strongest today",
     backtest: {
@@ -105,8 +117,8 @@ export function AuthShowcase({ className }: { className?: string }) {
 
   const scene = SCENES[sceneIndex];
   const rows = scene.rows
-    .map((index) => HARVEST_EXAMPLE_ROWS[index])
-    .sort((a, b) => b.changePct - a.changePct);
+    .map(({ index, move }) => ({ ...HARVEST_EXAMPLE_ROWS[index], move }))
+    .sort((a, b) => b.move - a.move);
 
   return (
     <div
@@ -121,10 +133,14 @@ export function AuthShowcase({ className }: { className?: string }) {
             Weekly standouts
           </span>
           <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
-            This week
+            Example data
           </span>
         </div>
-        <ul className="flex flex-col p-1.5">
+        <div className="flex items-center justify-between px-4 pt-2.5 font-mono text-[0.5625rem] tracking-[0.12em] text-landing-text-muted uppercase">
+          <span>Stock</span>
+          <span>1W price move</span>
+        </div>
+        <ul className="flex flex-col px-1.5 pt-1 pb-1.5">
           {rows.map((row, index) => (
             <li
               key={`${sceneIndex}-${row.symbol}`}
@@ -157,7 +173,7 @@ export function AuthShowcase({ className }: { className?: string }) {
                 />
               </svg>
               <span className="w-14 text-right font-mono text-[0.75rem] font-semibold text-brand-green tabular-nums">
-                +{row.changePct.toFixed(2)}%
+                +{row.move.toFixed(1)}%
               </span>
             </li>
           ))}
