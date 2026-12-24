@@ -3,6 +3,8 @@
 import { useEffect, useId, useState, type ComponentType } from "react";
 import {
   BarChart3,
+  ChevronDown,
+  ChevronRight,
   BellRing,
   CandlestickChart,
   LayoutGrid,
@@ -194,6 +196,13 @@ export function FeatureTabsSection() {
                       Free
                     </span>
                   )}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={cn(
+                      "size-4 shrink-0 text-landing-text-muted transition-transform duration-300",
+                      open && "rotate-180 text-foreground",
+                    )}
+                  />
                 </button>
                 {open && (
                   <div className="landing-tab-swap px-4 pb-4">
@@ -268,11 +277,22 @@ export function FeatureTabsSection() {
                     <span className="landing-feature-title landing-feature-item-title">
                       {item.title}
                     </span>
-                    {item.access === "Free" && (
-                      <span className="ml-auto rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
-                        Free
-                      </span>
-                    )}
+                    <span className="ml-auto flex items-center gap-2">
+                      {item.access === "Free" && (
+                        <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
+                          Free
+                        </span>
+                      )}
+                      <ChevronRight
+                        aria-hidden="true"
+                        className={cn(
+                          "size-4 shrink-0 transition-transform duration-300",
+                          selected
+                            ? "translate-x-0.5 text-foreground"
+                            : "text-landing-text-muted",
+                        )}
+                      />
+                    </span>
                   </span>
                   <span
                     className={cn(
