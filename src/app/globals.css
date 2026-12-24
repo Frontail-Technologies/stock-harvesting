@@ -1153,6 +1153,13 @@ html.lenis body {
   padding-block: 0.75rem;
   font-size: 0.9375rem;
 }
+@media (max-width: 639px) {
+  .landing-btn-lg.landing-hero-btn {
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
 
 #hero.landing-section {
   padding-top: 7.5rem;
@@ -1587,7 +1594,12 @@ html.lenis body {
 
 @media (max-width: 639px) {
   #hero.landing-section {
-    padding-top: 6.75rem;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
   }
 
   .landing-hero-eyebrow {

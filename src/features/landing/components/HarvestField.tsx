@@ -3,10 +3,8 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/utils/cn";
 
-export const FIELD_COLUMNS = 100;
-export const FIELD_ROWS = 50;
-const COLUMNS = FIELD_COLUMNS;
-const ROWS = FIELD_ROWS;
+const DEFAULT_COLUMNS = 100;
+const DEFAULT_ROWS = 50;
 const PICKS_PER_SWEEP = 4;
 const SWEEP_MS = 5200;
 const HOLD_MS = 2600;
@@ -18,7 +16,11 @@ export function fieldSeed(cycle: number) {
   return 11 + cycle * 7;
 }
 
-export function seededPicks(seed: number): Pick[] {
+export function seededPicks(
+  seed: number,
+  columns = DEFAULT_COLUMNS,
+  rows = DEFAULT_ROWS,
+): Pick[] {
   let state = seed;
   const next = () => {
     state = (state * 1103515245 + 12345) % 2147483648;
@@ -30,11 +32,13 @@ export function seededPicks(seed: number): Pick[] {
     picks.length < PICKS_PER_SWEEP && attempt < 400;
     attempt += 1
   ) {
-    const column = 6 + Math.floor(next() * (COLUMNS * 0.6));
-    const row = Math.floor(ROWS * 0.1) + Math.floor(next() * (ROWS * 0.72));
+    const column =
+      Math.round(columns * 0.06) + Math.floor(next() * (columns * 0.6));
+    const row = Math.floor(rows * 0.1) + Math.floor(next() * (rows * 0.72));
     const apart = picks.every(
       (pick) =>
-        Math.abs(pick.column - column) > 14 && Math.abs(pick.row - row) > 7,
+        Math.abs(pick.column - column) > columns * 0.14 &&
+        Math.abs(pick.row - row) > rows * 0.14,
     );
     if (apart) picks.push({ column, row });
   }
@@ -52,8 +56,12 @@ function readColors(element: HTMLElement) {
 export function HarvestField({
   className,
   onLitChange,
+  columns = DEFAULT_COLUMNS,
+  rows = DEFAULT_ROWS,
 }: {
   className?: string;
+  columns?: number;
+  rows?: number;
   onLitChange?: (count: number, cycle: number) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -73,7 +81,7 @@ export function HarvestField({
     let visible = true;
     let cycle = 0;
     let cycleStart = performance.now();
-    let picks = seededPicks(fieldSeed(0));
+    let picks = seededPicks(fieldSeed(0), columns, rows);
     let colors = readColors(canvas);
 
     const resize = () => {
@@ -96,18 +104,18 @@ export function HarvestField({
 
     const draw = (progress: number) => {
       context.clearRect(0, 0, width, height);
-      const stepX = width / COLUMNS;
-      const stepY = height / ROWS;
+      const stepX = width / columns;
+      const stepY = height / rows;
       const radius = Math.max(0.8, Math.min(stepX, stepY) * 0.22);
       const scanX = progress * width;
 
       context.fillStyle = colors.dot;
-      for (let column = 0; column < COLUMNS; column += 1) {
+      for (let column = 0; column < columns; column += 1) {
         const x = column * stepX + stepX / 2;
         const distance = scanX - x;
         const glow = distance >= 0 && distance < stepX * 6;
         if (glow) context.fillStyle = colors.dotLit;
-        for (let row = 0; row < ROWS; row += 1) {
+        for (let row = 0; row < rows; row += 1) {
           context.beginPath();
           context.arc(x, row * stepY + stepY / 2, radius, 0, Math.PI * 2);
           context.fill();
@@ -160,7 +168,7 @@ export function HarvestField({
       if (elapsed > SWEEP_MS + HOLD_MS) {
         cycle += 1;
         cycleStart = now;
-        picks = seededPicks(fieldSeed(cycle));
+        picks = seededPicks(fieldSeed(cycle), columns, rows);
         colors = readColors(canvas);
         draw(0);
         return;
@@ -191,7 +199,7 @@ export function HarvestField({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     };
-  }, [onLitChange]);
+  }, [onLitChange, columns, rows]);
 
   return (
     <canvas

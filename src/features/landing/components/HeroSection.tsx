@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HarvestField } from "./HarvestField";
 import { HeroShowcase } from "./HeroShowcase";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 import { LandingTitleText } from "./LandingSectionHeading";
@@ -13,6 +14,12 @@ export function HeroSection() {
       aria-labelledby="hero-headline"
     >
       <div className="absolute inset-0 landing-hero-bg" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] md:hidden"
+        aria-hidden="true"
+      >
+        <HarvestField className="absolute inset-0" columns={32} rows={56} />
+      </div>
 
       <div className="landing-container relative z-10">
         <div className="flex max-w-4xl flex-col items-start text-left md:mx-auto md:items-center md:text-center">
@@ -40,17 +47,17 @@ export function HeroSection() {
           </p>
 
           <div
-            className="landing-reveal mt-8 flex flex-wrap items-center justify-start gap-3 md:justify-center"
+            className="landing-reveal mt-8 grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-start sm:gap-3 md:justify-center"
             style={{ "--landing-reveal-delay": "0.18s" } as CSSProperties}
           >
             <Link
               href="/charts"
-              className="landing-btn-primary landing-btn-lg inline-flex items-center gap-2"
+              className="landing-btn-primary landing-btn-lg landing-hero-btn inline-flex items-center justify-center gap-2"
             >
               Open free charts
-              <ArrowRight className="size-4" />
+              <ArrowRight className="hidden size-4 sm:block" />
             </Link>
-            <LandingOpenWorkspaceLink className="landing-btn-ghost landing-btn-lg inline-flex items-center" />
+            <LandingOpenWorkspaceLink className="landing-btn-ghost landing-btn-lg landing-hero-btn inline-flex items-center justify-center" />
           </div>
         </div>
 
