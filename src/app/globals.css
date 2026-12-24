@@ -688,9 +688,14 @@ html.lenis body {
   overflow: hidden;
   border-radius: 1.25rem;
   padding: 2rem;
+  background-color: #eceee6;
+  background-image: radial-gradient(rgb(20 23 18 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px rgb(20 23 18 / 0.06);
+}
+.dark .landing-feature-stage {
   background-color: #181c15;
   background-image: radial-gradient(rgb(236 238 230 / 0.09) 1px, transparent 1px);
-  background-size: 18px 18px;
   box-shadow: inset 0 0 0 1px rgb(236 238 230 / 0.06);
 }
 @media (max-width: 639px) {

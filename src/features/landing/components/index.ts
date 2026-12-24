@@ -1,7 +1,6 @@
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { FeatureTabsSection } from "./FeatureTabsSection";
-import { FreeVsAccountSection } from "./FreeVsAccountSection";
 import { WorkflowSection } from "./WorkflowSection";
 import { NoiseVsListSection } from "./NoiseVsListSection";
 import { MarketsSection } from "./MarketsSection";
@@ -15,7 +14,6 @@ export {
   Navbar,
   HeroSection,
   FeatureTabsSection,
-  FreeVsAccountSection,
   WorkflowSection,
   NoiseVsListSection,
   MarketsSection,

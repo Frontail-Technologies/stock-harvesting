@@ -194,7 +194,7 @@ imports these components. Treat reviving either as a real feature task.
   one a card with a gold top edge, auto-advancing until hovered; right: a dark
   dotted stage showing that feature's product view: charts, sectors, weekly standouts, backtest, alerts, share —
   each with a burden → relief line),
-  `WorkflowSection` (3 steps; `UpdatesStackVisual`), `FreeVsAccountSection`,
+  `WorkflowSection` (3 steps; `UpdatesStackVisual`),
   `MarketsSection`, `ResearchNotTipsSection`, `FaqSection`, `FinalCtaSection`
   (full-width brand-gold banner with dark buttons and dashboard widgets
   peeking from the bottom). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),

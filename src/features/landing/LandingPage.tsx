@@ -5,7 +5,6 @@ import {
   NoiseVsListSection,
   FeatureTabsSection,
   WorkflowSection,
-  FreeVsAccountSection,
   MarketsSection,
   ResearchNotTipsSection,
   FaqSection,
@@ -26,7 +25,6 @@ export function LandingPage() {
         <FeatureTabsSection />
         <AdPlacement placementKey="landing_primary" variant="landing" />
         <WorkflowSection />
-        <FreeVsAccountSection />
         <MarketsSection />
         <AdPlacement placementKey="landing_secondary" variant="landing" />
         <ResearchNotTipsSection />

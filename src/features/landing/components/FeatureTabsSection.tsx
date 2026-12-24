@@ -164,7 +164,7 @@ export function FeatureTabsSection() {
           {FEATURES.map((item) => (
             <li key={item.id} className="flex flex-col gap-5">
               <FeatureText feature={item} />
-              <div className="landing-feature-stage dark">
+              <div className="landing-feature-stage">
                 <item.Visual />
               </div>
             </li>
@@ -245,7 +245,7 @@ export function FeatureTabsSection() {
             id={`${baseId}-panel`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${feature.id}`}
-            className="landing-feature-stage dark min-h-[30rem]"
+            className="landing-feature-stage min-h-[30rem]"
           >
             <div key={feature.id} className="landing-tab-swap w-full">
               <feature.Visual />
