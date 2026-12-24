@@ -196,8 +196,8 @@ imports these components. Treat reviving either as a real feature task.
   each with a burden → relief line),
   `WorkflowSection` (three simple cards on a tinted band: a scaled product visual on top — segment picker, updates feed, watchlist — and the step text below),
   `MarketsSection` (fact list beside a dotted India map, `IndiaDotMap`), `FaqSection` (tinted band, like `WorkflowSection`), `FinalCtaSection`
-  (full-width brand-gold banner with dark buttons and dashboard widgets
-  peeking from the bottom). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),
+  (short brand-gold banner: heading, two dark buttons and a small custom
+  SVG of rising candles topped with wheat). Rules: no outer card around a visual (wrap replicas in `.landing-unframed`),
   one page background (no section bands), numbers only for the real steps.
   Landing type: headings in Archivo (`--font-archivo`, `font-stretch: 112%`)
   via `.landing-hero-title` / `.landing-section-heading` /
