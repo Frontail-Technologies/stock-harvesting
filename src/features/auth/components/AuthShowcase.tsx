@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
 import { BarChart3, BellRing, LayoutGrid } from "lucide-react";
 import { HARVEST_EXAMPLE_ROWS } from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
@@ -15,7 +17,40 @@ function sparklinePath(seed: number) {
     .join(" ");
 }
 
-const BACKTEST_BARS = [38, 62, 30, 74, 48, 86, 56, 92, 44, 70];
+const SCENES = [
+  {
+    rows: [0, 1, 2],
+    alert: "NORTHWIND crossed ₹1,300",
+    sector: "IT leads this week",
+    backtest: {
+      symbol: "SAHYADRI",
+      weeks: 16,
+      bars: [38, 62, 30, 74, 48, 86, 56, 92, 44, 70],
+    },
+  },
+  {
+    rows: [3, 4, 5],
+    alert: "VEDANTSTL crossed ₹840",
+    sector: "Metals moved up to 2nd",
+    backtest: {
+      symbol: "INDUSPWR",
+      weeks: 22,
+      bars: [52, 34, 70, 44, 80, 60, 38, 74, 90, 58],
+    },
+  },
+  {
+    rows: [2, 5, 0],
+    alert: "KONKANPH fell below ₹1,120",
+    sector: "Pharma strongest today",
+    backtest: {
+      symbol: "DECCANBIO",
+      weeks: 12,
+      bars: [30, 58, 46, 66, 40, 72, 84, 50, 64, 88],
+    },
+  },
+] as const;
+
+const SCENE_MS = 4500;
 
 function NoteCard({
   icon: Icon,
@@ -45,7 +80,10 @@ function NoteCard({
         <span className="block text-[0.8125rem] font-semibold text-foreground">
           {title}
         </span>
-        <span className="block font-mono text-[0.6875rem] text-muted-foreground">
+        <span
+          key={detail}
+          className="landing-tab-swap block font-mono text-[0.6875rem] text-muted-foreground"
+        >
           {detail}
         </span>
       </span>
@@ -54,7 +92,21 @@ function NoteCard({
 }
 
 export function AuthShowcase({ className }: { className?: string }) {
-  const rows = HARVEST_EXAMPLE_ROWS.slice(0, 3);
+  const [sceneIndex, setSceneIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setSceneIndex((index) => (index + 1) % SCENES.length),
+      SCENE_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const scene = SCENES[sceneIndex];
+  const rows = scene.rows
+    .map((index) => HARVEST_EXAMPLE_ROWS[index])
+    .sort((a, b) => b.changePct - a.changePct);
 
   return (
     <div
@@ -75,9 +127,10 @@ export function AuthShowcase({ className }: { className?: string }) {
         <ul className="flex flex-col p-1.5">
           {rows.map((row, index) => (
             <li
-              key={row.symbol}
+              key={`${sceneIndex}-${row.symbol}`}
+              style={{ animationDelay: `${index * 90}ms` }}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-2.5 py-2.5",
+                "landing-tab-swap flex items-center gap-3 rounded-xl px-2.5 py-2.5",
                 index === 0 && "bg-muted/70",
               )}
             >
@@ -95,7 +148,7 @@ export function AuthShowcase({ className }: { className?: string }) {
                 aria-hidden="true"
               >
                 <path
-                  d={sparklinePath(index + 1)}
+                  d={sparklinePath(sceneIndex * 3 + index + 1)}
                   fill="none"
                   stroke="var(--brand-green)"
                   strokeWidth="1.8"
@@ -114,7 +167,7 @@ export function AuthShowcase({ className }: { className?: string }) {
       <NoteCard
         icon={BellRing}
         title="Price alert"
-        detail="NORTHWIND crossed ₹1,300"
+        detail={scene.alert}
         className="top-0 right-0"
         delay={0.4}
       />
@@ -130,16 +183,19 @@ export function AuthShowcase({ className }: { className?: string }) {
           <span className="text-[0.8125rem] font-semibold text-foreground">
             Backtest ready
           </span>
-          <span className="ml-auto font-mono text-[0.625rem] text-muted-foreground">
-            SAHYADRI
+          <span
+            key={scene.backtest.symbol}
+            className="landing-tab-swap ml-auto font-mono text-[0.625rem] text-muted-foreground"
+          >
+            {scene.backtest.symbol}
           </span>
         </div>
         <div className="mt-4 flex h-16 items-end gap-1.5" aria-hidden="true">
-          {BACKTEST_BARS.map((height, index) => (
+          {scene.backtest.bars.map((height, index) => (
             <span
               key={index}
               className={cn(
-                "flex-1 rounded-t-sm",
+                "flex-1 rounded-t-sm transition-[height] duration-700 ease-out motion-reduce:transition-none",
                 index % 3 === 1 ? "bg-brand-gold" : "bg-muted",
               )}
               style={{ height: `${height}%` }}
@@ -147,14 +203,14 @@ export function AuthShowcase({ className }: { className?: string }) {
           ))}
         </div>
         <p className="mt-2 font-mono text-[0.625rem] text-muted-foreground">
-          16 past weeks reviewed
+          {scene.backtest.weeks} past weeks reviewed
         </p>
       </div>
 
       <NoteCard
         icon={LayoutGrid}
         title="Sector strength updated"
-        detail="IT leads this week"
+        detail={scene.sector}
         className="bottom-0 left-6"
         delay={1.2}
       />

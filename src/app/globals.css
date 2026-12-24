@@ -1455,16 +1455,6 @@ html.lenis body {
   }
 }
 
-.login-visual-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--landing-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--landing-grid-line) 1px, transparent 1px);
-  background-size: 108px 108px;
-  pointer-events: none;
-}
-
 .login-showcase-title,
 .login-title {
   font-family: var(--font-archivo), var(--font-manrope), var(--font-sans);

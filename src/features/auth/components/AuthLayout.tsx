@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { HarvestField } from "@/features/landing/components/HarvestField";
 import { AuthShowcase } from "./AuthShowcase";
 
 function BackHomeLink({ className }: { className?: string }) {
@@ -22,7 +23,12 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="login-split bg-landing-bg">
       <div className="login-visual">
-        <div className="login-visual-grid" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]"
+          aria-hidden="true"
+        >
+          <HarvestField className="absolute inset-0" columns={56} rows={64} />
+        </div>
         <div className="relative flex h-full min-h-dvh flex-col p-6 xl:p-8">
           <div className="flex items-center justify-between">
             <BackHomeLink />
