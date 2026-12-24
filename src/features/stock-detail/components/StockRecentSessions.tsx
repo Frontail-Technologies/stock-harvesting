@@ -32,8 +32,8 @@ export function StockRecentSessions({
         title={`${symbol} historical prices`}
         description="Daily open, high, low, close and volume for the latest sessions."
       />
-      <StockSectionCard className="mt-5 overflow-x-auto p-0">
-        <Table>
+      <StockSectionCard className="mt-5 overflow-hidden p-0 sm:p-0">
+        <Table className="[&_td:first-child]:pl-5 [&_td:last-child]:pr-5 [&_th:first-child]:pl-5 [&_th:last-child]:pr-5">
           <TableHeader className="bg-muted/60">
             <TableRow>
               <TableHead>Date</TableHead>
