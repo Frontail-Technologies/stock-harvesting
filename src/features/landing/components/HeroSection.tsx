@@ -13,10 +13,6 @@ export function HeroSection() {
       aria-labelledby="hero-headline"
     >
       <div className="absolute inset-0 landing-hero-bg" aria-hidden="true" />
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
 
       <div className="landing-container relative z-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">

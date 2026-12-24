@@ -25,11 +25,6 @@ export function Footer() {
         Stock Harvesting
       </p>
 
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
-
       <div className="landing-container relative">
         <div className="landing-footer-main">
           <div className="landing-footer-brand">

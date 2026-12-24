@@ -148,11 +148,6 @@ export function FeatureTabsSection() {
       className="landing-section relative"
       aria-labelledby="features-heading"
     >
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
-
       <div className="landing-container relative">
         <LandingSectionHeading
           id="features-heading"

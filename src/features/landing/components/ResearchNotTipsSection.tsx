@@ -28,11 +28,6 @@ export function ResearchNotTipsSection() {
       className="landing-section relative"
       aria-labelledby="trust-heading"
     >
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
-
       <div className="landing-container relative">
         <LandingSectionHeading
           id="trust-heading"
@@ -42,7 +37,10 @@ export function ResearchNotTipsSection() {
 
         <Stagger className="mx-auto mt-12 grid max-w-5xl gap-10 md:grid-cols-3 md:gap-12">
           {PROMISES.map((promise) => (
-            <StaggerItem key={promise.title} className="text-center md:text-left">
+            <StaggerItem
+              key={promise.title}
+              className="text-center md:text-left"
+            >
               <promise.icon className="size-5 text-landing-accent-text max-md:mx-auto" />
               <h3 className="mt-4 text-base font-semibold text-foreground">
                 {promise.title}

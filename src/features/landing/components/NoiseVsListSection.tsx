@@ -89,11 +89,6 @@ export function NoiseVsListSection() {
       className="landing-section relative"
       aria-labelledby="why-heading"
     >
-      <div className="absolute inset-0 landing-container" aria-hidden="true">
-        <div className="landing-frame-line landing-frame-line-left" />
-        <div className="landing-frame-line landing-frame-line-right" />
-      </div>
-
       <div className="landing-container relative">
         <LandingSectionHeading
           id="why-heading"
@@ -104,9 +99,7 @@ export function NoiseVsListSection() {
         <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
           {PANELS.map((panel, index) => (
             <Reveal key={panel.label} delay={0.08 + index * 0.08}>
-              <figure
-                className="flex flex-col"
-              >
+              <figure className="flex flex-col">
                 <div className="text-landing-text-secondary">
                   <SparkGrid highlight={panel.highlight} />
                 </div>

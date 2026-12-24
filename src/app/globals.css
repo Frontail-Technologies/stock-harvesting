@@ -1071,21 +1071,6 @@ html.lenis body {
   background-color: var(--landing-border);
 }
 
-.landing-frame-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--landing-border);
-  pointer-events: none;
-}
-.landing-frame-line-left {
-  left: 0;
-}
-.landing-frame-line-right {
-  right: 0;
-}
-
 .landing-nav-divider {
   width: 1px;
   height: 1.25rem;
@@ -1264,7 +1249,6 @@ html.lenis body {
 
 .landing-footer {
   background-color: var(--landing-bg);
-  border-top: 1px solid var(--landing-border);
 }
 
 .landing-footer-wordmark {
