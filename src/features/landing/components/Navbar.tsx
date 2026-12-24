@@ -62,7 +62,7 @@ export function Navbar({
           </div>
 
           {!signedIn && (
-            <ThemeToggle className="hidden border-landing-border lg:inline-flex" />
+            <ThemeToggle className="hidden border-0 bg-transparent shadow-none hover:bg-muted lg:inline-flex" />
           )}
 
           {!signedIn && (

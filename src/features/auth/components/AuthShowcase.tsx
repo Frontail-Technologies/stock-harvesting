@@ -2,7 +2,10 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { BarChart3, BellRing, LayoutGrid } from "lucide-react";
-import { HARVEST_EXAMPLE_ROWS } from "@/features/marketing-visuals";
+import {
+  HARVEST_EXAMPLE_ROWS,
+  PlatformChartVisual,
+} from "@/features/marketing-visuals";
 import { cn } from "@/utils/cn";
 
 function sparklinePath(seed: number) {
@@ -123,11 +126,23 @@ export function AuthShowcase({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative mx-auto h-[22rem] w-full max-w-[34rem]",
+        "relative mx-auto h-[28rem] w-full max-w-[34rem]",
         className,
       )}
     >
-      <div className="absolute top-10 left-0 z-10 w-[19.5rem] overflow-hidden rounded-2xl border border-landing-border bg-card shadow-[0_24px_60px_rgb(0_0_0_/0.1)]">
+      <div
+        className="landing-float-note absolute top-12 right-0 left-6"
+        style={{ "--landing-note-delay": "0.1s" } as CSSProperties}
+      >
+        <div className="w-[40rem] [zoom:0.7]">
+          <PlatformChartVisual
+            compact
+            className="shadow-[0_24px_60px_rgb(0_0_0_/0.12)]"
+          />
+        </div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 z-10 w-[18.5rem] overflow-hidden rounded-2xl border border-landing-border bg-card shadow-[0_24px_60px_rgb(0_0_0_/0.1)]">
         <div className="flex items-center justify-between border-b border-landing-border px-4 py-3">
           <span className="font-mono text-[0.625rem] font-semibold tracking-[0.14em] text-landing-text-muted uppercase">
             Weekly standouts
@@ -184,12 +199,12 @@ export function AuthShowcase({ className }: { className?: string }) {
         icon={BellRing}
         title="Price alert"
         detail={scene.alert}
-        className="top-0 right-0"
+        className="top-0 left-0 z-20"
         delay={0.4}
       />
 
       <div
-        className="landing-float-note absolute right-2 bottom-4 w-[15rem] rounded-2xl border border-landing-border bg-card p-4 shadow-[0_24px_60px_rgb(0_0_0_/0.1)]"
+        className="landing-float-note absolute right-0 bottom-0 z-10 w-[14.5rem] rounded-2xl border border-landing-border bg-card p-4 shadow-[0_24px_60px_rgb(0_0_0_/0.1)]"
         style={{ "--landing-note-delay": "0.8s" } as CSSProperties}
       >
         <div className="flex items-center gap-2">
@@ -206,7 +221,7 @@ export function AuthShowcase({ className }: { className?: string }) {
             {scene.backtest.symbol}
           </span>
         </div>
-        <div className="mt-4 flex h-16 items-end gap-1.5" aria-hidden="true">
+        <div className="mt-3 flex h-12 items-end gap-1.5" aria-hidden="true">
           {scene.backtest.bars.map((height, index) => (
             <span
               key={index}
@@ -227,7 +242,7 @@ export function AuthShowcase({ className }: { className?: string }) {
         icon={LayoutGrid}
         title="Sector strength updated"
         detail={scene.sector}
-        className="bottom-0 left-6"
+        className="top-[8.5rem] right-0 z-20"
         delay={1.2}
       />
     </div>

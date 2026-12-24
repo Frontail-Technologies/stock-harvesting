@@ -50,7 +50,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
                 Charts, sector strength, weekly standouts and alerts, kept up to
                 date for you.
               </p>
-              <AuthShowcase className="mt-8" />
+              <AuthShowcase className="mt-6" />
               <p className="mt-4 font-mono text-[0.6875rem] tracking-[0.08em] text-landing-text-muted">
                 Example data
               </p>
