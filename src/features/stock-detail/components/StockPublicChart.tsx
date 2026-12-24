@@ -9,10 +9,9 @@ import {
   type IChartApi,
   type ISeriesApi,
 } from "lightweight-charts";
-import { ExternalLink, Lock } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { useSessionStore } from "@/features/auth";
 import { formatCurrencyValue } from "@/features/currency/lib/currency-formatters";
 import {
   createScannerCandleSeriesOptions,
@@ -47,10 +46,12 @@ function sliceByRange(candles: Candle[], range: PublicChartRange): Candle[] {
   if (range === "MAX" || candles.length === 0) return candles;
 
   const days = RANGE_DAYS[range] ?? candles.length;
-  const latestTime = new Date(`${candles[candles.length - 1].time}T00:00:00Z`).getTime();
+  const latestTime = new Date(
+    `${candles[candles.length - 1].time}T00:00:00Z`,
+  ).getTime();
   const cutoff = latestTime - days * 86_400_000;
   const startIndex = candles.findIndex(
-    (candle) => new Date(`${candle.time}T00:00:00Z`).getTime() >= cutoff
+    (candle) => new Date(`${candle.time}T00:00:00Z`).getTime() >= cutoff,
   );
 
   return startIndex >= 0 ? candles.slice(startIndex) : candles;
@@ -73,13 +74,15 @@ export function StockPublicChart({
 }: StockPublicChartProps) {
   const { theme } = useTheme();
   const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
-  const authStatus = useSessionStore((state) => state.status);
   const [range, setRange] = useState<PublicChartRange>("1Y");
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
 
-  const visibleCandles = useMemo(() => sliceByRange(candles, range), [candles, range]);
+  const visibleCandles = useMemo(
+    () => sliceByRange(candles, range),
+    [candles, range],
+  );
   const renderData = useMemo<CandlestickData[]>(
     () =>
       visibleCandles.map((candle) => ({
@@ -89,7 +92,7 @@ export function StockPublicChart({
         low: candle.low,
         close: candle.close,
       })),
-    [visibleCandles]
+    [visibleCandles],
   );
   const hasChart = renderData.length >= 2;
 
@@ -112,7 +115,9 @@ export function StockPublicChart({
     });
     const series = chart.addSeries(
       CandlestickSeries,
-      createScannerCandleSeriesOptions((price) => formatCurrencyValue(price, currency))
+      createScannerCandleSeriesOptions((price) =>
+        formatCurrencyValue(price, currency),
+      ),
     );
     series.setData(renderData);
     chart.timeScale().fitContent();
@@ -121,7 +126,10 @@ export function StockPublicChart({
 
     const resizeChart = () => {
       if (!containerRef.current) return;
-      chart.resize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+      chart.resize(
+        containerRef.current.clientWidth,
+        containerRef.current.clientHeight,
+      );
     };
     const resizeObserver = new ResizeObserver(resizeChart);
     resizeObserver.observe(container);
@@ -145,7 +153,7 @@ export function StockPublicChart({
   }, [renderData]);
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col">
       <StockSectionCard className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 sm:gap-3 sm:pb-3">
           <div className="flex min-w-0 flex-1 items-center gap-px overflow-x-auto sm:gap-0.5">
@@ -158,7 +166,7 @@ export function StockPublicChart({
                   "h-6 shrink-0 cursor-pointer rounded px-2 text-[0.7rem] font-medium transition-colors sm:h-7 sm:px-2.5 sm:text-xs",
                   range === option
                     ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 {option}
@@ -168,7 +176,10 @@ export function StockPublicChart({
 
           <Link
             href={fullChartHref}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "shrink-0 gap-1.5")}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "shrink-0 gap-1.5",
+            )}
           >
             <ExternalLink className="size-3.5" />
             <span className="hidden sm:inline">Open full chart</span>
@@ -192,23 +203,6 @@ export function StockPublicChart({
           </div>
         )}
       </StockSectionCard>
-
-      {authStatus !== "authenticated" && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-4 py-2.5">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Lock className="size-3.5 shrink-0" />
-            Want Harvest signals, alerts and saved drawings?
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-              Login
-            </Link>
-            <Link href="/login" className={buttonVariants({ variant: "default", size: "sm" })}>
-              Create Free Account
-            </Link>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

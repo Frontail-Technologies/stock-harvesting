@@ -1,19 +1,12 @@
 import Link from "next/link";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { ArrowUpRight } from "lucide-react";
 import { formatCurrencyValue } from "@/features/currency/lib/currency-formatters";
+import { getAvatarInitials } from "@/utils/api-client";
 import { cn } from "@/utils/cn";
-import { changeColorClass } from "@/utils/formatters";
 import { formatSignedPct } from "../lib/stock-detail-copy";
 import { buildStockPageHref } from "../lib/stock-detail-links";
 import type { PublicStockPeer } from "../types";
-import { StockSectionCard } from "./StockSectionCard";
+import { StockSectionHeading } from "./StockSectionHeading";
 
 type StockPeersProps = {
   exchange: string;
@@ -22,48 +15,68 @@ type StockPeersProps = {
   currency: string;
 };
 
-export function StockPeers({ exchange, groupLabel, peers, currency }: StockPeersProps) {
+export function StockPeers({
+  exchange,
+  groupLabel,
+  peers,
+  currency,
+}: StockPeersProps) {
   if (peers.length === 0) return null;
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-foreground">Similar stocks</h2>
-      {groupLabel && <p className="mt-1 text-xs text-muted-foreground">Other {groupLabel} stocks on {exchange}.</p>}
-      <StockSectionCard className="mt-4 overflow-x-auto p-0">
-        <Table>
-          <TableHeader className="bg-foreground/5">
-            <TableRow>
-              <TableHead>Company</TableHead>
-              <TableHead className="text-right">Price</TableHead>
-              <TableHead className="text-right">Change</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {peers.map((peer) => (
-              <TableRow key={peer.symbol}>
-                <TableCell>
-                  <Link
-                    href={buildStockPageHref(peer.symbol, exchange)}
-                    className="font-medium text-foreground hover:underline"
-                  >
-                    {peer.name || peer.symbol}
-                  </Link>
-                  <span className="ml-2 text-xs text-muted-foreground">{peer.symbol}</span>
-                </TableCell>
-                <TableCell className="text-right tabular-nums">{formatCurrencyValue(peer.close, currency)}</TableCell>
-                <TableCell
+      <StockSectionHeading
+        title="Similar stocks"
+        description={
+          groupLabel ? `Other ${groupLabel} stocks on ${exchange}.` : null
+        }
+      />
+      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+        {peers.map((peer) => (
+          <li key={peer.symbol} className="min-w-0">
+            <Link
+              href={buildStockPageHref(peer.symbol, exchange)}
+              className="group flex items-center gap-3 rounded-2xl border border-landing-border bg-card px-4 py-3.5 transition-colors hover:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:outline-none"
+            >
+              <span
+                aria-hidden="true"
+                className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted font-mono text-[0.6875rem] font-semibold text-landing-text-secondary"
+              >
+                {getAvatarInitials(peer.name || peer.symbol, peer.symbol)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-foreground">
+                  {peer.name || peer.symbol}
+                </span>
+                <span className="block font-mono text-[0.6875rem] text-landing-text-muted">
+                  {peer.symbol}
+                </span>
+              </span>
+              <span className="flex flex-col items-end font-mono tabular-nums">
+                <span className="text-sm font-semibold text-foreground">
+                  {formatCurrencyValue(peer.close, currency)}
+                </span>
+                <span
                   className={cn(
-                    "text-right tabular-nums",
-                    peer.changePct === null ? "text-muted-foreground" : changeColorClass(peer.changePct >= 0),
+                    "text-xs",
+                    peer.changePct === null
+                      ? "text-landing-text-muted"
+                      : peer.changePct >= 0
+                        ? "text-brand-green"
+                        : "text-brand-red",
                   )}
                 >
                   {formatSignedPct(peer.changePct)}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </StockSectionCard>
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 shrink-0 text-landing-text-muted transition-colors group-hover:text-foreground"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -29,7 +29,10 @@ export async function generateMetadata({
   const normalized = normalizeStockRouteParams(exchange, symbol);
 
   if (!normalized) {
-    return { title: "Stock Not Found", robots: { index: false, follow: false } };
+    return {
+      title: "Stock Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const [summary, exchanges] = await Promise.all([
@@ -38,7 +41,10 @@ export async function generateMetadata({
   ]);
 
   if (!summary) {
-    return { title: "Stock Not Found", robots: { index: false, follow: false } };
+    return {
+      title: "Stock Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const currency = getCurrencyForExchange(normalized.exchange, exchanges);
@@ -69,11 +75,14 @@ export default async function StockDetailRoute({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
+    <div className="landing-root flex min-h-dvh flex-col text-foreground">
       <Navbar links={STOCK_DETAIL_NAV_LINKS} sticky />
       <main className="flex-1">
-        <div className="landing-container py-8 sm:py-10">
-          <StockDetailPage symbol={normalized.symbol} exchange={normalized.exchange} />
+        <div className="landing-container pt-8 pb-16 sm:pt-10 sm:pb-20">
+          <StockDetailPage
+            symbol={normalized.symbol}
+            exchange={normalized.exchange}
+          />
         </div>
       </main>
       <Footer />

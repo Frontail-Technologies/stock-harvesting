@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import { getCurrencyForExchange } from "@/features/currency/lib/currency-formatters";
 import type { Stock } from "@/types/market";
-import { buildStockFaq, buildStockSummaryParagraphs } from "../lib/stock-detail-copy";
+import {
+  buildStockFaq,
+  buildStockSummaryParagraphs,
+} from "../lib/stock-detail-copy";
 import { buildFullChartHref } from "../lib/stock-detail-links";
 import {
   fetchPublicDailyCandles,
@@ -12,11 +15,11 @@ import { StockAnalysisUnlock } from "./StockAnalysisUnlock";
 import { StockCollections } from "./StockCollections";
 import { StockDetailHeader } from "./StockDetailHeader";
 import { StockFaq } from "./StockFaq";
+import { StockKeyStats } from "./StockKeyStats";
 import { StockMarketSummary } from "./StockMarketSummary";
 import { StockPeers } from "./StockPeers";
 import { StockPerformance } from "./StockPerformance";
 import { StockPublicChart } from "./StockPublicChart";
-import { StockRangeSummary } from "./StockRangeSummary";
 import { StockRecentSessions } from "./StockRecentSessions";
 import { StockStructuredData } from "./StockStructuredData";
 
@@ -25,7 +28,10 @@ type StockDetailPageProps = {
   exchange: string;
 };
 
-export async function StockDetailPage({ symbol, exchange }: StockDetailPageProps) {
+export async function StockDetailPage({
+  symbol,
+  exchange,
+}: StockDetailPageProps) {
   const [summary, candles, exchanges] = await Promise.all([
     fetchPublicStockSummary(symbol, exchange),
     fetchPublicDailyCandles(symbol, exchange),
@@ -52,31 +58,26 @@ export async function StockDetailPage({ symbol, exchange }: StockDetailPageProps
 
   return (
     <div className="flex flex-col">
-      <StockStructuredData symbol={symbol} exchange={exchange} displayName={displayName} faq={faq} />
+      <StockStructuredData
+        symbol={symbol}
+        exchange={exchange}
+        displayName={displayName}
+        faq={faq}
+      />
 
-      <div className="flex flex-col gap-5">
-        <StockDetailHeader
-          stock={stock}
-          companyName={summary.stock.name}
-          price={latest?.close ?? null}
-          changeAbs={latest?.change ?? null}
-          changePct={latest?.changePct ?? null}
-          priceDate={latest?.date ?? null}
-          sector={summary.stock.sector}
-          industry={summary.stock.industry}
-          currency={currency}
-        />
+      <StockDetailHeader
+        stock={stock}
+        companyName={summary.stock.name}
+        price={latest?.close ?? null}
+        changeAbs={latest?.change ?? null}
+        changePct={latest?.changePct ?? null}
+        priceDate={latest?.date ?? null}
+        sector={summary.stock.sector}
+        industry={summary.stock.industry}
+        currency={currency}
+      />
 
-        <StockRangeSummary
-          dayRange={latest ? { low: latest.low, high: latest.high, current: latest.close } : null}
-          fiftyTwoWeekRange={
-            latest && fiftyTwoWeek ? { low: fiftyTwoWeek.low, high: fiftyTwoWeek.high, current: latest.close } : null
-          }
-          currency={currency}
-        />
-      </div>
-
-      <div className="mt-6">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <StockPublicChart
           symbol={symbol}
           exchange={exchange}
@@ -84,28 +85,40 @@ export async function StockDetailPage({ symbol, exchange }: StockDetailPageProps
           candles={candles}
           fullChartHref={buildFullChartHref(symbol, exchange)}
         />
+
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <StockKeyStats
+            latest={latest}
+            fiftyTwoWeek={fiftyTwoWeek}
+            currency={currency}
+          />
+          <StockCollections symbol={symbol} collections={summary.collections} />
+          <StockAnalysisUnlock symbol={symbol} />
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-12 pt-4 sm:gap-14">
+          <StockMarketSummary
+            symbol={symbol}
+            paragraphs={buildStockSummaryParagraphs(summary, currency)}
+          />
+          <StockPerformance symbol={symbol} performance={summary.performance} />
+          <StockRecentSessions
+            symbol={symbol}
+            sessions={summary.recentSessions}
+            currency={currency}
+          />
+        </div>
       </div>
 
-      <div className="[&>section]:py-5 sm:[&>section]:py-7">
-        <StockMarketSummary symbol={symbol} paragraphs={buildStockSummaryParagraphs(summary, currency)} />
-
-        <StockPerformance symbol={symbol} performance={summary.performance} />
-
-        <StockRecentSessions symbol={symbol} sessions={summary.recentSessions} currency={currency} />
-
-        <StockCollections symbol={symbol} collections={summary.collections} />
-
+      <div className="mt-14 flex flex-col gap-14 border-t border-landing-border pt-14">
         <StockPeers
           exchange={exchange}
           groupLabel={summary.stock.industry ?? summary.stock.sector}
           peers={summary.peers}
           currency={currency}
         />
-
         {faq.length > 0 && <StockFaq items={faq} />}
       </div>
-
-      <StockAnalysisUnlock symbol={symbol} />
     </div>
   );
 }

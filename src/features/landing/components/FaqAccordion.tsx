@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { LANDING_COVERAGE, liveExchangeLabels } from "../lib/market-coverage";
@@ -32,20 +32,26 @@ const FAQ_ITEMS = [
   },
 ];
 
+export type FaqAccordionItem = {
+  question: string;
+  answer: string;
+};
+
 function FaqItem({
+  panelId,
   index,
   question,
   answer,
   open,
   onToggle,
 }: {
+  panelId: string;
   index: number;
   question: string;
   answer: string;
   open: boolean;
   onToggle: () => void;
 }) {
-  const panelId = `faq-answer-${index}`;
   return (
     <div
       className={cn(
@@ -97,14 +103,20 @@ function FaqItem({
   );
 }
 
-export function FaqAccordion() {
+export function FaqAccordion({
+  items = FAQ_ITEMS,
+}: {
+  items?: FaqAccordionItem[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
 
   return (
     <div className="flex flex-col gap-3">
-      {FAQ_ITEMS.map((item, i) => (
+      {items.map((item, i) => (
         <FaqItem
           key={item.question}
+          panelId={`${baseId}-answer-${i}`}
           index={i}
           question={item.question}
           answer={item.answer}

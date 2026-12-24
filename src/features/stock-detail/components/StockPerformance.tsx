@@ -1,37 +1,71 @@
 import { cn } from "@/utils/cn";
-import { changeColorClass } from "@/utils/formatters";
 import { formatSignedPct } from "../lib/stock-detail-copy";
 import type { PublicStockSummary } from "../types";
-import { StockSectionCard } from "./StockSectionCard";
+import { StockSectionHeading } from "./StockSectionHeading";
 
 type StockPerformanceProps = {
   symbol: string;
   performance: PublicStockSummary["performance"];
 };
 
-export function StockPerformance({ symbol, performance }: StockPerformanceProps) {
+export function StockPerformance({
+  symbol,
+  performance,
+}: StockPerformanceProps) {
   if (performance.every((entry) => entry.changePct === null)) return null;
+
+  const largest = Math.max(
+    1,
+    ...performance.map((entry) => Math.abs(entry.changePct ?? 0)),
+  );
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-foreground">{symbol} price performance</h2>
-      <StockSectionCard className="mt-4 p-0">
-        <dl className="grid grid-cols-3 divide-x divide-y divide-border sm:grid-cols-5 sm:divide-y-0">
-          {performance.map((entry) => (
-            <div key={entry.period} className="flex flex-col gap-1 px-4 py-3">
-              <dt className="text-xs font-medium text-muted-foreground">{entry.period}</dt>
+      <StockSectionHeading
+        title={`${symbol} price performance`}
+        description="Change in closing price over each period."
+      />
+      <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        {performance.map((entry) => {
+          const value = entry.changePct;
+          const positive = value !== null && value >= 0;
+          return (
+            <div
+              key={entry.period}
+              className="flex flex-col gap-2.5 rounded-2xl border border-landing-border bg-card px-4 py-3.5 last:col-span-2 sm:last:col-span-1"
+            >
+              <dt className="font-mono text-xs font-medium text-landing-text-muted">
+                {entry.period}
+              </dt>
               <dd
                 className={cn(
-                  "text-base font-semibold tabular-nums",
-                  entry.changePct === null ? "text-muted-foreground" : changeColorClass(entry.changePct >= 0),
+                  "font-mono text-lg font-semibold tabular-nums",
+                  value === null
+                    ? "text-landing-text-muted"
+                    : positive
+                      ? "text-brand-green"
+                      : "text-brand-red",
                 )}
               >
-                {formatSignedPct(entry.changePct)}
+                {formatSignedPct(value)}
               </dd>
+              <div className="h-1 rounded-full bg-muted" aria-hidden="true">
+                {value !== null && (
+                  <div
+                    className={cn(
+                      "h-full rounded-full",
+                      positive ? "bg-brand-green" : "bg-brand-red",
+                    )}
+                    style={{
+                      width: `${Math.max(4, (Math.abs(value) / largest) * 100)}%`,
+                    }}
+                  />
+                )}
+              </div>
             </div>
-          ))}
-        </dl>
-      </StockSectionCard>
+          );
+        })}
+      </dl>
     </section>
   );
 }

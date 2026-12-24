@@ -1,10 +1,6 @@
-import {
-  Accordion,
-  AccordionItem,
-  AccordionPanel,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { FaqAccordion } from "@/features/landing/components";
 import type { StockFaqItem } from "../types";
+import { StockSectionHeading } from "./StockSectionHeading";
 
 type StockFaqProps = {
   items: StockFaqItem[];
@@ -12,20 +8,12 @@ type StockFaqProps = {
 
 export function StockFaq({ items }: StockFaqProps) {
   return (
-    <section>
-      <h2 className="text-lg font-semibold text-foreground">Frequently asked questions</h2>
-      <Accordion className="mt-2">
-        {items.map((item) => (
-          <AccordionItem key={item.question} value={item.question}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionPanel>
-              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                {item.answer}
-              </p>
-            </AccordionPanel>
-          </AccordionItem>
-        ))}
-      </Accordion>
+    <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <StockSectionHeading
+        title="Frequently asked questions"
+        description="Quick answers from the latest closing data on this page."
+      />
+      <FaqAccordion items={items} />
     </section>
   );
 }
