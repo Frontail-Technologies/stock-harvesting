@@ -195,7 +195,7 @@ export function FeatureTabsSection() {
                     setPaused(true);
                   }}
                   className={cn(
-                    "flex w-full cursor-pointer flex-col gap-2 rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
+                    "flex w-full cursor-pointer flex-col gap-1 rounded-xl border px-5 py-4 text-left transition-[background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-brand-gold",
                     selected
                       ? "border-landing-border border-t-4 border-t-brand-gold bg-card shadow-lg shadow-black/10"
                       : "border-transparent hover:bg-card/60",
@@ -223,13 +223,15 @@ export function FeatureTabsSection() {
                   </span>
                   <span
                     className={cn(
-                      "pl-11 text-sm leading-relaxed transition-colors",
-                      selected
-                        ? "text-landing-text-strong"
-                        : "text-landing-text-muted",
+                      "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+                      selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                     )}
                   >
-                    {item.burden} {item.relief}
+                    <span className="overflow-hidden">
+                      <span className="block pt-1 pl-11 text-sm leading-relaxed text-landing-text-strong">
+                        {item.burden} {item.relief}
+                      </span>
+                    </span>
                   </span>
                 </button>
               );
