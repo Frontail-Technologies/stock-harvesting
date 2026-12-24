@@ -49,13 +49,3 @@ function renderVisual(visual: FeatureVisualKey) {
 export function FeatureVisual({ visual }: { visual: FeatureVisualKey }) {
   return renderVisual(visual);
 }
-
-export function FeatureVisualPreview({ visual }: { visual: FeatureVisualKey }) {
-  return (
-    <div className="flex h-full w-full items-start justify-start overflow-hidden p-5 sm:p-6">
-      <div className="w-[135%] max-w-none shrink-0 [zoom:0.72]">
-        {renderVisual(visual)}
-      </div>
-    </div>
-  );
-}

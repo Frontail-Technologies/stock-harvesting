@@ -4,7 +4,7 @@ import { FinalCtaSection } from "@/features/landing/components";
 import { HarvestField } from "@/features/landing/components/HarvestField";
 import { LandingTitleText } from "@/features/landing/components/LandingSectionHeading";
 import { buildFeaturePageHref, FEATURE_PAGES } from "../lib/feature-pages";
-import { FeatureVisual } from "./FeatureVisual";
+import { FeatureVignette } from "./FeatureVignette";
 
 export function FeaturesIndexPage() {
   return (
@@ -42,10 +42,8 @@ export function FeaturesIndexPage() {
                   href={buildFeaturePageHref(feature.slug)}
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-landing-border bg-card transition-colors hover:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:outline-none"
                 >
-                  <div className="landing-feature-stage landing-card-stage h-56 rounded-none p-5 [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
-                    <div className="landing-card-art w-[150%] max-w-none">
-                      <FeatureVisual visual={feature.heroVisual} />
-                    </div>
+                  <div className="landing-feature-stage h-72 rounded-none p-0">
+                    <FeatureVignette vignette={feature.preview} />
                   </div>
                   <div className="flex flex-1 flex-col gap-2 p-6">
                     <span className="flex items-center gap-2">

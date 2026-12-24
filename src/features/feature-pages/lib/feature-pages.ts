@@ -93,6 +93,7 @@ export type FeaturePage = {
   metaTitle: string;
   metaDescription: string;
   heroVisual: FeatureVisualKey;
+  preview: Vignette;
   benefitsTitle: LandingTitle;
   benefits: Array<{ title: string; text: string; visual: Vignette }>;
   capabilitiesTitle: LandingTitle;
@@ -133,6 +134,12 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "Free daily, weekly and monthly candlestick charts for Indian listed stocks. One search, drawing tools, snapshots and share links, no sign-up needed.",
     heroVisual: "chart",
+    preview: {
+      type: "chart",
+      tabs: ["1D", "1W", "1M"],
+      activeTab: "1W",
+      bands: true,
+    },
     benefitsTitle: ["No more ", "hunting for charts", "."],
     benefits: [
       {
@@ -315,6 +322,16 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "See which Indian sectors and indices are strongest this week, ranked in one view and updated every Friday. Open any sector's stocks on a chart.",
     heroVisual: "widgets",
+    preview: {
+      type: "list",
+      title: "Sector strength",
+      badge: "This week",
+      rows: [
+        { symbol: "IT", value: "1st", tone: "gold", bar: 92 },
+        { symbol: "Metals", value: "2nd", tone: "up", bar: 76 },
+        { symbol: "Pharma", value: "3rd", tone: "up", bar: 60 },
+      ],
+    },
     benefitsTitle: ["The whole market, ", "at a glance", "."],
     benefits: [
       {
@@ -509,6 +526,31 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "Every Friday, a short list of Indian stocks showing unusual weekly strength, ready to review on a chart. A research starting point, not advice.",
     heroVisual: "standouts",
+    preview: {
+      type: "list",
+      title: "This week's standouts",
+      badge: "Example",
+      rows: [
+        {
+          symbol: "NORTHWIND",
+          name: "Northwind Infra",
+          value: "+4.82%",
+          tone: "up",
+        },
+        {
+          symbol: "SAHYADRI",
+          name: "Sahyadri Chemicals",
+          value: "+3.10%",
+          tone: "up",
+        },
+        {
+          symbol: "KONKANPH",
+          name: "Konkan Pharma",
+          value: "+2.64%",
+          tone: "up",
+        },
+      ],
+    },
     benefitsTitle: ["Less scanning, ", "more reviewing", "."],
     benefits: [
       {
@@ -722,6 +764,11 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "See how an Indian stock behaved in past weeks when it stood out before, week by week on its chart. History only, no promises.",
     heroVisual: "backtest",
+    preview: {
+      type: "bars",
+      title: "Past standout weeks",
+      subtitle: "SAHYADRI · weekly",
+    },
     benefitsTitle: ["History first, ", "guesses later", "."],
     benefits: [
       {
@@ -908,6 +955,12 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "Free watchlists for Indian stocks and browser alerts when a price level you set is crossed. No need to watch prices all day.",
     heroVisual: "watchlist",
+    preview: {
+      type: "chart",
+      level: "₹1,300",
+      tool: "bell",
+      toast: "Alert set at ₹1,300",
+    },
     benefitsTitle: ["Let the price ", "come to you", "."],
     benefits: [
       {
@@ -1098,6 +1151,12 @@ export const FEATURE_PAGES: FeaturePage[] = [
     metaDescription:
       "Download a clean image of any Indian stock chart or copy a link that opens the same stock. Free, no sign-up needed.",
     heroVisual: "share",
+    preview: {
+      type: "chart",
+      tool: "camera",
+      toast: "Snapshot saved",
+      bands: true,
+    },
     benefitsTitle: ["No more ", "cropping screenshots", "."],
     benefits: [
       {
