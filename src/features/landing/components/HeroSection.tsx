@@ -55,7 +55,7 @@ export function HeroSection() {
         </div>
 
         <div
-          className="landing-reveal"
+          className="landing-reveal hidden md:block"
           style={{ "--landing-reveal-delay": "0.24s" } as CSSProperties}
         >
           <HeroShowcase />
