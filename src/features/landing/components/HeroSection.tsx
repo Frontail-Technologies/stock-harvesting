@@ -15,7 +15,7 @@ export function HeroSection() {
       <div className="absolute inset-0 landing-hero-bg" aria-hidden="true" />
 
       <div className="landing-container relative z-10">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div className="flex max-w-4xl flex-col items-start text-left md:mx-auto md:items-center md:text-center">
           <p className="landing-hero-eyebrow landing-reveal">
             Stock research for Indian investors
           </p>
@@ -40,7 +40,7 @@ export function HeroSection() {
           </p>
 
           <div
-            className="landing-reveal mt-8 flex flex-wrap items-center justify-center gap-3"
+            className="landing-reveal mt-8 flex flex-wrap items-center justify-start gap-3 md:justify-center"
             style={{ "--landing-reveal-delay": "0.18s" } as CSSProperties}
           >
             <Link
