@@ -34,6 +34,7 @@ import {
   LANDING_COVERAGE,
   liveExchangeLabels,
 } from "@/features/landing/lib/market-coverage";
+import type { Vignette } from "./vignettes";
 
 export type FeatureSlug =
   | "charts"
@@ -81,9 +82,6 @@ export type SpotArtName =
   | "frame"
   | "share";
 
-export type FeatureVisualSpec =
-  FeatureVisualKey | { key: FeatureVisualKey; zoom: number; origin: string };
-
 export type FeaturePage = {
   slug: FeatureSlug;
   name: string;
@@ -96,7 +94,7 @@ export type FeaturePage = {
   metaDescription: string;
   heroVisual: FeatureVisualKey;
   benefitsTitle: LandingTitle;
-  benefits: Array<{ title: string; text: string; visual: FeatureVisualSpec }>;
+  benefits: Array<{ title: string; text: string; visual: Vignette }>;
   capabilitiesTitle: LandingTitle;
   capabilities: Array<{ icon: LucideIcon; title: string; text: string }>;
   audienceTitle: LandingTitle;
@@ -140,22 +138,39 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "One search, any stock",
         text: "Type a name or symbol, or start from an index or sector.",
-        visual: "segment",
+        visual: {
+          type: "search",
+          query: "North",
+          results: [
+            {
+              label: "NORTHWIND",
+              detail: "Northwind Infra Ltd",
+              kind: "Stock",
+            },
+            { label: "BSE 500", detail: "500 stocks", kind: "Index" },
+            { label: "BSE Capital Goods", detail: "Sector", kind: "Sector" },
+          ],
+        },
       },
       {
         title: "Daily, weekly, monthly",
         text: "Switch timeframes in one click and keep your place.",
-        visual: { key: "chart", zoom: 1.15, origin: "0% 0%" },
+        visual: { type: "chart", tabs: ["1D", "1W", "1M"], activeTab: "1W" },
       },
       {
         title: "Draw where it matters",
         text: "Trend lines and levels on the chart, saved when you sign in.",
-        visual: { key: "chart", zoom: 1.15, origin: "0% 25%" },
+        visual: {
+          type: "chart",
+          drawing: true,
+          tabs: ["1D", "1W", "1M"],
+          activeTab: "1D",
+        },
       },
       {
         title: "Snapshots and share links, built in",
         text: "Download a clean image of the chart or send a link that opens the same stock.",
-        visual: "share",
+        visual: { type: "share", targets: true },
       },
     ],
     capabilitiesTitle: ["Everything the ", "chart does", "."],
@@ -305,22 +320,66 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Every sector, ranked",
         text: "Strongest to weakest in one card, no spreadsheets.",
-        visual: { key: "widgets", zoom: 1.1, origin: "0% 0%" },
+        visual: {
+          type: "list",
+          title: "Sector strength",
+          badge: "This week",
+          rows: [
+            { symbol: "IT", value: "1st", tone: "gold", bar: 92 },
+            { symbol: "Metals", value: "2nd", tone: "up", bar: 78 },
+            { symbol: "Pharma", value: "3rd", tone: "up", bar: 64 },
+            { symbol: "Auto", value: "4th", tone: "muted", bar: 46 },
+            { symbol: "Realty", value: "5th", tone: "muted", bar: 30 },
+          ],
+        },
       },
       {
         title: "Indices, sectors, industries",
         text: "Pick any segment and see its members.",
-        visual: "segment",
+        visual: {
+          type: "list",
+          title: "Segments",
+          rows: [
+            { symbol: "BSE 500", tag: "Index" },
+            { symbol: "BSE 100", tag: "Index" },
+            { symbol: "Information Technology", tag: "Sector" },
+            { symbol: "IT - Software", tag: "Industry" },
+          ],
+        },
       },
       {
         title: "Fresh every week",
         text: "Rankings update after Friday's close, next to your other updates.",
-        visual: "updates",
+        visual: {
+          type: "notes",
+          items: [
+            {
+              icon: LayoutGrid,
+              title: "Sector strength updated",
+              detail: "IT leads this week",
+            },
+            {
+              icon: Star,
+              title: "6 stocks stood out",
+              detail: "Unusual weekly strength",
+            },
+            {
+              icon: CalendarClock,
+              title: "Next update",
+              detail: "Friday after the close",
+            },
+          ],
+        },
       },
       {
         title: "One click to the chart",
         text: "Open any stock in a strong sector straight on its chart.",
-        visual: "chart-compact",
+        visual: {
+          type: "chart",
+          symbol: "MALABARIT",
+          tabs: ["1D", "1W", "1M"],
+          activeTab: "1W",
+        },
       },
     ],
     capabilitiesTitle: ["Everything ", "sector strength", " does."],
@@ -455,22 +514,85 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Who joined and who left",
         text: "See how the list changed since last week.",
-        visual: "weekly-changes",
+        visual: {
+          type: "list",
+          title: "This week vs last",
+          rows: [
+            {
+              symbol: "DECCANBIO",
+              name: "Deccan Biotech",
+              tag: "Joined",
+              tone: "up",
+            },
+            {
+              symbol: "VEDANTSTL",
+              name: "Vedant Steel",
+              tag: "Joined",
+              tone: "up",
+            },
+            {
+              symbol: "MALABARIT",
+              name: "Malabar IT",
+              tag: "Joined",
+              tone: "up",
+            },
+            {
+              symbol: "SUNDERWAVE",
+              name: "Sunderwave Textiles",
+              tag: "Left",
+              tone: "down",
+            },
+          ],
+        },
       },
       {
         title: "Standout weeks on the chart",
         text: "Highlighted in yellow, so you see each one in context.",
-        visual: { key: "chart", zoom: 1.15, origin: "100% 15%" },
+        visual: { type: "chart", bands: true },
       },
       {
         title: "Track the ones you like",
         text: "Add them to a watchlist in one click.",
-        visual: "watchlist",
+        visual: {
+          type: "list",
+          title: "My watchlist",
+          badge: "4 stocks",
+          rows: [
+            {
+              symbol: "NORTHWIND",
+              name: "Northwind Infra",
+              value: "+4.82%",
+              tone: "up",
+            },
+            {
+              symbol: "SAHYADRI",
+              name: "Sahyadri Chemicals",
+              value: "+3.10%",
+              tone: "up",
+            },
+            {
+              symbol: "KONKANPH",
+              name: "Konkan Pharma",
+              value: "-0.86%",
+              tone: "down",
+            },
+            {
+              symbol: "MALABARIT",
+              name: "Malabar IT",
+              value: "+1.27%",
+              tone: "up",
+            },
+          ],
+        },
       },
       {
         title: "Check its history before you spend time",
         text: "Open the backtest to see how the stock behaved in past weeks.",
-        visual: "backtest",
+        visual: {
+          type: "bars",
+          title: "Past standout weeks",
+          subtitle: "SAHYADRI · weekly",
+        },
       },
     ],
     capabilitiesTitle: ["Everything the ", "list", " does."],
@@ -605,22 +727,60 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Marked on the chart",
         text: "Each past standout week highlighted where it happened.",
-        visual: { key: "chart", zoom: 1.15, origin: "100% 15%" },
+        visual: { type: "chart", bands: true, symbol: "SAHYADRI" },
       },
       {
         title: "Week by week",
         text: "See which stocks joined and left in each week.",
-        visual: "weekly-changes",
+        visual: {
+          type: "list",
+          title: "Past standout weeks",
+          badge: "SAHYADRI",
+          rows: [
+            { symbol: "Week of 11 Dec", tag: "Stood out", tone: "gold" },
+            { symbol: "Week of 20 Nov", tag: "Stood out", tone: "gold" },
+            { symbol: "Week of 23 Oct", tag: "Stood out", tone: "gold" },
+            { symbol: "Week of 25 Sep", tag: "Stood out", tone: "gold" },
+          ],
+        },
       },
       {
         title: "Start from this week's list",
         text: "Open any standout and check its history first.",
-        visual: "standouts",
+        visual: {
+          type: "list",
+          title: "This week's standouts",
+          badge: "Example",
+          rows: [
+            {
+              symbol: "NORTHWIND",
+              name: "Northwind Infra",
+              value: "+4.82%",
+              tone: "up",
+            },
+            {
+              symbol: "SAHYADRI",
+              name: "Sahyadri Chemicals",
+              value: "+3.10%",
+              tone: "up",
+            },
+            {
+              symbol: "KONKANPH",
+              name: "Konkan Pharma",
+              value: "+2.64%",
+              tone: "up",
+            },
+          ],
+        },
       },
       {
         title: "The same view for every stock",
         text: "Compare stocks the same way, every time, on the same chart.",
-        visual: "chart-compact",
+        visual: {
+          type: "bars",
+          title: "Past standout weeks",
+          subtitle: "Same view for every stock",
+        },
       },
     ],
     capabilitiesTitle: ["Everything the ", "backtest", " shows."],
@@ -753,22 +913,60 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Set a level, get a ping",
         text: "Pick a price above or below, and we tell you when it's crossed.",
-        visual: { key: "chart", zoom: 1.15, origin: "100% 0%" },
+        visual: {
+          type: "chart",
+          level: "₹1,300",
+          tool: "bell",
+          toast: "Alert set at ₹1,300",
+        },
       },
       {
         title: "Add from anywhere",
         text: "From search, a chart or this week's standouts.",
-        visual: "standouts",
+        visual: {
+          type: "search",
+          query: "Konkan",
+          results: [
+            { label: "KONKANPH", detail: "Konkan Pharma Ltd", kind: "+ Add" },
+            { label: "NORTHWIND", detail: "In My watchlist", kind: "Added" },
+            { label: "SAHYADRI", detail: "In My watchlist", kind: "Added" },
+          ],
+        },
       },
       {
         title: "Everything in one feed",
         text: "Alerts sit next to sector and list updates.",
-        visual: "updates",
+        visual: {
+          type: "notes",
+          items: [
+            {
+              icon: BellRing,
+              title: "Price alert",
+              detail: "NORTHWIND crossed ₹1,300",
+            },
+            {
+              icon: LayoutGrid,
+              title: "Sector strength updated",
+              detail: "IT leads this week",
+            },
+            {
+              icon: Star,
+              title: "6 stocks stood out",
+              detail: "Unusual weekly strength",
+            },
+          ],
+        },
       },
       {
         title: "Review on the chart",
         text: "Open any watchlist stock on its chart, with your levels in place.",
-        visual: "chart-compact",
+        visual: {
+          type: "chart",
+          symbol: "NORTHWIND",
+          level: "₹1,300",
+          tabs: ["1D", "1W", "1M"],
+          activeTab: "1D",
+        },
       },
     ],
     capabilitiesTitle: ["Everything ", "alerts", " do."],
@@ -905,22 +1103,31 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Snapshot in one click",
         text: "The camera button sits right on the chart toolbar.",
-        visual: { key: "chart", zoom: 1.15, origin: "100% 0%" },
+        visual: { type: "chart", tool: "camera", toast: "Snapshot saved" },
       },
       {
         title: "Exactly what you see",
         text: "The image matches the chart on your screen.",
-        visual: "chart-compact",
+        visual: { type: "share" },
       },
       {
         title: "Any stock, any segment",
         text: "Share from an index, a sector or a single stock.",
-        visual: "segment",
+        visual: {
+          type: "list",
+          title: "Share from anywhere",
+          rows: [
+            { symbol: "NORTHWIND", tag: "Stock" },
+            { symbol: "BSE 500", tag: "Index" },
+            { symbol: "Information Technology", tag: "Sector" },
+            { symbol: "IT - Software", tag: "Industry" },
+          ],
+        },
       },
       {
         title: "Send it anywhere",
         text: "Download, copy, open in a new tab or share the link to chat, email or social.",
-        visual: "chart",
+        visual: { type: "share", targets: true },
       },
     ],
     capabilitiesTitle: ["Everything ", "sharing", " does."],

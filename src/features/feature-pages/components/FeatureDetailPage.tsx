@@ -15,7 +15,8 @@ import {
   getFeaturePage,
   type FeaturePage,
 } from "../lib/feature-pages";
-import { FeatureVisual, FeatureVisualCrop } from "./FeatureVisual";
+import { FeatureVisual } from "./FeatureVisual";
+import { FeatureVignette } from "./FeatureVignette";
 import { SpotArt } from "./SpotArt";
 
 const BENTO_WIDTHS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
@@ -172,11 +173,11 @@ function Benefits({ feature }: { feature: FeaturePage }) {
                 </div>
                 <div
                   className={cn(
-                    "landing-feature-stage mt-auto h-64 rounded-none p-0 sm:h-72",
+                    "landing-feature-stage mt-auto h-72 rounded-none p-0 sm:h-80",
                     wide && "lg:mt-0 lg:h-96 lg:w-3/5",
                   )}
                 >
-                  <FeatureVisualCrop spec={benefit.visual} />
+                  <FeatureVignette vignette={benefit.visual} />
                 </div>
               </li>
             );

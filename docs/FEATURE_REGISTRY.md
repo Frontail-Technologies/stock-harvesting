@@ -183,7 +183,8 @@ imports these components. Treat reviving either as a real feature task.
   slug); `FeatureDetailPage` / `FeaturesIndexPage` render it with the landing
   pieces (`LandingSectionHeading`, `FaqAccordion`, `FinalCtaSection`,
   `HarvestField`). `FeatureVisual` maps a visual key to a
-  `marketing-visuals` replica (`FeatureVisualCrop` shows a zoomed crop);
+  `marketing-visuals` replica (`FeatureVisualPreview` scales one down for the menu);
+  `FeatureVignette` renders the small bento visuals from `lib/vignettes.ts` specs;
   `FeaturesMenu` is the navbar dropdown with a live preview; `SpotArt` holds
   the 24 small audience illustrations (one SVG kit, colours from the `.spot-art` CSS variables so
   they follow the theme). Rules: plain words, "Example data" under product

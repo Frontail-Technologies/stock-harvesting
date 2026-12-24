@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { buildFeaturePageHref, FEATURE_PAGES } from "../lib/feature-pages";
-import { FeatureVisualCrop } from "./FeatureVisual";
+import { FeatureVisualPreview } from "./FeatureVisual";
 
 export function FeaturesMenu({
   href,
@@ -104,7 +104,7 @@ export function FeaturesMenu({
           </div>
           <div className="landing-feature-stage h-72 p-0" aria-hidden="true">
             <div key={shown.slug} className="landing-tab-swap h-full w-full">
-              <FeatureVisualCrop spec={shown.heroVisual} />
+              <FeatureVisualPreview visual={shown.heroVisual} />
             </div>
           </div>
         </div>
