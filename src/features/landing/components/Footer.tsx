@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FooterScene } from "./FooterScene";
+import { FooterHorizon } from "./FooterHorizon";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { COMPANY_LINKS, LEGAL_LINKS } from "@/features/legal";
 
@@ -22,7 +22,7 @@ export function Footer() {
 
   return (
     <footer className="landing-footer relative overflow-hidden">
-      <FooterScene />
+      <FooterHorizon />
 
       <div className="landing-container relative">
         <div className="landing-footer-main">

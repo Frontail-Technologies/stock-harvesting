@@ -1,10 +1,32 @@
 import {
+  ArrowDownUp,
   BarChart3,
   BellRing,
+  CalendarClock,
   CandlestickChart,
+  Ban,
+  Camera,
+  CircleSlash,
+  Clock,
+  Copy,
+  Download,
+  Eye,
+  Filter,
+  FolderOpen,
+  History,
   LayoutGrid,
+  Link2,
+  ListChecks,
+  Lock,
+  MousePointerClick,
+  PenLine,
+  Ruler,
+  Search,
   Share2,
+  ShieldCheck,
+  Smartphone,
   Star,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 import type { LandingTitle } from "@/features/landing/components/LandingSectionHeading";
@@ -59,6 +81,9 @@ export type SpotArtName =
   | "frame"
   | "share";
 
+export type FeatureVisualSpec =
+  FeatureVisualKey | { key: FeatureVisualKey; zoom: number; origin: string };
+
 export type FeaturePage = {
   slug: FeatureSlug;
   name: string;
@@ -71,11 +96,30 @@ export type FeaturePage = {
   metaDescription: string;
   heroVisual: FeatureVisualKey;
   benefitsTitle: LandingTitle;
-  benefits: Array<{ art: SpotArtName; title: string; text: string }>;
-  steps: Array<{ title: string; text: string }>;
-  details: Array<{ title: string; text: string; visual: FeatureVisualKey }>;
-  limits: string[];
+  benefits: Array<{ title: string; text: string; visual: FeatureVisualSpec }>;
+  capabilitiesTitle: LandingTitle;
+  capabilities: Array<{ icon: LucideIcon; title: string; text: string }>;
+  audienceTitle: LandingTitle;
+  audience: Array<{
+    art: SpotArtName;
+    title: string;
+    points: [string, string, string];
+  }>;
+  connects: Array<{ slug: FeatureSlug; text: string }>;
+  limits: Array<{ icon: LucideIcon; title: string; text: string }>;
   faq: Array<{ question: string; answer: string }>;
+};
+
+const RESEARCH_ONLY = {
+  icon: ShieldCheck,
+  title: "Research, not advice",
+  text: "We never tell you to buy or sell. You make every decision.",
+};
+
+const NO_TRADES = {
+  icon: Ban,
+  title: "We never trade for you",
+  text: "Stock Harvesting has no access to your broker or your money.",
 };
 
 export const FEATURE_PAGES: FeaturePage[] = [
@@ -85,7 +129,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: CandlestickChart,
     access: "Free",
     summary: "Any stock on a clean chart, daily to monthly. No sign-up.",
-    title: ["Every stock, on a ", "clean chart", "."],
+    title: ["Every stock, ", "charted", "."],
     lead: "Open any listed Indian stock in one search and read it daily, weekly or monthly. No sign-up, no clutter.",
     metaTitle: "Free Stock Charts for Indian Stocks",
     metaDescription:
@@ -94,53 +138,129 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["No more ", "hunting for charts", "."],
     benefits: [
       {
-        art: "search",
         title: "One search, any stock",
-        text: "Type a name or symbol and the chart opens.",
+        text: "Type a name or symbol, or start from an index or sector.",
+        visual: "segment",
       },
       {
-        art: "timeframes",
         title: "Daily, weekly, monthly",
-        text: "Switch timeframes in one click.",
+        text: "Switch timeframes in one click and keep your place.",
+        visual: { key: "chart", zoom: 1.15, origin: "0% 0%" },
+      },
+      {
+        title: "Draw where it matters",
+        text: "Trend lines and levels on the chart, saved when you sign in.",
+        visual: { key: "chart", zoom: 1.15, origin: "0% 25%" },
+      },
+      {
+        title: "Snapshots and share links, built in",
+        text: "Download a clean image of the chart or send a link that opens the same stock.",
+        visual: "share",
+      },
+    ],
+    capabilitiesTitle: ["Everything the ", "chart does", "."],
+    capabilities: [
+      {
+        icon: Search,
+        title: "Search from any page",
+        text: "Find a stock by name or symbol and open its chart.",
+      },
+      {
+        icon: CalendarClock,
+        title: "Three timeframes",
+        text: "Daily, weekly and monthly candles from the same history.",
+      },
+      {
+        icon: Clock,
+        title: "Range tabs",
+        text: "Jump from one month to the full history in one click.",
+      },
+      {
+        icon: PenLine,
+        title: "Drawing tools",
+        text: "Lines and levels, saved per stock and timeframe with an account.",
+      },
+      {
+        icon: Camera,
+        title: "Snapshots",
+        text: "A clean PNG of the chart with the Stock Harvesting watermark.",
+      },
+      {
+        icon: Link2,
+        title: "Share links",
+        text: "A link that opens the same stock on the chart.",
+      },
+      {
+        icon: FolderOpen,
+        title: "Watchlist sidebar",
+        text: "Click through your watchlist without leaving the chart.",
+      },
+      {
+        icon: Smartphone,
+        title: "Works on phones",
+        text: "The same chart and tools, laid out for small screens.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you invest", "."],
+    audience: [
+      {
+        art: "search",
+        title: "Long-term investors",
+        points: [
+          "Monthly view of the big picture",
+          "Full history in one click",
+          "No account needed",
+        ],
       },
       {
         art: "drawing",
-        title: "Draw on the chart",
-        text: "Trend lines and levels where you need them.",
+        title: "Swing traders",
+        points: [
+          "Weekly candles for setups",
+          "Levels saved per timeframe",
+          "Alerts at your levels",
+        ],
+      },
+      {
+        art: "timeframes",
+        title: "Busy professionals",
+        points: [
+          "One search, any stock",
+          "Clean, fast, no clutter",
+          "Works on your phone",
+        ],
       },
       {
         art: "unlocked",
-        title: "No sign-up needed",
-        text: "Charts are free and open to everyone.",
+        title: "New to markets",
+        points: [
+          "Free from day one",
+          "Plain, readable candles",
+          "Share a chart to ask a friend",
+        ],
       },
     ],
-    steps: [
-      { title: "Search the stock", text: "Use the search bar on any page." },
+    connects: [
       {
-        title: "Pick a timeframe",
-        text: "Daily for detail, weekly or monthly for the bigger picture.",
+        slug: "weekly-standouts",
+        text: "Start your chart review from this week's short list.",
       },
-      {
-        title: "Draw, snapshot or share",
-        text: "Mark levels, download an image or copy a link.",
-      },
-    ],
-    details: [
-      {
-        title: "The chart workspace",
-        text: "Candles, volume and range tabs in one clean view.",
-        visual: "chart",
-      },
-      {
-        title: "Start from a segment",
-        text: "Open an index or sector and jump into any of its stocks.",
-        visual: "segment",
-      },
+      { slug: "alerts", text: "Turn a level you drew into a price alert." },
+      { slug: "snapshots", text: "Send the exact chart you're looking at." },
     ],
     limits: [
-      "Prices update after each trading day, not tick by tick.",
-      "No buy or sell calls, only the chart.",
-      "Saved drawings need a free account.",
+      RESEARCH_ONLY,
+      {
+        icon: Timer,
+        title: "Updated each trading day",
+        text: "Prices refresh after the close, not tick by tick.",
+      },
+      {
+        icon: Lock,
+        title: "Saving needs an account",
+        text: "Drawings and watchlists are kept for signed-in users.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -161,6 +281,11 @@ export const FEATURE_PAGES: FeaturePage[] = [
         question: "Which stocks are covered?",
         answer: `${LANDING_COVERAGE.stockCount} Indian listed stocks on ${liveExchangeLabels()}.`,
       },
+      {
+        question: "Are my drawings saved?",
+        answer:
+          "Yes, once you sign in. They're saved for each stock and timeframe.",
+      },
     ],
   },
   {
@@ -169,7 +294,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: LayoutGrid,
     access: "Free account",
     summary: "Sectors and indices ranked by this week's strength, in one view.",
-    title: ["Stop checking sectors ", "one by one", "."],
+    title: ["Sectors, ", "ranked", " for you."],
     lead: "See which sectors and indices are strongest this week, ranked in one view, and open any of them on a chart.",
     metaTitle: "Sector and Index Strength for Indian Markets",
     metaDescription:
@@ -178,56 +303,119 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["The whole market, ", "at a glance", "."],
     benefits: [
       {
-        art: "ranked-bars",
         title: "Every sector, ranked",
-        text: "Strongest to weakest in one list.",
+        text: "Strongest to weakest in one card, no spreadsheets.",
+        visual: { key: "widgets", zoom: 1.1, origin: "0% 0%" },
+      },
+      {
+        title: "Indices, sectors, industries",
+        text: "Pick any segment and see its members.",
+        visual: "segment",
+      },
+      {
+        title: "Fresh every week",
+        text: "Rankings update after Friday's close, next to your other updates.",
+        visual: "updates",
+      },
+      {
+        title: "One click to the chart",
+        text: "Open any stock in a strong sector straight on its chart.",
+        visual: "chart-compact",
+      },
+    ],
+    capabilitiesTitle: ["Everything ", "sector strength", " does."],
+    capabilities: [
+      {
+        icon: ArrowDownUp,
+        title: "Ranked lists",
+        text: "Sectors and indices ordered from strongest to weakest.",
+      },
+      {
+        icon: LayoutGrid,
+        title: "Index cards",
+        text: "Broad and sector indices in their own cards.",
+      },
+      {
+        icon: CalendarClock,
+        title: "Weekly refresh",
+        text: "New rankings every Friday after the close.",
+      },
+      {
+        icon: Filter,
+        title: "Segment picker",
+        text: "Switch between indices, sectors and industries.",
+      },
+      {
+        icon: MousePointerClick,
+        title: "Click through",
+        text: "Open a segment's stocks, then any stock's chart.",
+      },
+      {
+        icon: Smartphone,
+        title: "On your phone",
+        text: "The same rankings on small screens.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you invest", "."],
+    audience: [
+      {
+        art: "ranked-bars",
+        title: "Top-down investors",
+        points: [
+          "Start with the strongest sectors",
+          "Then pick stocks inside them",
+          "Every week, same view",
+        ],
       },
       {
         art: "index-tiles",
-        title: "Indices side by side",
-        text: "Broad and sector indices in the same view.",
+        title: "Index watchers",
+        points: [
+          "Indices side by side",
+          "See leaders and laggards",
+          "No manual tracking",
+        ],
       },
       {
         art: "calendar",
-        title: "Updated every week",
-        text: "Fresh rankings after Friday's close.",
+        title: "Weekend reviewers",
+        points: [
+          "Fresh rankings on Friday",
+          "Review over the weekend",
+          "Plan the week ahead",
+        ],
       },
       {
         art: "cursor",
-        title: "One click to the chart",
-        text: "Open a sector's stocks straight from the list.",
+        title: "Busy professionals",
+        points: [
+          "One screen, whole market",
+          "Two clicks to a chart",
+          "No spreadsheets",
+        ],
       },
     ],
-    steps: [
+    connects: [
       {
-        title: "Open your dashboard",
-        text: "Sector and index strength sit at the top.",
+        slug: "weekly-standouts",
+        text: "See which stocks stood out inside the strongest sectors.",
       },
-      {
-        title: "Scan the ranking",
-        text: "See what moved up and what slipped.",
-      },
-      {
-        title: "Drill into a sector",
-        text: "Open its stocks and review them on a chart.",
-      },
-    ],
-    details: [
-      {
-        title: "Index and sector cards",
-        text: "Each card ranks its members by this week's move.",
-        visual: "widgets",
-      },
-      {
-        title: "Pick any segment",
-        text: "Indices, sectors and industries, all in one picker.",
-        visual: "segment",
-      },
+      { slug: "charts", text: "Open any sector's stocks on a clean chart." },
+      { slug: "alerts", text: "Watch the stocks you found with price alerts." },
     ],
     limits: [
-      "Rankings describe the past week, not the next one.",
-      "No buy or sell calls.",
-      "Needs a free account.",
+      RESEARCH_ONLY,
+      {
+        icon: History,
+        title: "About the past week",
+        text: "Rankings describe last week, not next week.",
+      },
+      {
+        icon: Lock,
+        title: "Needs a free account",
+        text: "Sign up once, no payment needed.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -256,7 +444,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: Star,
     access: "Free account",
     summary: "The few stocks showing unusual weekly strength, every Friday.",
-    title: ["Thousands of stocks, ", "a short list", " each week."],
+    title: ["A ", "short list", ", every week."],
     lead: "Every week we flag the few stocks showing unusual weekly strength, so you start your review with a short list instead of every chart.",
     metaTitle: "Weekly Standout Stocks in Indian Markets",
     metaDescription:
@@ -265,56 +453,119 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["Less scanning, ", "more reviewing", "."],
     benefits: [
       {
-        art: "funnel",
-        title: "Thousands down to a few",
-        text: "The whole market, narrowed every week.",
-      },
-      {
-        art: "wheat",
-        title: "Unusual weekly strength",
-        text: "Stocks that stood out from the rest.",
-      },
-      {
-        art: "clipboard",
-        title: "One clean table",
-        text: "Price, weekly change and time on the list.",
-      },
-      {
-        art: "chart-highlight",
-        title: "Marked on the chart",
-        text: "See the weeks a stock stood out, in context.",
-      },
-    ],
-    steps: [
-      {
-        title: "Open this week's list",
-        text: "It's ready every Friday after the close.",
-      },
-      {
-        title: "Review each stock",
-        text: "Open it on a chart and check the context.",
-      },
-      {
-        title: "Track the ones you like",
-        text: "Add them to a watchlist and set alerts.",
-      },
-    ],
-    details: [
-      {
-        title: "This week's list",
-        text: "Symbol, price, weekly change and how long each stock has been listed.",
-        visual: "standouts",
+        title: "Who joined and who left",
+        text: "See how the list changed since last week.",
+        visual: "weekly-changes",
       },
       {
         title: "Standout weeks on the chart",
-        text: "Highlighted in yellow so you can see each one in context.",
-        visual: "chart",
+        text: "Highlighted in yellow, so you see each one in context.",
+        visual: { key: "chart", zoom: 1.15, origin: "100% 15%" },
+      },
+      {
+        title: "Track the ones you like",
+        text: "Add them to a watchlist in one click.",
+        visual: "watchlist",
+      },
+      {
+        title: "Check its history before you spend time",
+        text: "Open the backtest to see how the stock behaved in past weeks.",
+        visual: "backtest",
+      },
+    ],
+    capabilitiesTitle: ["Everything the ", "list", " does."],
+    capabilities: [
+      {
+        icon: Star,
+        title: "Weekly short list",
+        text: "The few stocks showing unusual weekly strength.",
+      },
+      {
+        icon: CalendarClock,
+        title: "Ready every Friday",
+        text: "Published after the market closes.",
+      },
+      {
+        icon: ListChecks,
+        title: "One clean table",
+        text: "Symbol, price, weekly change and time on the list.",
+      },
+      {
+        icon: ArrowDownUp,
+        title: "Sort and search",
+        text: "Order by any column or find a stock fast.",
+      },
+      {
+        icon: Eye,
+        title: "Marked on the chart",
+        text: "Standout weeks highlighted on each stock's chart.",
+      },
+      {
+        icon: Download,
+        title: "Export",
+        text: "Download the list for your own notes.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you invest", "."],
+    audience: [
+      {
+        art: "funnel",
+        title: "Swing traders",
+        points: [
+          "A fresh list each week",
+          "Review in minutes",
+          "Charts one click away",
+        ],
+      },
+      {
+        art: "clipboard",
+        title: "Busy professionals",
+        points: [
+          "No daily scanning",
+          "One table, Friday evening",
+          "Alerts do the watching",
+        ],
+      },
+      {
+        art: "chart-highlight",
+        title: "Chart readers",
+        points: [
+          "Every standout in context",
+          "Weekly candles by default",
+          "Backtest before you commit",
+        ],
+      },
+      {
+        art: "wheat",
+        title: "New to markets",
+        points: [
+          "Start with a short list",
+          "Learn by reviewing charts",
+          "Plain language, no jargon",
+        ],
+      },
+    ],
+    connects: [
+      { slug: "backtest", text: "See how a standout behaved in past weeks." },
+      { slug: "alerts", text: "Get told when a standout crosses your level." },
+      {
+        slug: "sector-strength",
+        text: "See which sectors the standouts come from.",
       },
     ],
     limits: [
-      "A starting point for research, not a buy list.",
-      "Past standouts don't predict future moves.",
-      "Needs a free account.",
+      RESEARCH_ONLY,
+      {
+        icon: CircleSlash,
+        title: "Not a buy list",
+        text: "A starting point for your own review.",
+      },
+      {
+        icon: History,
+        title: "Past isn't a promise",
+        text: "Past standouts don't predict future moves.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -343,7 +594,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: BarChart3,
     access: "Free account",
     summary: "How a stock behaved in past weeks, week by week, on its chart.",
-    title: ["See how a stock ", "behaved before", "."],
+    title: ["See how it ", "behaved before", "."],
     lead: "Look back at the past weeks when a stock stood out and see how it behaved, before you spend time on it.",
     metaTitle: "Backtest History for Indian Stocks",
     metaDescription:
@@ -352,53 +603,119 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["History first, ", "guesses later", "."],
     benefits: [
       {
-        art: "history-bars",
-        title: "Every past week",
-        text: "Week by week, not one summary number.",
+        title: "Marked on the chart",
+        text: "Each past standout week highlighted where it happened.",
+        visual: { key: "chart", zoom: 1.15, origin: "100% 15%" },
       },
       {
-        art: "rewind",
-        title: "Years of history",
+        title: "Week by week",
+        text: "See which stocks joined and left in each week.",
+        visual: "weekly-changes",
+      },
+      {
+        title: "Start from this week's list",
+        text: "Open any standout and check its history first.",
+        visual: "standouts",
+      },
+      {
+        title: "The same view for every stock",
+        text: "Compare stocks the same way, every time, on the same chart.",
+        visual: "chart-compact",
+      },
+    ],
+    capabilitiesTitle: ["Everything the ", "backtest", " shows."],
+    capabilities: [
+      {
+        icon: History,
+        title: "Past standout weeks",
+        text: "Every week the stock stood out before.",
+      },
+      {
+        icon: Eye,
+        title: "On the chart",
+        text: "Highlighted right on the candles.",
+      },
+      {
+        icon: BarChart3,
+        title: "Week-by-week bars",
+        text: "One bar per past week, side by side.",
+      },
+      {
+        icon: Clock,
+        title: "Full history",
         text: "As far back as the prices we hold.",
       },
       {
+        icon: Ruler,
+        title: "Same yardstick",
+        text: "Every stock checked the same way.",
+      },
+      {
+        icon: MousePointerClick,
+        title: "One click from the list",
+        text: "Open it from this week's standouts.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you invest", "."],
+    audience: [
+      {
+        art: "history-bars",
+        title: "Careful researchers",
+        points: [
+          "History before decisions",
+          "Week by week, not one number",
+          "Same view for every stock",
+        ],
+      },
+      {
         art: "chart-magnifier",
-        title: "Seen on the chart",
-        text: "Each past week marked where it happened.",
+        title: "Chart readers",
+        points: [
+          "Past weeks on the candles",
+          "Spot repeating behaviour",
+          "Weekly view by default",
+        ],
+      },
+      {
+        art: "rewind",
+        title: "Busy professionals",
+        points: [
+          "Check a stock in a minute",
+          "Skip the ones that don't fit",
+          "Spend time where it counts",
+        ],
       },
       {
         art: "compare",
-        title: "Same view for every stock",
-        text: "Compare stocks the same way, every time.",
+        title: "Learners",
+        points: [
+          "See how stocks behaved",
+          "Build your own judgement",
+          "No predictions, just history",
+        ],
       },
     ],
-    steps: [
-      { title: "Open a stock", text: "From the list, a watchlist or search." },
+    connects: [
       {
-        title: "Open its backtest",
-        text: "Past standout weeks appear on the chart.",
+        slug: "weekly-standouts",
+        text: "Pick a stock from this week's list to check.",
       },
-      {
-        title: "Decide if it's worth your time",
-        text: "Then add it to a watchlist or move on.",
-      },
-    ],
-    details: [
-      {
-        title: "Week-by-week history",
-        text: "Bars for each past week, side by side.",
-        visual: "backtest",
-      },
-      {
-        title: "Who joined and who left",
-        text: "See which stocks entered and left the list each week.",
-        visual: "weekly-changes",
-      },
+      { slug: "charts", text: "Read the full chart around each past week." },
+      { slug: "alerts", text: "Keep watching the ones worth your time." },
     ],
     limits: [
-      "Past behaviour does not predict future results.",
-      "No profit figures or promises.",
-      "Needs a free account.",
+      RESEARCH_ONLY,
+      {
+        icon: History,
+        title: "History, not a forecast",
+        text: "Past behaviour does not predict future results.",
+      },
+      {
+        icon: CircleSlash,
+        title: "No profit figures",
+        text: "We show what happened, never what you'd make.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -425,7 +742,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     access: "Free account",
     summary:
       "Watchlists for the stocks you follow and alerts at your price levels.",
-    title: ["Stop watching prices ", "all day", "."],
+    title: ["Stop watching ", "prices", "."],
     lead: "Keep the stocks you follow in watchlists and get a browser alert when a price level you set is crossed.",
     metaTitle: "Stock Watchlists and Price Alerts",
     metaDescription:
@@ -434,53 +751,122 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["Let the price ", "come to you", "."],
     benefits: [
       {
-        art: "bell",
-        title: "Price alerts",
-        text: "Set a level, get notified when it's crossed.",
+        title: "Set a level, get a ping",
+        text: "Pick a price above or below, and we tell you when it's crossed.",
+        visual: { key: "chart", zoom: 1.15, origin: "100% 0%" },
       },
       {
-        art: "watchlist",
-        title: "Watchlists",
-        text: "Group the stocks you follow your way.",
+        title: "Add from anywhere",
+        text: "From search, a chart or this week's standouts.",
+        visual: "standouts",
       },
       {
-        art: "level-line",
-        title: "Any price level",
-        text: "Above or below, you choose the level.",
-      },
-      {
-        art: "browser-notify",
-        title: "Browser alerts",
-        text: "A notification in your browser when it happens.",
-      },
-    ],
-    steps: [
-      {
-        title: "Add stocks to a watchlist",
-        text: "From search, a chart or this week's list.",
-      },
-      { title: "Set a price level", text: "Above or below the current price." },
-      {
-        title: "Get notified",
-        text: "We alert you when the level is crossed.",
-      },
-    ],
-    details: [
-      {
-        title: "Your watchlists",
-        text: "Prices and daily changes for everything you follow.",
-        visual: "watchlist",
-      },
-      {
-        title: "Updates in one place",
+        title: "Everything in one feed",
         text: "Alerts sit next to sector and list updates.",
         visual: "updates",
       },
+      {
+        title: "Review on the chart",
+        text: "Open any watchlist stock on its chart, with your levels in place.",
+        visual: "chart-compact",
+      },
+    ],
+    capabilitiesTitle: ["Everything ", "alerts", " do."],
+    capabilities: [
+      {
+        icon: FolderOpen,
+        title: "Multiple watchlists",
+        text: "Create, rename and organise as many as you need.",
+      },
+      {
+        icon: BellRing,
+        title: "Price alerts",
+        text: "Above or below any price level you choose.",
+      },
+      {
+        icon: Smartphone,
+        title: "Browser notifications",
+        text: "A notification when your level is crossed.",
+      },
+      {
+        icon: MousePointerClick,
+        title: "Open in charts",
+        text: "Jump from a watchlist straight to the chart.",
+      },
+      {
+        icon: Search,
+        title: "Add by search",
+        text: "Find a stock and add it in one step.",
+      },
+      {
+        icon: ListChecks,
+        title: "Daily changes",
+        text: "Prices and daily moves for everything you follow.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you invest", "."],
+    audience: [
+      {
+        art: "bell",
+        title: "Busy professionals",
+        points: [
+          "No screen-watching",
+          "A ping when it matters",
+          "Check in when you're free",
+        ],
+      },
+      {
+        art: "level-line",
+        title: "Swing traders",
+        points: [
+          "Alerts at your levels",
+          "Above or below",
+          "Back to the chart in one click",
+        ],
+      },
+      {
+        art: "watchlist",
+        title: "Long-term investors",
+        points: [
+          "Track your long-term picks",
+          "Group them your way",
+          "Daily moves at a glance",
+        ],
+      },
+      {
+        art: "browser-notify",
+        title: "New to markets",
+        points: [
+          "Learn by watching a few stocks",
+          "Simple levels, no jargon",
+          "Free with an account",
+        ],
+      },
+    ],
+    connects: [
+      {
+        slug: "weekly-standouts",
+        text: "Add this week's standouts to a watchlist.",
+      },
+      { slug: "charts", text: "Pick your alert levels on a clean chart." },
+      {
+        slug: "sector-strength",
+        text: "Find the sectors worth watching first.",
+      },
     ],
     limits: [
-      "Alerts are reminders, not trade orders.",
-      "We never place trades for you.",
-      "Needs a free account.",
+      RESEARCH_ONLY,
+      {
+        icon: BellRing,
+        title: "Reminders, not orders",
+        text: "An alert tells you, it never acts for you.",
+      },
+      {
+        icon: Lock,
+        title: "Needs a free account",
+        text: "Your watchlists and alerts stay private to you.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -508,7 +894,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: Share2,
     access: "Free",
     summary: "A clean image of any chart, or a link that opens the same view.",
-    title: ["Share the chart, ", "not a screenshot", "."],
+    title: ["Share the ", "exact chart", "."],
     lead: "Download a clean image of any chart, or copy a link that opens the same stock for whoever you send it to.",
     metaTitle: "Chart Snapshots and Share Links",
     metaDescription:
@@ -517,50 +903,112 @@ export const FEATURE_PAGES: FeaturePage[] = [
     benefitsTitle: ["No more ", "cropping screenshots", "."],
     benefits: [
       {
-        art: "camera",
-        title: "One-click snapshot",
-        text: "A clean image of the chart you're looking at.",
-      },
-      {
-        art: "link",
-        title: "Share links",
-        text: "Opens the same stock for anyone.",
-      },
-      {
-        art: "frame",
-        title: "Clean by default",
-        text: "Just the chart, no clutter around it.",
-      },
-      {
-        art: "share",
-        title: "Send it anywhere",
-        text: "Chat, email or social, your choice.",
-      },
-    ],
-    steps: [
-      { title: "Open a chart", text: "Any stock, any timeframe." },
-      {
-        title: "Snapshot or share",
-        text: "Download the image or copy the link.",
-      },
-      { title: "Send it", text: "Whoever opens the link sees the same stock." },
-    ],
-    details: [
-      {
-        title: "Image and link",
-        text: "Download a snapshot or copy a link from the same menu.",
-        visual: "share",
+        title: "Snapshot in one click",
+        text: "The camera button sits right on the chart toolbar.",
+        visual: { key: "chart", zoom: 1.15, origin: "100% 0%" },
       },
       {
         title: "Exactly what you see",
         text: "The image matches the chart on your screen.",
         visual: "chart-compact",
       },
+      {
+        title: "Any stock, any segment",
+        text: "Share from an index, a sector or a single stock.",
+        visual: "segment",
+      },
+      {
+        title: "Send it anywhere",
+        text: "Download, copy, open in a new tab or share the link to chat, email or social.",
+        visual: "chart",
+      },
+    ],
+    capabilitiesTitle: ["Everything ", "sharing", " does."],
+    capabilities: [
+      {
+        icon: Camera,
+        title: "PNG snapshot",
+        text: "A clean image of the chart with a small watermark.",
+      },
+      {
+        icon: Download,
+        title: "Download",
+        text: "Save the image to your device.",
+      },
+      {
+        icon: Copy,
+        title: "Copy",
+        text: "Paste the image straight into a chat.",
+      },
+      {
+        icon: Link2,
+        title: "Share link",
+        text: "A link that opens the same stock on the chart.",
+      },
+      {
+        icon: Share2,
+        title: "Share sheet",
+        text: "Use your phone's share options.",
+      },
+      {
+        icon: Lock,
+        title: "Nothing stored",
+        text: "Snapshots are made on your device, not our servers.",
+      },
+    ],
+    audienceTitle: ["Made for ", "how you share", "."],
+    audience: [
+      {
+        art: "camera",
+        title: "Discussion groups",
+        points: [
+          "Post a clean chart",
+          "No cropping or clutter",
+          "Watermarked automatically",
+        ],
+      },
+      {
+        art: "link",
+        title: "Friends and family",
+        points: [
+          "Send a link, not a screenshot",
+          "Opens the same stock",
+          "No sign-up for them",
+        ],
+      },
+      {
+        art: "frame",
+        title: "Note keepers",
+        points: [
+          "Save charts for later",
+          "Compare over time",
+          "Images stay on your device",
+        ],
+      },
+      {
+        art: "share",
+        title: "Content creators",
+        points: ["Consistent chart images", "Quick to make", "Free to use"],
+      },
+    ],
+    connects: [
+      { slug: "charts", text: "Open the chart you want to share." },
+      { slug: "weekly-standouts", text: "Share a standout with your group." },
+      { slug: "alerts", text: "Set an alert before you send it on." },
     ],
     limits: [
-      "Snapshots show prices as of that moment.",
-      "Links open the chart, never your account.",
-      "No sign-up needed.",
+      RESEARCH_ONLY,
+      {
+        icon: Timer,
+        title: "A moment in time",
+        text: "A snapshot shows prices as they were when you took it.",
+      },
+      {
+        icon: Lock,
+        title: "Links open the chart only",
+        text: "Never your account, watchlists or alerts.",
+      },
+      NO_TRADES,
     ],
     faq: [
       {
@@ -574,6 +1022,10 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         question: "Can people see my watchlists through a link?",
         answer: "No. A link only opens the chart.",
+      },
+      {
+        question: "Are snapshots stored anywhere?",
+        answer: "No. They're made on your device and never uploaded.",
       },
     ],
   },

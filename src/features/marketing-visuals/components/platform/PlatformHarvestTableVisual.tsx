@@ -8,7 +8,6 @@ const COLUMNS = [
   "Stock Name",
   "Close",
   "% Change",
-  "Return",
   "In Since",
   "Volume",
 ];
@@ -149,9 +148,6 @@ export function PlatformHarvestTableVisual({
                 </td>
                 <td className="px-3 text-right font-medium text-brand-green tabular-nums">
                   +{row.changePct.toFixed(2)}%
-                </td>
-                <td className="px-3 text-right font-medium text-brand-green tabular-nums">
-                  +{row.returnPct.toFixed(1)}%
                 </td>
                 <td
                   className={cn(

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { FeaturesMenu } from "@/features/feature-pages/components/FeaturesMenu";
 import { AccountMenu } from "@/features/layout/components/AccountMenu";
 import { GlobalSearchMobileSheet } from "@/features/global-search/components/GlobalSearchMobileSheet";
 import { GlobalSearchNavbarField } from "@/features/global-search/components/GlobalSearchNavbarField";
@@ -46,11 +47,19 @@ export function Navbar({
           className="hidden items-center gap-1 lg:flex"
           aria-label="Main navigation"
         >
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="landing-nav-link">
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) =>
+            link.label === "Features" ? (
+              <FeaturesMenu key={link.href} href={link.href} />
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="landing-nav-link"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">

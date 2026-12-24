@@ -183,8 +183,9 @@ imports these components. Treat reviving either as a real feature task.
   slug); `FeatureDetailPage` / `FeaturesIndexPage` render it with the landing
   pieces (`LandingSectionHeading`, `FaqAccordion`, `FinalCtaSection`,
   `HarvestField`). `FeatureVisual` maps a visual key to a
-  `marketing-visuals` replica; `SpotArt` holds the 24 small benefit
-  illustrations (one SVG kit, colours from the `.spot-art` CSS variables so
+  `marketing-visuals` replica (`FeatureVisualCrop` shows a zoomed crop);
+  `FeaturesMenu` is the navbar dropdown with a live preview; `SpotArt` holds
+  the 24 small audience illustrations (one SVG kit, colours from the `.spot-art` CSS variables so
   they follow the theme). Rules: plain words, "Example data" under product
   visuals, no Weekly Strong method or thresholds, no return or hit-ratio
   figures, and every page states what the feature is not. Linked from the
@@ -223,6 +224,10 @@ imports these components. Treat reviving either as a real feature task.
   `POPULAR_STOCKS`. Marketing copy never names an exchange directly ("Indian
   stocks"); anything that needs one reads it from here, so adding an exchange
   is a one-line change. Used by the landing page and `AboutPage`.
+- `Footer` (`src/features/landing/components`) opens with `FooterHorizon`: a
+  gold price line that draws in over a dot field, a "Happy harvesting" pill at
+  its end and a scrolling ticker of fictional example stocks (paused for
+  reduced motion).
 - `PublicPageShell` (`src/features/landing/components`) — navbar + footer
   wrapper for these pages. See [ROUTES.md](./ROUTES.md).
 - `src/features/marketing-visuals` — marketing illustrations that are
