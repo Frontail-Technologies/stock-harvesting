@@ -24,7 +24,7 @@ const SCENES = [
       { index: 1, move: 12.3 },
       { index: 2, move: 10.8 },
     ],
-    alert: "NORTHWIND crossed ₹1,300",
+    alert: "NILGIRIINF crossed ₹1,300",
     sector: "IT leads this week",
     backtest: {
       symbol: "SAHYADRI",

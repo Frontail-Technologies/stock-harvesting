@@ -42,7 +42,7 @@ export const WIDGET_EXAMPLES: WidgetExample[] = [
   {
     title: "Stock Harvest",
     rows: [
-      { label: "NORTHWIND", value: 17.36 },
+      { label: "NILGIRIINF", value: 17.36 },
       { label: "SAHYADRI", value: 16.22 },
       { label: "KONKANPH", value: 15.97 },
       { label: "INDUSPWR", value: 15.1 },
@@ -65,8 +65,8 @@ export type HarvestExampleRow = {
 
 export const HARVEST_EXAMPLE_ROWS: HarvestExampleRow[] = [
   {
-    symbol: "NORTHWIND",
-    name: "Northwind Infra Ltd",
+    symbol: "NILGIRIINF",
+    name: "Nilgiri Infra Ltd",
     close: 1284.5,
     changePct: 4.82,
     returnPct: 18.4,
@@ -134,8 +134,8 @@ export const PERFORMANCE_EXAMPLE = {
 
 export const WATCHLIST_EXAMPLE = [
   {
-    symbol: "NORTHWIND",
-    name: "Northwind Infra",
+    symbol: "NILGIRIINF",
+    name: "Nilgiri Infra",
     close: 1284.5,
     changePct: 4.82,
     alert: 1300,

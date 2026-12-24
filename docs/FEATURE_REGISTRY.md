@@ -189,7 +189,10 @@ imports these components. Treat reviving either as a real feature task.
   `FeaturesMenu` is the navbar dropdown with a live preview; `SpotArt` holds
   the 24 small audience illustrations (one SVG kit, colours from the `.spot-art` CSS variables so
   they follow the theme). Rules: plain words, "Example data" under product
-  visuals, no Weekly Strong method or thresholds, no return or hit-ratio
+  visuals; real stock names (RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN)
+  only where no price, % move, level or standout status is shown, fictional
+  Indian-sounding names (NILGIRIINF, SAHYADRI, KONKANPH…) wherever numbers or
+  standout/alert status appear; no Weekly Strong method or thresholds, no return or hit-ratio
   figures, and every page states what the feature is not. Linked from the
   landing feature list ("Learn more"), the navbar on public pages and the
   footer.

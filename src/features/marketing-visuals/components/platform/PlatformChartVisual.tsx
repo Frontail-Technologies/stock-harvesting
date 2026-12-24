@@ -361,7 +361,7 @@ export function PlatformChartVisual({
           <div className="absolute top-2 left-3">
             <div className="flex items-baseline gap-2">
               <span className="text-base font-bold tracking-tight">
-                NORTHWIND
+                NILGIRIINF
               </span>
               <span className="text-xs text-muted-foreground/80">BSE</span>
               <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">

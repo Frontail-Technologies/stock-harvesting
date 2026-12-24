@@ -34,7 +34,7 @@ const UPDATES: Array<{
   {
     icon: BellRing,
     title: "Price alert",
-    detail: "NORTHWIND crossed ₹1,300",
+    detail: "NILGIRIINF crossed ₹1,300",
     time: "Mon, 10:42",
   },
 ];

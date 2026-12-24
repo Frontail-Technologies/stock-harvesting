@@ -136,9 +136,9 @@ export const FEATURE_PAGES: FeaturePage[] = [
     heroVisual: "chart",
     preview: {
       type: "chart",
+      symbol: "RELIANCE",
       tabs: ["1D", "1W", "1M"],
       activeTab: "1W",
-      bands: true,
     },
     benefitsTitle: ["No more ", "hunting for charts", "."],
     benefits: [
@@ -147,11 +147,11 @@ export const FEATURE_PAGES: FeaturePage[] = [
         text: "Type a name or symbol, or start from an index or sector.",
         visual: {
           type: "search",
-          query: "North",
+          query: "Reliance",
           results: [
             {
-              label: "NORTHWIND",
-              detail: "Northwind Infra Ltd",
+              label: "RELIANCE",
+              detail: "Reliance Industries Ltd",
               kind: "Stock",
             },
             { label: "BSE 500", detail: "500 stocks", kind: "Index" },
@@ -162,13 +162,19 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         title: "Daily, weekly, monthly",
         text: "Switch timeframes in one click and keep your place.",
-        visual: { type: "chart", tabs: ["1D", "1W", "1M"], activeTab: "1W" },
+        visual: {
+          type: "chart",
+          symbol: "TCS",
+          tabs: ["1D", "1W", "1M"],
+          activeTab: "1W",
+        },
       },
       {
         title: "Draw where it matters",
         text: "Trend lines and levels on the chart, saved when you sign in.",
         visual: {
           type: "chart",
+          symbol: "INFY",
           drawing: true,
           tabs: ["1D", "1W", "1M"],
           activeTab: "1D",
@@ -393,7 +399,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
         text: "Open any stock in a strong sector straight on its chart.",
         visual: {
           type: "chart",
-          symbol: "MALABARIT",
+          symbol: "HDFCBANK",
           tabs: ["1D", "1W", "1M"],
           activeTab: "1W",
         },
@@ -532,8 +538,8 @@ export const FEATURE_PAGES: FeaturePage[] = [
       badge: "Example",
       rows: [
         {
-          symbol: "NORTHWIND",
-          name: "Northwind Infra",
+          symbol: "NILGIRIINF",
+          name: "Nilgiri Infra",
           value: "+4.82%",
           tone: "up",
         },
@@ -601,8 +607,8 @@ export const FEATURE_PAGES: FeaturePage[] = [
           badge: "4 stocks",
           rows: [
             {
-              symbol: "NORTHWIND",
-              name: "Northwind Infra",
+              symbol: "NILGIRIINF",
+              name: "Nilgiri Infra",
               value: "+4.82%",
               tone: "up",
             },
@@ -800,8 +806,8 @@ export const FEATURE_PAGES: FeaturePage[] = [
           badge: "Example",
           rows: [
             {
-              symbol: "NORTHWIND",
-              name: "Northwind Infra",
+              symbol: "NILGIRIINF",
+              name: "Nilgiri Infra",
               value: "+4.82%",
               tone: "up",
             },
@@ -978,11 +984,15 @@ export const FEATURE_PAGES: FeaturePage[] = [
         text: "From search, a chart or this week's standouts.",
         visual: {
           type: "search",
-          query: "Konkan",
+          query: "Tata",
           results: [
-            { label: "KONKANPH", detail: "Konkan Pharma Ltd", kind: "+ Add" },
-            { label: "NORTHWIND", detail: "In My watchlist", kind: "Added" },
-            { label: "SAHYADRI", detail: "In My watchlist", kind: "Added" },
+            {
+              label: "TCS",
+              detail: "Tata Consultancy Services Ltd",
+              kind: "+ Add",
+            },
+            { label: "INFY", detail: "In My watchlist", kind: "Added" },
+            { label: "HDFCBANK", detail: "In My watchlist", kind: "Added" },
           ],
         },
       },
@@ -995,7 +1005,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
             {
               icon: BellRing,
               title: "Price alert",
-              detail: "NORTHWIND crossed ₹1,300",
+              detail: "NILGIRIINF crossed ₹1,300",
             },
             {
               icon: LayoutGrid,
@@ -1015,7 +1025,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
         text: "Open any watchlist stock on its chart, with your levels in place.",
         visual: {
           type: "chart",
-          symbol: "NORTHWIND",
+          symbol: "NILGIRIINF",
           level: "₹1,300",
           tabs: ["1D", "1W", "1M"],
           activeTab: "1D",
@@ -1153,16 +1163,21 @@ export const FEATURE_PAGES: FeaturePage[] = [
     heroVisual: "share",
     preview: {
       type: "chart",
+      symbol: "ICICIBANK",
       tool: "camera",
       toast: "Snapshot saved",
-      bands: true,
     },
     benefitsTitle: ["No more ", "cropping screenshots", "."],
     benefits: [
       {
         title: "Snapshot in one click",
         text: "The camera button sits right on the chart toolbar.",
-        visual: { type: "chart", tool: "camera", toast: "Snapshot saved" },
+        visual: {
+          type: "chart",
+          symbol: "SBIN",
+          tool: "camera",
+          toast: "Snapshot saved",
+        },
       },
       {
         title: "Exactly what you see",
@@ -1176,7 +1191,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
           type: "list",
           title: "Share from anywhere",
           rows: [
-            { symbol: "NORTHWIND", tag: "Stock" },
+            { symbol: "RELIANCE", tag: "Stock" },
             { symbol: "BSE 500", tag: "Index" },
             { symbol: "Information Technology", tag: "Sector" },
             { symbol: "IT - Software", tag: "Industry" },

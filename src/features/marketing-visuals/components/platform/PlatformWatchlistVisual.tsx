@@ -83,14 +83,14 @@ export function PlatformWatchlistVisual({ className }: { className?: string }) {
             Price alert set
           </span>
           <span className="block text-xs text-muted-foreground">
-            NORTHWIND crosses ₹1,300.00
+            NILGIRIINF crosses ₹1,300.00
           </span>
         </span>
       </div>
       <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs">
         <Link2 className="size-3.5 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-muted-foreground">
-          stockharvesting.com/charts?symbol=NORTHWIND&amp;exchange=BSE
+          stockharvesting.com/charts?symbol=NILGIRIINF&amp;exchange=BSE
         </span>
         <span className="font-semibold text-landing-accent-text">
           Link copied

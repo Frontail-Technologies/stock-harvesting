@@ -155,11 +155,13 @@ function ChartVignette({
     <Frame className="relative">
       <div className="flex items-center gap-2 border-b border-landing-border px-3 py-2.5">
         <span className="text-[0.75rem] font-semibold">
-          {vignette.symbol ?? "NORTHWIND"}
+          {vignette.symbol ?? "NILGIRIINF"}
         </span>
-        <span className="font-mono text-[0.625rem] text-brand-green">
-          +2.31%
-        </span>
+        {(vignette.change ?? (vignette.symbol ? undefined : "+2.31%")) && (
+          <span className="font-mono text-[0.625rem] text-brand-green">
+            {vignette.change ?? "+2.31%"}
+          </span>
+        )}
         <span className="ml-auto flex items-center gap-1">
           {vignette.tabs?.map((tab) => (
             <span
@@ -398,12 +400,14 @@ function ShareVignette({
 }) {
   return (
     <div className="flex w-full max-w-[24rem] flex-col gap-3">
-      <ChartVignette vignette={{ type: "chart", bands: true, tool: "share" }} />
+      <ChartVignette
+        vignette={{ type: "chart", symbol: "RELIANCE", tool: "share" }}
+      />
       <Frame className="max-w-none">
         <div className="flex items-center gap-2 px-3.5 py-3">
           <Link2 className="size-4 shrink-0 text-landing-accent-text" />
           <span className="min-w-0 flex-1 truncate font-mono text-[0.625rem] text-landing-text-secondary">
-            stockharvesting.com/charts?symbol=NORTHWIND
+            stockharvesting.com/charts?symbol=RELIANCE
           </span>
           <span className="rounded-full bg-brand-gold px-2 py-0.5 text-[0.625rem] font-bold text-brand-charcoal">
             Copied

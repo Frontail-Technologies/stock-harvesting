@@ -25,7 +25,7 @@ const NOTES: Array<{
   {
     icon: BellRing,
     title: "Price alert",
-    detail: "NORTHWIND crossed ₹1,300",
+    detail: "NILGIRIINF crossed ₹1,300",
     position: "-right-24 top-[4%]",
   },
   {

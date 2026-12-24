@@ -1,5 +1,5 @@
 const TICKER = [
-  { symbol: "NORTHWIND", move: 4.82 },
+  { symbol: "NILGIRIINF", move: 4.82 },
   { symbol: "SAHYADRI", move: 3.1 },
   { symbol: "KONKANPH", move: -0.86 },
   { symbol: "INDUSPWR", move: 2.11 },

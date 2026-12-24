@@ -16,6 +16,7 @@ export type Vignette =
   | {
       type: "chart";
       symbol?: string;
+      change?: string;
       tabs?: string[];
       activeTab?: string;
       bands?: boolean;

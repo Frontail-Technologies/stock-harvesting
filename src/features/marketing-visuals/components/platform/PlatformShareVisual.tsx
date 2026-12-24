@@ -69,7 +69,7 @@ export function PlatformShareVisual({ className }: { className?: string }) {
     >
       <div className="rounded-xl border border-border bg-card p-3 shadow-lg">
         <div className="mb-2 flex items-center justify-between text-xs">
-          <span className="font-semibold text-foreground">NORTHWIND · 1W</span>
+          <span className="font-semibold text-foreground">NILGIRIINF · 1W</span>
           <span className="text-muted-foreground">BSE</span>
         </div>
         <div className="overflow-hidden rounded-md bg-background p-2">
@@ -94,7 +94,7 @@ export function PlatformShareVisual({ className }: { className?: string }) {
           <div className="mt-2.5 flex items-center gap-2 rounded-md border border-input bg-background px-2 py-1.5 text-[0.6875rem]">
             <Link2 className="size-3 shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 truncate text-muted-foreground">
-              stockharvesting.com/charts?symbol=NORTHWIND
+              stockharvesting.com/charts?symbol=NILGIRIINF
             </span>
           </div>
           <span className="mt-2.5 inline-flex items-center gap-1 rounded-md bg-brand-gold px-2.5 py-1 text-[0.6875rem] font-bold text-brand-charcoal">
