@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { getCurrencyForExchange } from "@/features/currency/lib/currency-formatters";
+import { FinalCtaSection } from "@/features/landing/components";
+import { HarvestField } from "@/features/landing/components/HarvestField";
 import type { Stock } from "@/types/market";
 import {
   buildStockFaq,
@@ -56,6 +58,8 @@ export async function StockDetailPage({
   };
   const faq = buildStockFaq(summary, currency);
 
+  const fullChartHref = buildFullChartHref(symbol, exchange);
+
   return (
     <div className="flex flex-col">
       <StockStructuredData
@@ -65,60 +69,80 @@ export async function StockDetailPage({
         faq={faq}
       />
 
-      <StockDetailHeader
-        stock={stock}
-        companyName={summary.stock.name}
-        price={latest?.close ?? null}
-        changeAbs={latest?.change ?? null}
-        changePct={latest?.changePct ?? null}
-        priceDate={latest?.date ?? null}
-        sector={summary.stock.sector}
-        industry={summary.stock.industry}
+      <section
+        className="relative overflow-hidden pt-8 pb-16 sm:pt-10 md:pb-20"
+        aria-labelledby="stock-heading"
+      >
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+          aria-hidden="true"
+        >
+          <HarvestField className="absolute inset-0" columns={90} rows={22} />
+        </div>
+
+        <div className="landing-container relative">
+          <StockDetailHeader
+            stock={stock}
+            companyName={summary.stock.name}
+            price={latest?.close ?? null}
+            changeAbs={latest?.change ?? null}
+            changePct={latest?.changePct ?? null}
+            priceDate={latest?.date ?? null}
+            sector={summary.stock.sector}
+            industry={summary.stock.industry}
+            currency={currency}
+          />
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <StockPublicChart
+              symbol={symbol}
+              exchange={exchange}
+              currency={currency}
+              candles={candles}
+              fullChartHref={fullChartHref}
+            />
+
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
+              <StockKeyStats
+                latest={latest}
+                fiftyTwoWeek={fiftyTwoWeek}
+                currency={currency}
+              />
+              <StockCollections
+                symbol={symbol}
+                collections={summary.collections}
+              />
+              <StockAnalysisUnlock symbol={symbol} />
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <StockMarketSummary
+        symbol={symbol}
+        paragraphs={buildStockSummaryParagraphs(summary, currency)}
+      >
+        <StockPerformance symbol={symbol} performance={summary.performance} />
+      </StockMarketSummary>
+
+      <StockRecentSessions
+        symbol={symbol}
+        sessions={summary.recentSessions}
         currency={currency}
       />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <StockPublicChart
-          symbol={symbol}
-          exchange={exchange}
-          currency={currency}
-          candles={candles}
-          fullChartHref={buildFullChartHref(symbol, exchange)}
-        />
+      <StockPeers
+        exchange={exchange}
+        groupLabel={summary.stock.industry ?? summary.stock.sector}
+        peers={summary.peers}
+        currency={currency}
+      />
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <StockKeyStats
-            latest={latest}
-            fiftyTwoWeek={fiftyTwoWeek}
-            currency={currency}
-          />
-          <StockCollections symbol={symbol} collections={summary.collections} />
-          <StockAnalysisUnlock symbol={symbol} />
-        </aside>
+      {faq.length > 0 && (
+        <StockFaq symbol={symbol} items={faq} fullChartHref={fullChartHref} />
+      )}
 
-        <div className="flex min-w-0 flex-col gap-12 pt-4 sm:gap-14">
-          <StockMarketSummary
-            symbol={symbol}
-            paragraphs={buildStockSummaryParagraphs(summary, currency)}
-          />
-          <StockPerformance symbol={symbol} performance={summary.performance} />
-          <StockRecentSessions
-            symbol={symbol}
-            sessions={summary.recentSessions}
-            currency={currency}
-          />
-        </div>
-      </div>
-
-      <div className="mt-14 flex flex-col gap-14 border-t border-landing-border pt-14">
-        <StockPeers
-          exchange={exchange}
-          groupLabel={summary.stock.industry ?? summary.stock.sector}
-          peers={summary.peers}
-          currency={currency}
-        />
-        {faq.length > 0 && <StockFaq items={faq} />}
-      </div>
+      <FinalCtaSection />
     </div>
   );
 }

@@ -78,12 +78,10 @@ export default async function StockDetailRoute({
     <div className="landing-root flex min-h-dvh flex-col text-foreground">
       <Navbar links={STOCK_DETAIL_NAV_LINKS} sticky />
       <main className="flex-1">
-        <div className="landing-container pt-8 pb-16 sm:pt-10 sm:pb-20">
-          <StockDetailPage
-            symbol={normalized.symbol}
-            exchange={normalized.exchange}
-          />
-        </div>
+        <StockDetailPage
+          symbol={normalized.symbol}
+          exchange={normalized.exchange}
+        />
       </main>
       <Footer />
     </div>

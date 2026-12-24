@@ -9,6 +9,7 @@ import { FinalCtaSection } from "./FinalCtaSection";
 import { Footer } from "./Footer";
 import { PublicPageShell } from "./PublicPageShell";
 import { FaqAccordion } from "./FaqAccordion";
+import { LandingSectionHeading } from "./LandingSectionHeading";
 
 export {
   Navbar,
@@ -22,4 +23,5 @@ export {
   Footer,
   PublicPageShell,
   FaqAccordion,
+  LandingSectionHeading,
 };

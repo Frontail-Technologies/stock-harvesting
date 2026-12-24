@@ -70,18 +70,18 @@ would spend the hourly quota the daily candle sync depends on):
 - `GET /api/market-data/public/candles/:symbol?exchange=` — the daily chart.
 
 The page must not use `/api/market-data/stocks/search`: that route can
-hydrate unknown symbols from the provider. The page uses the landing look
-(`.landing-root` tokens, Archivo `.stock-title` / `.stock-section-title` /
-`.stock-card-title` headings, IBM Plex Mono for numbers). Layout: header
-(name, symbol/exchange/sector chips, price and change pill), then a two-column
-grid — chart and the main sections on the left, a sticky sidebar on the right
-with `StockKeyStats` (previous close, open, volume, distance from 52-week
-high, day and 52-week range bars), index memberships and, for guests, a black
-sign-up card (`StockAnalysisUnlock`). On phones the sidebar sits right after
-the chart. Main sections: a generated "share price today" summary,
-performance tiles, recent sessions table; then full width: similar stocks as
-linked cards and the FAQ (reuses the landing `FaqAccordion` with its `items`
-prop), plus BreadcrumbList + FAQPage JSON-LD.
+hydrate unknown symbols from the provider. The page follows the landing
+section design (`.landing-root` tokens, `.landing-section` bands that
+alternate with `.landing-tint`, `LandingSectionHeading` eyebrow + heading with
+a gold-highlighted phrase, IBM Plex Mono for numbers). Order: a hero band
+(faded `HarvestField` dots, header with name, chips, price and change pill,
+then the chart beside a sticky sidebar: `StockKeyStats`, index memberships
+and, for guests, a black sign-up card `StockAnalysisUnlock`; on phones the
+sidebar follows the chart); "Overview" (generated "share price today" text
+beside the performance tiles on a dotted stage); "Price history" (tinted,
+recent sessions table); "Similar stocks" (linked peer cards); "FAQ" (tinted,
+the landing `FaqAccordion` with its `items` prop and an "Open full chart"
+button); then the landing `FinalCtaSection`. BreadcrumbList + FAQPage JSON-LD.
 No fundamentals/financials are shown (there is no data source for them),
 and no Weekly Strong/Harvest output appears — the signed-out call to action
 points to signup for that instead. `indexable` (and the sitemap) is BSE 500

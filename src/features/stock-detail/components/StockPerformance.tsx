@@ -1,7 +1,6 @@
 import { cn } from "@/utils/cn";
 import { formatSignedPct } from "../lib/stock-detail-copy";
 import type { PublicStockSummary } from "../types";
-import { StockSectionHeading } from "./StockSectionHeading";
 
 type StockPerformanceProps = {
   symbol: string;
@@ -20,19 +19,21 @@ export function StockPerformance({
   );
 
   return (
-    <section>
-      <StockSectionHeading
-        title={`${symbol} price performance`}
-        description="Change in closing price over each period."
-      />
-      <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+    <div className="landing-feature-stage landing-card-stage flex-col gap-4 p-5 sm:p-6">
+      <div className="w-full">
+        <h3 className="stock-card-title">{symbol} price performance</h3>
+        <p className="mt-1 text-sm text-landing-text-secondary">
+          Change in closing price over each period.
+        </p>
+      </div>
+      <dl className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3">
         {performance.map((entry) => {
           const value = entry.changePct;
           const positive = value !== null && value >= 0;
           return (
             <div
               key={entry.period}
-              className="flex flex-col gap-2.5 rounded-2xl border border-landing-border bg-card px-4 py-3.5 last:col-span-2 sm:last:col-span-1"
+              className="flex flex-col gap-2.5 rounded-2xl border border-landing-border bg-card px-4 py-3.5"
             >
               <dt className="font-mono text-xs font-medium text-landing-text-muted">
                 {entry.period}
@@ -66,6 +67,6 @@ export function StockPerformance({
           );
         })}
       </dl>
-    </section>
+    </div>
   );
 }

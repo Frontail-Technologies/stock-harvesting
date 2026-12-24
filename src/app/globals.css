@@ -621,8 +621,8 @@ html.lenis body {
 }
 
 .stock-title {
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.08;
 }
 
 .stock-section-title {
