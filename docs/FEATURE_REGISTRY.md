@@ -181,7 +181,7 @@ imports these components. Treat reviving either as a real feature task.
 - `LandingSectionHeading` / `LandingTitleText` (`src/features/landing/components`)
   — the one heading shape for landing sections: a mono eyebrow label (no numbers;
   sections are not a sequence) and a
-  title given as `[before, phrase, after]`; the phrase is yellow (`.landing-mark`), and only the hero adds
+  title given as `[before, phrase, after]`; the phrase sits in a solid gold highlight block (`.landing-mark`); headings are left-aligned by default; only the hero keeps yellow text and adds
   the dashed gold "price line" underline (`.landing-mark-line`, draws in on
   scroll). Centred by default, `align="left"` beside other content (Market
   coverage).

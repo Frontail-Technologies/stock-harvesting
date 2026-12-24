@@ -748,6 +748,14 @@ html.lenis body {
 .landing-mark {
   color: var(--landing-accent-heading);
 }
+.landing-mark:not(.landing-mark-line) {
+  color: var(--brand-charcoal);
+  background-color: var(--brand-gold);
+  padding-inline: 0.18em;
+  margin-inline: 0.02em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .landing-mark-line {
   padding-bottom: 0.1em;
   background-image: repeating-linear-gradient(

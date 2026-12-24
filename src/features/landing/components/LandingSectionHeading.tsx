@@ -28,7 +28,7 @@ export function LandingSectionHeading({
   eyebrow,
   title,
   lead,
-  align = "center",
+  align = "left",
   className,
 }: {
   id: string;
@@ -42,7 +42,7 @@ export function LandingSectionHeading({
   return (
     <div
       className={cn(
-        centered ? "mx-auto max-w-3xl text-center" : "max-w-xl",
+        centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl",
         className,
       )}
     >
