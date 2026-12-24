@@ -33,7 +33,7 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "inset-x-0 z-50 border-b border-landing-border bg-landing-bg",
+        "inset-x-0 z-50 bg-white dark:bg-landing-bg",
         sticky ? "sticky top-0" : "fixed top-0",
       )}
     >
