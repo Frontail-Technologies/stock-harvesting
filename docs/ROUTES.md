@@ -75,9 +75,9 @@ section design (`.landing-root` tokens, `.landing-section` bands that
 alternate with `.landing-tint`, `LandingSectionHeading` eyebrow + heading with
 a gold-highlighted phrase, IBM Plex Mono for numbers). Order: a hero band
 (faded `HarvestField` dots, header with name, chips, price and change pill,
-then the chart beside a sticky sidebar: `StockKeyStats`, index memberships
-and, for guests, a black sign-up card `StockAnalysisUnlock`; on phones the
-sidebar follows the chart); "Overview" (generated "share price today" text
+then the chart beside a sidebar with `StockKeyStats` and index memberships,
+and for guests a full-width black sign-up strip `StockAnalysisUnlock` under
+both; on phones the sidebar follows the chart); "Overview" (generated "share price today" text
 beside the performance tiles on a dotted stage); "Price history" (tinted,
 recent sessions table); "Similar stocks" (linked peer cards); "FAQ" (tinted,
 the landing `FaqAccordion` with its `items` prop and an "Open full chart"

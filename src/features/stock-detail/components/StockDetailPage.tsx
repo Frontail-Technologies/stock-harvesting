@@ -70,7 +70,7 @@ export async function StockDetailPage({
       />
 
       <section
-        className="relative overflow-hidden pt-8 pb-16 sm:pt-10 md:pb-20"
+        className="relative overflow-hidden pt-8 pb-4 sm:pt-10 md:pb-6"
         aria-labelledby="stock-heading"
       >
         <div
@@ -112,8 +112,11 @@ export async function StockDetailPage({
                 symbol={symbol}
                 collections={summary.collections}
               />
-              <StockAnalysisUnlock symbol={symbol} />
             </aside>
+
+            <div className="lg:col-span-2">
+              <StockAnalysisUnlock symbol={symbol} />
+            </div>
           </div>
         </div>
       </section>
