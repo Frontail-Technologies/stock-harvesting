@@ -1256,23 +1256,9 @@ html.lenis body {
 
 .landing-footer {
   background-color: var(--landing-bg);
+  border-top: 1px solid var(--landing-border);
 }
 
-.landing-footer-wordmark {
-  position: absolute;
-  top: -3.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  font-size: clamp(5rem, 15vw, 12rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--landing-watermark);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
 
 .landing-footer-main {
   position: relative;

@@ -21,9 +21,6 @@ export function Footer() {
 
   return (
     <footer className="landing-footer relative overflow-hidden">
-      <p className="landing-footer-wordmark hidden md:block" aria-hidden="true">
-        Stock Harvesting
-      </p>
 
       <div className="landing-container relative">
         <div className="landing-footer-main">
