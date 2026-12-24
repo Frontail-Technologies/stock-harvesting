@@ -135,6 +135,7 @@ export function FeatureTabsSection() {
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     const timer = window.setInterval(
       () => setActive((index) => (index + 1) % FEATURES.length),
       ADVANCE_MS,
@@ -155,16 +156,61 @@ export function FeatureTabsSection() {
           title={["What we take ", "off your plate", "."]}
         />
 
-        <ol className="mt-12 flex flex-col gap-10 lg:hidden">
-          {FEATURES.map((item) => (
-            <li key={item.id} className="flex flex-col gap-5">
-              <FeatureText feature={item} />
-              <div className="landing-feature-stage">
-                <item.Visual />
+        <div className="mt-10 flex flex-col gap-2 lg:hidden">
+          {FEATURES.map((item, index) => {
+            const open = index === active;
+            return (
+              <div
+                key={item.id}
+                className={cn(
+                  "overflow-hidden rounded-xl border transition-colors",
+                  open ? "border-landing-border bg-card" : "border-transparent",
+                )}
+              >
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => {
+                    setActive(index);
+                    setPaused(true);
+                  }}
+                  className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                >
+                  <span
+                    className={cn(
+                      "flex size-8 shrink-0 items-center justify-center rounded-full",
+                      open
+                        ? "bg-brand-gold text-brand-charcoal"
+                        : "bg-muted text-landing-text-muted",
+                    )}
+                  >
+                    <item.icon className="size-4" />
+                  </span>
+                  <span className="landing-feature-title landing-feature-item-title flex-1">
+                    {item.title}
+                  </span>
+                  {item.access === "Free" && (
+                    <span className="rounded-full bg-brand-gold/15 px-2 py-0.5 text-[0.625rem] font-semibold text-landing-accent-text">
+                      Free
+                    </span>
+                  )}
+                </button>
+                {open && (
+                  <div className="landing-tab-swap px-4 pb-4">
+                    <p className="pl-11 text-sm leading-relaxed text-landing-text-secondary">
+                      {item.burden} {item.relief}
+                    </p>
+                    <div className="landing-feature-stage landing-card-stage mt-4 h-48 p-3">
+                      <div className="landing-mobile-art w-[180%] max-w-none">
+                        <item.Visual />
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            </li>
-          ))}
-        </ol>
+            );
+          })}
+        </div>
 
         <Reveal
           delay={0.1}
@@ -260,22 +306,5 @@ export function FeatureTabsSection() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function FeatureText({ feature }: { feature: Feature }) {
-  return (
-    <div>
-      <span className="flex items-center gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-gold text-brand-charcoal">
-          <feature.icon className="size-4" />
-        </span>
-        <span className="landing-feature-title text-xl">{feature.title}</span>
-      </span>
-      <p className="mt-2 pl-11 text-base leading-relaxed">
-        <span className="text-landing-text-muted">{feature.burden}</span>{" "}
-        <span className="text-landing-text-strong">{feature.relief}</span>
-      </p>
-    </div>
   );
 }

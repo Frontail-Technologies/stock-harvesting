@@ -714,6 +714,9 @@ html.lenis body {
 .landing-card-art {
   zoom: 0.66;
 }
+.landing-mobile-art {
+  zoom: 0.55;
+}
 .landing-feature-stage.landing-card-stage {
   align-items: flex-start;
 }

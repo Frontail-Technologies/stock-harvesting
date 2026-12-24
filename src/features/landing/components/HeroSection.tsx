@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HarvestField } from "./HarvestField";
-import { HeroShowcase } from "./HeroShowcase";
+import { HeroNotesStack, HeroShowcase } from "./HeroShowcase";
 import { LandingOpenWorkspaceLink } from "./LandingOpenWorkspaceLink";
 import { LandingTitleText } from "./LandingSectionHeading";
 
@@ -15,7 +15,7 @@ export function HeroSection() {
     >
       <div className="absolute inset-0 landing-hero-bg" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] md:hidden"
+        className="pointer-events-none absolute inset-0 opacity-35 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] md:hidden"
         aria-hidden="true"
       >
         <HarvestField className="absolute inset-0" columns={32} rows={56} />
@@ -59,6 +59,7 @@ export function HeroSection() {
             </Link>
             <LandingOpenWorkspaceLink className="landing-btn-ghost landing-btn-lg landing-hero-btn inline-flex items-center justify-center" />
           </div>
+          <HeroNotesStack className="landing-reveal mt-8 md:hidden" />
         </div>
 
         <div

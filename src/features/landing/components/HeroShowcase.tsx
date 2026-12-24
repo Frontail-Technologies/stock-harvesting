@@ -89,3 +89,36 @@ export function HeroShowcase() {
     </div>
   );
 }
+
+export function HeroNotesStack({ className }: { className?: string }) {
+  return (
+    <ul
+      className={cn("flex w-full flex-col gap-2", className)}
+      aria-label="Example updates Stock Harvesting prepares for you"
+    >
+      {NOTES.slice(0, 2).map((note, index) => (
+        <li
+          key={note.title}
+          className="landing-float-note flex items-center gap-3 rounded-xl border border-landing-border bg-card/90 px-3.5 py-2.5 shadow-sm backdrop-blur-sm"
+          style={
+            {
+              "--landing-note-delay": `${0.35 + index * 0.25}s`,
+            } as CSSProperties
+          }
+        >
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-gold/15 text-landing-accent-text">
+            <note.icon className="size-4" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold text-foreground">
+              {note.title}
+            </span>
+            <span className="block truncate font-mono text-[0.6875rem] text-muted-foreground">
+              {note.detail}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
