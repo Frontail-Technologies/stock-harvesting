@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { LANDING_COVERAGE, liveExchangeLabels } from "../lib/market-coverage";
 
@@ -32,47 +33,79 @@ const FAQ_ITEMS = [
 ];
 
 function FaqItem({
+  index,
   question,
   answer,
   open,
   onToggle,
 }: {
+  index: number;
   question: string;
   answer: string;
   open: boolean;
   onToggle: () => void;
 }) {
+  const panelId = `faq-answer-${index}`;
   return (
-    <div className="landing-faq-item">
+    <div
+      className={cn(
+        "rounded-2xl border transition-colors",
+        open
+          ? "border-brand-gold bg-card shadow-sm"
+          : "border-transparent bg-muted/70 hover:bg-muted",
+      )}
+    >
       <button
         type="button"
-        className="landing-faq-trigger cursor-pointer"
         aria-expanded={open}
+        aria-controls={panelId}
         onClick={onToggle}
+        className="flex w-full cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-gold sm:px-6 sm:py-5"
       >
-        <span className="landing-faq-question">{question}</span>
-        <span className="landing-faq-icon" aria-hidden="true">
-          {open ? "-" : "+"}
+        <span className="font-mono text-sm text-landing-text-muted tabular-nums">
+          {String(index + 1).padStart(3, "0")}
         </span>
+        <span className="flex-1 text-base font-semibold text-foreground">
+          {question}
+        </span>
+        {open ? (
+          <Minus
+            className="size-5 shrink-0 text-foreground"
+            aria-hidden="true"
+          />
+        ) : (
+          <Plus
+            className="size-5 shrink-0 text-foreground"
+            aria-hidden="true"
+          />
+        )}
       </button>
-
       <div
-        className={cn("landing-faq-answer", open && "landing-faq-answer-open")}
+        id={panelId}
+        className={cn(
+          "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
       >
-        <p className="landing-faq-answer-inner">{answer}</p>
+        <div className="overflow-hidden">
+          <p className="px-5 pb-5 pl-[4.25rem] text-sm leading-relaxed text-landing-text-secondary sm:px-6 sm:pl-[4.6rem]">
+            {answer}
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
 export function FaqAccordion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="landing-faq-list">
+    <div className="flex flex-col gap-3">
       {FAQ_ITEMS.map((item, i) => (
         <FaqItem
           key={item.question}
+          index={i}
           question={item.question}
           answer={item.answer}
           open={openIndex === i}
