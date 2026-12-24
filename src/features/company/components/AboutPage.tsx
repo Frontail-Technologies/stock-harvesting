@@ -1,192 +1,255 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BellRing, CandlestickChart, LineChart, Share2, ShieldCheck, Star } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { PlatformChartVisual, PlatformHarvestTableVisual } from "@/features/marketing-visuals";
-import { LANDING_COVERAGE, liveExchangeLabels } from "@/features/landing/lib/market-coverage";
-import { cn } from "@/utils/cn";
-
-const CAPABILITIES = [
-  {
-    icon: CandlestickChart,
-    title: "Free charts",
-    text: "Daily, weekly and monthly charts for Indian stocks, with drawing tools, snapshots and sharing. No account needed.",
-  },
-  {
-    icon: Star,
-    title: "Weekly Harvest results",
-    text: "Each week we highlight the stocks that match our screening methodology, so you start with a short list instead of thousands of charts.",
-  },
-  {
-    icon: BarChart3,
-    title: "Backtest history",
-    text: "See how the screening would have behaved on a stock's own past data before you spend time on it.",
-  },
-  {
-    icon: LineChart,
-    title: "Segments and sectors",
-    text: "Review indices, sectors and industries side by side and move straight into any stock's chart.",
-  },
-  {
-    icon: BellRing,
-    title: "Watchlists and alerts",
-    text: "Keep the stocks you follow in watchlists and get a browser alert when a price level is reached.",
-  },
-  {
-    icon: Share2,
-    title: "Snapshot and share",
-    text: "Capture a clean image of any chart, or share a link that opens the same stock and view.",
-  },
-];
+import { ArrowRight, Ban, Database, Lock, ShieldCheck } from "lucide-react";
+import { FeatureCards, SpotArt } from "@/features/feature-pages";
+import {
+  FinalCtaSection,
+  LandingSectionHeading,
+  MarketsSection,
+} from "@/features/landing/components";
+import { HarvestField } from "@/features/landing/components/HarvestField";
+import { LandingTitleText } from "@/features/landing/components/LandingSectionHeading";
+import { Reveal } from "@/features/landing/components/Reveal";
+import {
+  LANDING_COVERAGE,
+  liveExchangeLabels,
+} from "@/features/landing/lib/market-coverage";
+import { UpdatesStackVisual } from "@/features/marketing-visuals";
 
 const FACTS = [
   { value: LANDING_COVERAGE.stockCount, label: "Indian stocks covered" },
-  { value: "Weekly", label: "Harvest results" },
-  { value: "Daily", label: "Price updates" },
-  { value: "Free", label: "Charts, no account needed" },
+  { value: liveExchangeLabels(), label: "Live today" },
+  { value: "Every Friday", label: "Rankings and standouts" },
+  { value: "Free", label: "Charts, no sign-up" },
+];
+
+const STORY = [
+  {
+    art: "funnel" as const,
+    eyebrow: "The problem",
+    title: "Too many charts, too little time",
+    text: "Thousands of listed stocks, and most people have an hour a week. Scanning them one by one doesn't work.",
+  },
+  {
+    art: "clipboard" as const,
+    eyebrow: "Our approach",
+    title: "Sort first, review second",
+    text: "We do the sorting every week: sector strength, standouts and history, kept up to date for you.",
+  },
+  {
+    art: "chart-highlight" as const,
+    eyebrow: "What you get",
+    title: "A short list and a clean chart",
+    text: "You spend your time reviewing what matters, and you make every decision yourself.",
+  },
 ];
 
 const PRINCIPLES = [
   {
+    icon: ShieldCheck,
     title: "Research, not tips",
-    text: "We show data, charts and historical results. We do not tell anyone what to buy or sell, and we never trade on your behalf.",
+    text: "We show data, charts and history. We never tell anyone what to buy or sell.",
   },
   {
+    icon: Database,
     title: "Honest about the data",
-    text: "Prices come from a licensed market-data provider. We say what is covered today instead of promising coverage we do not have.",
+    text: "Prices come from a licensed market-data provider. We say what's covered today, not what might be.",
   },
   {
+    icon: Lock,
     title: "Your data stays yours",
-    text: "We collect only what the product needs and do not sell personal data.",
+    text: "We collect only what the product needs and never sell personal data.",
+  },
+  {
+    icon: Ban,
+    title: "We never trade for you",
+    text: "Stock Harvesting has no access to your broker account or your money.",
   },
 ];
 
-function Eyebrow({ children }: { children: string }) {
-  return <p className="landing-eyebrow">{children}</p>;
-}
-
 export function AboutPage() {
   return (
-    <div className="flex w-full flex-col gap-16 md:gap-24 lg:gap-30">
-      <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="flex flex-col gap-4">
-          <Eyebrow>About / Stock Harvesting</Eyebrow>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-            Thousands of stocks. <span className="text-landing-accent-heading">One short list a week.</span>
-          </h1>
-          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Stock Harvesting screens Indian listed stocks every week, highlights the ones worth a closer look, and lets
-            you review each of them on a clean chart with its history in one place.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Link href="/charts" className={cn(buttonVariants({ variant: "default", size: "lg" }), "gap-1.5")}>
-              Open free charts
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/login" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              Create free account
-            </Link>
-          </div>
+    <div className="flex flex-col">
+      <section
+        className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-20"
+        aria-labelledby="about-heading"
+      >
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+          aria-hidden="true"
+        >
+          <HarvestField className="absolute inset-0" columns={90} rows={26} />
         </div>
-        <PlatformChartVisual compact />
-      </header>
 
-      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-border bg-border sm:grid-cols-4">
-        {FACTS.map((fact) => (
-          <div key={fact.label} className="flex flex-col gap-1 bg-background px-5 py-6">
-            <span className="text-2xl font-semibold tracking-tight text-landing-accent-heading sm:text-3xl">{fact.value}</span>
-            <span className="font-mono text-[0.7rem] tracking-[0.18em] text-muted-foreground uppercase">
-              {fact.label}
-            </span>
-          </div>
-        ))}
-      </section>
-
-      <section className="flex flex-col gap-8">
-        <div className="max-w-2xl">
-          <Eyebrow>01 / How it narrows</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            From 5,000+ stocks to <span className="text-landing-accent-heading">the few worth a look</span>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Every week the whole market goes through the same screening. Most stocks drop out; the ones that
-            stand out land on a short list you can open straight on a chart.
-          </p>
-        </div>
-        <PlatformHarvestTableVisual />
-      </section>
-
-      <section className="flex flex-col gap-8">
-        <div className="max-w-2xl">
-          <Eyebrow>02 / The workspace</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Everything for a stock review, <span className="text-landing-accent-heading">in one place</span>
-          </h2>
-        </div>
-        <ul className="grid gap-px overflow-hidden rounded-[3px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((capability) => (
-            <li key={capability.title} className="flex flex-col gap-3 bg-background p-6">
-              <capability.icon className="size-5 text-landing-accent-text" />
-              <span className="text-base font-semibold text-foreground">{capability.title}</span>
-              <span className="text-sm leading-relaxed text-muted-foreground">{capability.text}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div>
-          <Eyebrow>03 / How we work</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Research, <span className="text-landing-accent-heading">not tips</span>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Stock Harvesting covers {LANDING_COVERAGE.stockCount} Indian stocks on {liveExchangeLabels()} today, including their indices, sectors and industries. Prices are
-            end-of-day and updated every trading day. Other exchanges will be listed when they are available.
-          </p>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            Stock Harvesting is a research tool and does not provide investment advice. Read our{" "}
-            <Link href="/disclaimer" className="text-foreground underline underline-offset-2">
-              Disclaimer
-            </Link>
-            .
-          </p>
-        </div>
-        <div className="flex flex-col divide-y divide-border rounded-[3px] border border-border">
-          {PRINCIPLES.map((principle) => (
-            <div key={principle.title} className="flex gap-4 p-5">
-              <ShieldCheck className="size-5 shrink-0 text-landing-accent-text" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">{principle.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{principle.text}</p>
-              </div>
+        <div className="landing-container relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="flex flex-col items-start">
+            <span className="feature-pill">About us</span>
+            <h1
+              id="about-heading"
+              className="landing-hero-title mt-5 text-balance"
+            >
+              <LandingTitleText
+                title={["We do the ", "research legwork", "."]}
+                underline
+              />
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-landing-text-secondary sm:text-lg">
+              Stock Harvesting is a research workspace for Indian investors. We
+              sort thousands of stocks, keep charts and rankings up to date, and
+              leave every decision to you.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/charts"
+                className="landing-btn-primary landing-btn-lg inline-flex items-center gap-2"
+              >
+                Open free charts
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="landing-btn-ghost landing-btn-lg inline-flex items-center"
+              >
+                Contact us
+              </Link>
             </div>
-          ))}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="landing-feature-stage min-h-[22rem]">
+              <UpdatesStackVisual className="mx-auto w-full max-w-md" />
+            </div>
+            <p className="mt-3 font-mono text-[0.6875rem] tracking-[0.08em] text-landing-text-muted">
+              Example data
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="landing-container relative mt-14">
+          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {FACTS.map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-3xl border border-landing-border bg-card px-6 py-5"
+              >
+                <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-landing-text-muted uppercase">
+                  {fact.label}
+                </dt>
+                <dd className="feature-card-title mt-2 text-[1.75rem]">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="flex flex-col items-center rounded-[3px] border border-border px-6 py-14 text-center sm:px-12 sm:py-16">
-        <span className="flex items-center gap-2" aria-hidden>
-          <span className="size-1.5 bg-brand-gold" />
-          <span className="h-px w-10 bg-brand-gold/60" />
-          <span className="size-1.5 bg-brand-gold" />
-        </span>
-        <Eyebrow>Start here</Eyebrow>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-          Open any stock on a free chart
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-          No account needed for charts. Create a free account to see the weekly Harvest results.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/charts" className={cn(buttonVariants({ variant: "default", size: "lg" }), "gap-1.5")}>
-            Open free charts
-            <ArrowRight className="size-4" />
-          </Link>
-          <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg" })}>
-            Contact us
-          </Link>
+      <section
+        className="feature-band landing-tint"
+        aria-labelledby="about-story-heading"
+      >
+        <div className="landing-container">
+          <LandingSectionHeading
+            id="about-story-heading"
+            eyebrow="Why we built it"
+            title={["Research shouldn't ", "eat your week", "."]}
+          />
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {STORY.map((item, index) => (
+              <li
+                key={item.title}
+                className="flex flex-col gap-5 rounded-3xl border border-landing-border bg-card p-7"
+              >
+                <div className="flex items-center justify-between">
+                  <SpotArt name={item.art} />
+                  <span className="font-mono text-sm text-landing-text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div>
+                  <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-landing-accent-text uppercase">
+                    {item.eyebrow}
+                  </p>
+                  <h3 className="feature-card-title mt-2">{item.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-landing-text-secondary">
+                    {item.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
+
+      <section
+        className="feature-band"
+        aria-labelledby="about-features-heading"
+      >
+        <div className="landing-container">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <LandingSectionHeading
+              id="about-features-heading"
+              eyebrow="What we do for you"
+              title={["Six ways we ", "save you time", "."]}
+            />
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-foreground hover:underline"
+            >
+              All features
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <FeatureCards className="mt-10" />
+          <p className="mt-4 font-mono text-[0.6875rem] tracking-[0.08em] text-landing-text-muted">
+            Example data
+          </p>
+        </div>
+      </section>
+
+      <section
+        className="feature-band landing-tint"
+        aria-labelledby="about-principles-heading"
+      >
+        <div className="landing-container grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <LandingSectionHeading
+              id="about-principles-heading"
+              eyebrow="How we work"
+              title={["Research, ", "not tips", "."]}
+              lead="Stock Harvesting is a research tool and does not provide investment advice."
+            />
+            <Link
+              href="/disclaimer"
+              className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+            >
+              Read the disclaimer
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-3xl border border-landing-border bg-landing-border sm:grid-cols-2">
+            {PRINCIPLES.map((item) => (
+              <li key={item.title} className="flex gap-4 bg-card p-6 sm:p-7">
+                <item.icon
+                  className="mt-0.5 size-6 shrink-0 text-landing-accent-text"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-landing-text-secondary">
+                    {item.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <MarketsSection />
+
+      <FinalCtaSection />
     </div>
   );
 }

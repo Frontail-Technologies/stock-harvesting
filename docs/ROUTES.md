@@ -9,7 +9,7 @@ below for its exact rewrite/redirect logic.
 | Path | File | Notes |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Landing page. Indexable, sitemap-listed |
-| `/about` | `src/app/(public)/about/page.tsx` | `AboutPage` (`src/features/company`). Indexable |
+| `/about` | `src/app/(public)/about/page.tsx` | `AboutPage` (`src/features/company`), in the landing look with its own navbar/footer shell (not `PublicPageShell`): hero + update stack, facts, "Why we built it" (three `SpotArt` cards), the six feature cards (`FeatureCards`), principles 2×2, the landing `MarketsSection` and final CTA. Indexable |
 | `/features` | `src/app/(public)/features/page.tsx` | `FeaturesIndexPage` (`src/features/feature-pages`): one card per feature with its product visual. Indexable, in the sitemap |
 | `/features/[slug]` | `src/app/(public)/features/[slug]/page.tsx` | `FeatureDetailPage` for `charts`, `sector-strength`, `weekly-standouts`, `backtest`, `alerts`, `snapshots` (static params, `dynamicParams = false`, anything else 404s). Sections: hero with product visual; "What it takes off your plate" bento (three cards + one wide dark card, each with a purpose-built `FeatureVignette`: list, mini chart, past-weeks bars, notifications, share or search card, described in the data file); "Everything it does" capability list; "Who it's for" (four audiences with `SpotArt` and checklists); "Works with" (three related features with page-specific text); "What it is not" 2×2 limits card + disclaimer link; FAQ (+ FAQPage JSON-LD); final CTA. Public navbars show a Features menu (`FeaturesMenu`) with a preview of each feature. Indexable, in the sitemap |
 | `/contact` | `src/app/(public)/contact/page.tsx` | `ContactPage` — mailto links to `SUPPORT_EMAIL` (no backend form). Indexable |

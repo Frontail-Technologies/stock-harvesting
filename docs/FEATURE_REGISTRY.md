@@ -177,7 +177,7 @@ imports these components. Treat reviving either as a real feature task.
 - `src/features/legal` — `LegalDocument`, the Privacy Policy, Terms of Use
   and Disclaimer content, `SUPPORT_EMAIL`, `LEGAL_LINKS`/`COMPANY_LINKS`
   (used by the footer) and `buildPublicPageMetadata`.
-- `src/features/company` — `AboutPage`, `ContactPage`.
+- `src/features/company` — `AboutPage` (landing-style sections, reuses `FeatureCards`, `SpotArt`, `MarketsSection`, `FinalCtaSection`), `ContactPage`. Public pages with their own shell share `PUBLIC_NAV_LINKS` (`src/features/landing/lib/public-nav-links.ts`).
 - `src/features/feature-pages` — public feature detail pages. All copy and
   structure lives in `lib/feature-pages.ts` (`FEATURE_PAGES`, one entry per
   slug); `FeatureDetailPage` / `FeaturesIndexPage` render it with the landing

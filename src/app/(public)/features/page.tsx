@@ -1,7 +1,7 @@
 import { FeaturesIndexPage } from "@/features/feature-pages";
 import { Footer, Navbar } from "@/features/landing/components";
 import { buildPublicPageMetadata } from "@/features/legal";
-import { FEATURE_NAV_LINKS } from "./nav-links";
+import { PUBLIC_NAV_LINKS } from "@/features/landing/lib/public-nav-links";
 
 export const metadata = buildPublicPageMetadata({
   title: "Features: Charts, Sector Strength, Weekly Standouts and Alerts",
@@ -13,7 +13,7 @@ export const metadata = buildPublicPageMetadata({
 export default function FeaturesRoute() {
   return (
     <div className="landing-root flex min-h-dvh flex-col text-foreground">
-      <Navbar links={FEATURE_NAV_LINKS} sticky />
+      <Navbar links={PUBLIC_NAV_LINKS} sticky />
       <main className="flex-1">
         <FeaturesIndexPage />
       </main>

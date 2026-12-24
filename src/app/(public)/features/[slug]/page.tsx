@@ -8,7 +8,7 @@ import {
 } from "@/features/feature-pages";
 import { Footer, Navbar } from "@/features/landing/components";
 import { buildPublicPageMetadata } from "@/features/legal";
-import { FEATURE_NAV_LINKS } from "../nav-links";
+import { PUBLIC_NAV_LINKS } from "@/features/landing/lib/public-nav-links";
 
 type RouteParams = { slug: string };
 
@@ -49,7 +49,7 @@ export default async function FeatureRoute({
 
   return (
     <div className="landing-root flex min-h-dvh flex-col text-foreground">
-      <Navbar links={FEATURE_NAV_LINKS} sticky />
+      <Navbar links={PUBLIC_NAV_LINKS} sticky />
       <main className="flex-1">
         <FeatureDetailPage feature={feature} />
       </main>
