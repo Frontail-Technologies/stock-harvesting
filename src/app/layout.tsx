@@ -15,9 +15,9 @@ import { PwaProvider } from "@/features/pwa";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
-  absoluteUrl,
   getSiteUrl,
   getAdminHost,
+  getGoogleSiteVerification,
 } from "@/utils/seo";
 import {
   RESOLVED_PATHNAME_HEADER,
@@ -35,12 +35,14 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "stock charts",
-    "stock charting",
-    "harvest stock charts",
-    "technical analysis",
-    "market charts",
     "Stock Harvesting",
+    "stockharvesting",
+    "Indian stock research",
+    "free stock charts India",
+    "sector strength",
+    "weekly standout stocks",
+    "BSE stock charts",
+    "stock watchlist and price alerts",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -62,23 +64,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
+    locale: "en_IN",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: "/",
-    images: [
-      {
-        url: absoluteUrl("/images/logo-light.png"),
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [absoluteUrl("/images/logo-light.png")],
+  },
+  verification: {
+    google: getGoogleSiteVerification(),
   },
   robots: {
     index: true,
@@ -168,9 +165,17 @@ export default async function RootLayout({
         {/* Warms up DNS/TLS for the Turnstile widget's CDN as early as possible - the script
             itself is still only injected when a login/register screen actually needs it, this
             just removes that connection setup from the critical path once it does. */}
-        <link rel="preconnect" href="https://challenges.cloudflare.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://challenges.cloudflare.com"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
-        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
       </head>
       <body
         className="min-h-full flex flex-col bg-background text-foreground"

@@ -121,6 +121,8 @@ See `docs/OBSERVABILITY.md` for the full picture — endpoints, security, and av
 |---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | **Yes** | Backend API origin the frontend calls directly (cross-origin `fetch`, `credentials: "include"`) |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL — used for metadata/OG tags, sitemap/robots generation, and as the fallback origin when reconstructing the admin URL's protocol |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | No | Google Search Console HTML-tag verification code; rendered as `<meta name="google-site-verification">` on every page when set |
+| `NEXT_PUBLIC_SOCIAL_PROFILES` | No | Comma-separated `https://` URLs of the brand's official profiles (X, LinkedIn, Instagram, YouTube…); added as `sameAs` on the home page Organization JSON-LD so Google links them to the brand |
 | `NEXT_PUBLIC_ADMIN_HOST` | No | Host (not full URL) that serves the admin panel on its own subdomain, e.g. `admin.example.com`. Unset keeps `/admin` on the main host — see `src/proxy.ts`. When set, the admin host gets its own login (`/login` there → `AdminLoginScreen`, not the main site's login) and every admin URL is prefix-less (`admin.example.com/users`, not `.../admin/users`) — pair with the backend's `ADMIN_WEB_APP_URL` and add the admin origin to `CORS_ORIGIN` |
 | `NEXT_PUBLIC_DEV_MOCK_FALLBACK` | No | `"true"` enables mock-data fallbacks in dev when the backend is unavailable |
 | `NEXT_PUBLIC_DEBUG_MARKET_STREAM` | No | Verbose console logging for the live market-data WebSocket stream |

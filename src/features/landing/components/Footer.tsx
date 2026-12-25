@@ -31,8 +31,8 @@ export function Footer() {
               <BrandLogo size="sm" />
             </Link>
             <p className="landing-footer-description">
-              Stock intelligence and chart review workspace built for focused
-              market analysis.
+              Stock Harvesting is a stock research workspace for Indian
+              investors. We do the sorting, you make the calls.
             </p>
           </div>
 

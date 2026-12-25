@@ -181,3 +181,18 @@ All mounted in `backend/src/app.ts`. Prefix constants live in
 
 `/api/scanner` carries **two** routers (scan rules/runs and drawings) —
 don't assume every route under that prefix belongs to `scanner.routes.ts`.
+
+## Search and sharing metadata
+
+- `src/app/opengraph-image.tsx` (and `twitter-image.tsx`, which re-exports it)
+  generates the 1200×630 share image for every page that doesn't have its own:
+  dark card, logo, "Thousands of stocks. We do the sorting." File-based images
+  override `openGraph.images` in config, so pages don't set images by hand.
+- Home (`src/app/page.tsx`) title starts with the brand ("Stock Harvesting |
+  …") and its JSON-LD `@graph` holds `WebSite` (with `alternateName`),
+  `Organization` (square 512px logo, optional `sameAs` from
+  `NEXT_PUBLIC_SOCIAL_PROFILES`), `SoftwareApplication` (free offer) and
+  `FAQPage` (the landing FAQ, shared from `src/features/landing/lib/landing-faq.ts`).
+- Feature pages add `BreadcrumbList` + `FAQPage`; `/about` adds `AboutPage` +
+  `BreadcrumbList`; stock pages keep their own `BreadcrumbList` + `FAQPage`.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` adds the Search Console verification tag.
