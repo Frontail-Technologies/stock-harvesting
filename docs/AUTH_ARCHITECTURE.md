@@ -195,19 +195,21 @@ portal.
 
 `rotateRefreshToken` (`backend/src/modules/auth/session.service.ts`) reads
 the matched token row with `SELECT ... FOR UPDATE` inside a transaction, so
-two requests presenting the same refresh token concurrently serialize. The
-second one still fails: once the first commits, it sees a revoked row and
-gets a 401. (Corrected: this section used to say the lock alone made the
-multi-tab race safe.)
+two requests presenting the same refresh token concurrently serialize.
 
-The user frontend therefore never sends two at once: `refreshAccessToken`
+A token that was replaced within the last 30 seconds
+(`REFRESH_TOKEN_REUSE_GRACE_MS`) still gets a new session, as long as its
+login has an active token. That covers a page reloaded before the browser
+stored the new cookie. Reuse after that ends the whole login (token family),
+and so does logout. Backend reasoning: `docs/DECISIONS.md` in the backend
+repo, 2026-12-30. This needs the backend branch
+`fix/refresh-token-rotation` to be deployed.
+
+The user frontend also avoids sending two at once: `refreshAccessToken`
 shares one request inside a tab and takes a Web Lock
 (`stock-harvesting-user-refresh`) across tabs, so the next tab sends the
-rotated cookie. The admin client does not take a lock yet.
-
-**Known gap**: a page closed or reloaded after the backend rotated the token
-but before the browser stored the new cookie still presents the old token
-and gets a 401. Closing it needs a short grace period in the backend.
+rotated cookie. The admin client does not take a lock and relies on the
+backend grace period.
 
 ## 5. Access token / JWT
 
