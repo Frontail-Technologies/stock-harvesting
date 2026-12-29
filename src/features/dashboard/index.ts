@@ -1,4 +1,5 @@
 export { DashboardPage } from "./components/DashboardPage";
-export { DashboardWidget } from "./components/DashboardWidget";
-export { DashboardWidgetSkeleton } from "./components/DashboardWidgetSkeleton";
-export { colorForDashboardLabel } from "./lib/dashboard-widget-colors";
+export { HarvestBars } from "./components/HarvestBars";
+export { HarvestBarsSkeleton } from "./components/HarvestBarsSkeleton";
+export { HarvestFullViewDialog } from "./components/HarvestFullViewDialog";
+export { colorForDashboardLabel, harvestBarColorForLabel } from "./lib/dashboard-widget-colors";

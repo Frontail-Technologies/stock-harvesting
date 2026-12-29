@@ -24,6 +24,7 @@ type SelectProps = {
   onValueChange: (value: string) => void;
   placeholder?: string;
   disabled?: boolean;
+  ariaLabel?: string;
   className?: string;
   triggerClassName?: string;
 };
@@ -34,6 +35,7 @@ export function Select({
   onValueChange,
   placeholder = "Select",
   disabled = false,
+  ariaLabel,
   className,
   triggerClassName,
 }: SelectProps) {
@@ -93,6 +95,7 @@ export function Select({
       <button
         ref={triggerRef}
         type="button"
+        aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
         disabled={disabled}

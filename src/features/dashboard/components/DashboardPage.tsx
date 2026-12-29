@@ -3,36 +3,33 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronDown, RefreshCw } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Select, type SelectOption } from "@/components/ui/select";
+import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Select } from "@/components/ui/select";
+import { MobileTopBar } from "@/features/layout";
 import {
+  useCollectionWeeklyStrongStocks,
   useMarketCollections,
   type MarketCollection,
 } from "@/features/market-collections";
+import {
+  DEFAULT_SCANNER_LOOKBACK,
+  SCANNER_LOOKBACK_OPTIONS,
+  type ScannerLookbackMultiplier,
+} from "@/features/scanner/types";
 import { cn } from "@/utils/cn";
 import { getCountryDisplay } from "../constants/dashboard-countries";
-import {
-  DASHBOARD_WIDGET_COLUMNS_OPTIONS,
-  useDashboardUiStore,
-  type DashboardWidgetColumns,
-} from "../stores/dashboard-ui-store";
+import { formatMediumDate } from "../lib/format-as-of-date";
 import { DashboardEmptyIllustration } from "./DashboardEmptyIllustration";
-import { DashboardGridSkeleton } from "./DashboardWidgetSkeleton";
 import { DashboardSegmentContent } from "./DashboardSegmentContent";
+import { HarvestListsSkeleton } from "./HarvestLists";
+import { SegmentedControl } from "./SegmentedControl";
 
-const WIDGET_COLUMNS_OPTIONS: SelectOption[] =
-  DASHBOARD_WIDGET_COLUMNS_OPTIONS.map((columns) => ({
-    value: String(columns),
-    label: `${columns} per row`,
-  }));
+const SELECT_TRIGGER_CLASS =
+  "h-11 rounded-[10px] bg-card px-3 text-[0.9375rem] font-medium dark:bg-card";
+const MOBILE_BAR_SELECT_CLASS =
+  "h-11 gap-1 rounded-[10px] border-0 bg-transparent px-1.5 text-base font-semibold dark:bg-transparent";
 
 export function DashboardPage() {
   const router = useRouter();
@@ -47,10 +44,7 @@ export function DashboardPage() {
   const collectionsQuery = useMarketCollections({});
   const allCollections = collectionsQuery.collections;
 
-  const widgetColumns = useDashboardUiStore((state) => state.widgetColumns);
-  const setWidgetColumns = useDashboardUiStore(
-    (state) => state.setWidgetColumns,
-  );
+  const [lookback, setLookback] = useState<ScannerLookbackMultiplier>(DEFAULT_SCANNER_LOOKBACK);
 
   const availableCountryCodes = [
     ...new Set(allCollections.map((c) => c.countryCode)),
@@ -72,6 +66,11 @@ export function DashboardPage() {
     ? collections.find((collection) => collection.code === segmentParam)
     : undefined;
   const effectiveSegment = requestedSegment ?? collections[0] ?? null;
+
+  const { weekEnding } = useCollectionWeeklyStrongStocks({
+    code: effectiveSegment?.code ?? "",
+    lookback,
+  });
 
   const updateParams = (next: { country: string; segment?: string }) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -111,7 +110,7 @@ export function DashboardPage() {
     updateParams({ country: countryCode, segment: nextCode });
   };
 
-  const updatedAtLabel = collectionsQuery.dataUpdatedAt
+  const refreshedAtLabel = collectionsQuery.dataUpdatedAt
     ? new Intl.DateTimeFormat("en-IN", {
         dateStyle: "medium",
         timeStyle: "short",
@@ -134,136 +133,126 @@ export function DashboardPage() {
 
   const isRefreshing = isManualRefresh || collectionsQuery.isFetching;
 
+  const weekEndingLabel = formatMediumDate(weekEnding);
+
+  const segmentOptions = collections.map((collection) => ({
+    value: collection.code,
+    label: collection.name,
+  }));
+  const countryOptions = availableCountryCodes.map((code) => ({
+    value: code,
+    label: getCountryDisplay(code).label,
+  }));
+  const lookbackOptions = SCANNER_LOOKBACK_OPTIONS.map((option) => ({
+    value: option.value,
+    label: option.label,
+  }));
+  const segmentPlaceholder = collectionsQuery.isLoading ? "Loading..." : "Select a segment";
+  const isSegmentDisabled = collectionsQuery.isLoading || collections.length === 0;
+
   return (
-    <div className="flex flex-col gap-3 sm:gap-7">
-      <div className="flex items-end justify-between gap-3 sm:flex-wrap sm:items-start sm:gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
-            Dashboard
-          </h1>
-          <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
-            Market strength and harvest review
-          </p>
-        </div>
-        {updatedAtLabel && (
-          <span className="mb-0.5 shrink-0 text-right text-[10px] leading-tight text-muted-foreground sm:mt-1 sm:mb-0 sm:text-xs">
-            <span className="sm:hidden">Updated </span>
-            <span className="hidden sm:inline">Last refreshed </span>
-            {updatedAtLabel}
-          </span>
-        )}
-      </div>
-
-      <div className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_2.25rem] gap-2 sm:flex sm:flex-wrap sm:items-end sm:gap-3 sm:rounded-xl sm:border sm:border-border sm:bg-card sm:p-3">
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="hidden text-xs font-medium text-muted-foreground sm:block">
-            Country
-          </span>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              disabled={availableCountryCodes.length === 0}
-              className="flex h-9 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md border border-input bg-background px-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-primary/10 aria-expanded:bg-primary/10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-32 sm:rounded-lg sm:px-3 sm:text-sm sm:hover:bg-muted/50 sm:aria-expanded:bg-muted/50 dark:bg-input/30"
-            >
-              <span className="hidden size-5 shrink-0 items-center justify-center rounded-[4px] bg-muted text-[9px] font-bold tracking-wide text-muted-foreground uppercase tabular-nums sm:flex">
-                {countryCode ?? "—"}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-left">
-                {countryCode
-                  ? getCountryDisplay(countryCode).label
-                  : "No markets"}
-              </span>
-              <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-32">
-              {availableCountryCodes.map((code) => {
-                const display = getCountryDisplay(code);
-                return (
-                  <DropdownMenuItem
-                    key={code}
-                    onClick={() => handleCountryChange(code)}
-                    className="gap-2"
-                  >
-                    {code === countryCode ? (
-                      <Check className="size-3.5" />
-                    ) : (
-                      <span className="size-3.5" />
-                    )}
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-muted text-[9px] font-bold tracking-wide text-muted-foreground uppercase tabular-nums">
-                      {code}
-                    </span>
-                    {display.label}
-                  </DropdownMenuItem>
-                );
-              })}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="hidden text-xs font-medium text-muted-foreground sm:block">
-            Segment
-          </span>
+    <>
+      <div className="sticky top-0 z-30 -mx-3 md:hidden">
+        <MobileTopBar>
           <Select
+            ariaLabel="Segment"
             value={effectiveSegment?.code ?? ""}
             onValueChange={handleSegmentChange}
-            disabled={collectionsQuery.isLoading || collections.length === 0}
-            placeholder={
-              collectionsQuery.isLoading ? "Loading..." : "Select a segment"
-            }
-            options={collections.map((collection) => ({
-              value: collection.code,
-              label: collection.name,
-            }))}
-            triggerClassName={cn("h-9 w-full rounded-md px-2 text-xs sm:w-auto sm:min-w-48 sm:rounded-lg sm:px-3 sm:text-sm")}
+            disabled={isSegmentDisabled}
+            placeholder={segmentPlaceholder}
+            options={segmentOptions}
+            className="max-w-44 min-w-0 flex-1"
+            triggerClassName={MOBILE_BAR_SELECT_CLASS}
           />
-        </div>
-
-        <div className="hidden min-w-0 flex-col gap-1.5 sm:flex">
-          <span className="hidden text-xs font-medium text-muted-foreground sm:block">
-            View
-          </span>
           <Select
-            value={String(widgetColumns)}
-            onValueChange={(value) =>
-              setWidgetColumns(Number(value) as DashboardWidgetColumns)
-            }
-            options={WIDGET_COLUMNS_OPTIONS}
-            triggerClassName="h-9 w-full rounded-md px-2 text-xs sm:w-32 sm:rounded-lg sm:px-3 sm:text-sm"
+            ariaLabel="Lookback"
+            value={lookback}
+            onValueChange={(value) => setLookback(value as ScannerLookbackMultiplier)}
+            options={lookbackOptions}
+            className="shrink-0"
+            triggerClassName={cn(MOBILE_BAR_SELECT_CLASS, "w-15")}
           />
-        </div>
-
-        <div className="flex items-end sm:contents">
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-9 w-9 gap-1.5 p-0 sm:ml-auto sm:w-auto sm:px-3"
-            disabled={isRefreshing}
-            onClick={() => void handleRefresh()}
-            aria-label={isRefreshing ? "Refreshing dashboard" : "Refresh dashboard"}
-            title={isRefreshing ? "Refreshing" : "Refresh"}
-          >
-            <RefreshCw className={cn("size-3.5", isRefreshing && "animate-spin")} />
-            <span className="hidden sm:inline">{isRefreshing ? "Refreshing" : "Refresh"}</span>
-          </Button>
-        </div>
+        </MobileTopBar>
       </div>
 
-      {collectionsQuery.isLoading ? (
-        <DashboardGridSkeleton />
-      ) : collections.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card">
-          <EmptyState
-            illustration={<DashboardEmptyIllustration />}
-            title="No segments available for this market."
-          />
+      <div className="flex flex-col gap-3 md:gap-5">
+        <div className="flex items-center justify-between gap-3 md:flex-wrap md:items-end md:gap-x-6 md:gap-y-3.5">
+          <div className="min-w-0">
+            <h1 className="text-[1.875rem] leading-tight font-semibold tracking-tight text-foreground max-md:sr-only">
+              Dashboard
+            </h1>
+            <p className="text-[0.8125rem] text-muted-foreground max-md:pl-1 md:mt-1 md:text-[0.9375rem]">
+              {weekEndingLabel && `Week ending ${weekEndingLabel}. `}
+              {refreshedAtLabel && (
+                <span className="max-md:hidden">Last refreshed {refreshedAtLabel}.</span>
+              )}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2 md:flex-wrap">
+            {countryOptions.length > 0 && (
+              <Select
+                ariaLabel="Country"
+                value={countryCode ?? ""}
+                onValueChange={handleCountryChange}
+                options={countryOptions}
+                className={cn(countryOptions.length === 1 && "max-md:hidden")}
+                triggerClassName={cn(SELECT_TRIGGER_CLASS, "min-w-24")}
+              />
+            )}
+            <Select
+              ariaLabel="Segment"
+              value={effectiveSegment?.code ?? ""}
+              onValueChange={handleSegmentChange}
+              disabled={isSegmentDisabled}
+              placeholder={segmentPlaceholder}
+              options={segmentOptions}
+              className="max-md:hidden"
+              triggerClassName={cn(SELECT_TRIGGER_CLASS, "w-46")}
+            />
+            <SegmentedControl
+              label="Lookback"
+              value={lookback}
+              options={lookbackOptions}
+              onValueChange={setLookback}
+              className="border border-border p-0.5 max-md:hidden"
+            />
+            <Button
+              variant="outline"
+              className="h-11 min-w-11 gap-2 rounded-[10px] bg-card px-3 text-[0.9375rem] font-medium max-md:border-0 max-md:bg-transparent md:px-4 dark:bg-card"
+              disabled={isRefreshing}
+              onClick={() => void handleRefresh()}
+              aria-label={isRefreshing ? "Refreshing dashboard" : "Refresh dashboard"}
+            >
+              <RefreshCw className={cn("size-4", isRefreshing && "animate-spin")} />
+              <span className="max-md:hidden">Refresh</span>
+            </Button>
+          </div>
         </div>
-      ) : effectiveSegment ? (
-        <DashboardSegmentContent
-          key={effectiveSegment.code}
-          code={effectiveSegment.code}
-          exchange={effectiveSegment.exchange}
-        />
-      ) : null}
-    </div>
+
+        {collectionsQuery.isLoading ? (
+          <HarvestListsSkeleton />
+        ) : collectionsQuery.isError ? (
+          <div className="rounded-[18px] bg-card p-10 text-center text-sm text-muted-foreground">
+            Couldn&apos;t load your segments. Use Refresh to try again.
+          </div>
+        ) : collections.length === 0 ? (
+          <div className="rounded-[18px] bg-card">
+            <EmptyState
+              illustration={<DashboardEmptyIllustration />}
+              title="No segments available for this market."
+            />
+          </div>
+        ) : effectiveSegment ? (
+          <DashboardSegmentContent
+            key={effectiveSegment.code}
+            code={effectiveSegment.code}
+            exchange={effectiveSegment.exchange}
+            memberCount={effectiveSegment.memberCount}
+            lookback={lookback}
+          />
+        ) : null}
+      </div>
+    </>
   );
 }

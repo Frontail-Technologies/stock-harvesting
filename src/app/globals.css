@@ -45,6 +45,8 @@
   --color-surface-muted: var(--surface-muted);
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-gold-tint: var(--gold-tint);
+  --color-gold-text: var(--gold-text);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -414,6 +416,54 @@
   --marketing-scan-band: rgba(250, 240, 88, 0.2);
   --marketing-scan-edge: rgba(250, 204, 21, 0.25);
 }
+body:has(.harvest-ui) {
+  --background: #f4f4f2;
+  --foreground: #14140f;
+  --card: #ffffff;
+  --card-foreground: #14140f;
+  --popover: #ffffff;
+  --popover-foreground: #14140f;
+  --primary: #f2b705;
+  --primary-foreground: #14140f;
+  --secondary: #f0f0ed;
+  --secondary-foreground: #14140f;
+  --muted: #f0f0ed;
+  --muted-foreground: #5e5e57;
+  --accent: #f0f0ed;
+  --accent-foreground: #14140f;
+  --border: #e3e3de;
+  --input: #e3e3de;
+  --surface: #f4f4f2;
+  --surface-muted: #f0f0ed;
+  --success: #08794f;
+  --danger: #c2283b;
+  --gold-tint: #fdf1c9;
+  --gold-text: #7d5900;
+}
+
+.dark body:has(.harvest-ui) {
+  --background: #0f0f0d;
+  --foreground: #f3f2ec;
+  --card: #191916;
+  --card-foreground: #f3f2ec;
+  --popover: #191916;
+  --popover-foreground: #f3f2ec;
+  --secondary: #25251f;
+  --secondary-foreground: #f3f2ec;
+  --muted: #25251f;
+  --muted-foreground: #a9a89d;
+  --accent: #25251f;
+  --accent-foreground: #f3f2ec;
+  --border: #34342d;
+  --input: #34342d;
+  --surface: #0f0f0d;
+  --surface-muted: #25251f;
+  --success: #3ecf94;
+  --danger: #ff7f8a;
+  --gold-tint: #3b300c;
+  --gold-text: #f5c944;
+}
+
 .admin-shell {
   --background: #f3f1ea;
   --foreground: #171816;

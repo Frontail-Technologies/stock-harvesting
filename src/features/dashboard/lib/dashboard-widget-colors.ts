@@ -14,11 +14,34 @@ const DASHBOARD_WIDGET_PALETTE = [
   "#ec4899",
 ] as const;
 
-export function colorForDashboardLabel(label: string): string {
+const HARVEST_BAR_PALETTE = [
+  "#f35454",
+  "#fb7f1f",
+  "#f5bb0a",
+  "#8fd01f",
+  "#3ecb2b",
+  "#2bc466",
+  "#22b8ac",
+  "#19a9ea",
+  "#4a8ef8",
+  "#838cf9",
+  "#b572f9",
+  "#e95be3",
+  "#f0609f",
+] as const;
+
+function paletteIndexForLabel(label: string): number {
   let hash = 0;
   for (let index = 0; index < label.length; index++) {
     hash = (hash * 31 + label.charCodeAt(index)) | 0;
   }
-  const paletteIndex = Math.abs(hash) % DASHBOARD_WIDGET_PALETTE.length;
-  return DASHBOARD_WIDGET_PALETTE[paletteIndex];
+  return Math.abs(hash) % DASHBOARD_WIDGET_PALETTE.length;
+}
+
+export function colorForDashboardLabel(label: string): string {
+  return DASHBOARD_WIDGET_PALETTE[paletteIndexForLabel(label)];
+}
+
+export function harvestBarColorForLabel(label: string): string {
+  return HARVEST_BAR_PALETTE[paletteIndexForLabel(label)];
 }

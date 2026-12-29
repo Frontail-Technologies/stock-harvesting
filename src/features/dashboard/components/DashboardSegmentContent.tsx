@@ -9,7 +9,7 @@ import {
   type CollectionRelativeStrengthMetric,
 } from "@/features/market-collections";
 import { useIndexRelativeStrength } from "@/features/market-data";
-import { DEFAULT_SCANNER_LOOKBACK, type ScannerLookbackMultiplier } from "@/features/scanner/types";
+import type { ScannerLookbackMultiplier } from "@/features/scanner/types";
 import type { DashboardCardData } from "@/types/dashboard";
 import {
   buildSectorIndustryRelation,
@@ -21,12 +21,11 @@ import {
   type CrossFilterState,
   type SectorIndustryRelation,
 } from "../lib/dashboard-cross-filter";
-import { colorForDashboardLabel } from "../lib/dashboard-widget-colors";
+import { harvestBarColorForLabel } from "../lib/dashboard-widget-colors";
 import { openChartInNewTab } from "../lib/open-chart-in-new-tab";
-import { DashboardGridSkeleton } from "./DashboardWidgetSkeleton";
-import { DashboardWidgetRow } from "./DashboardWidgetRow";
+import { HarvestWeekSummary } from "./HarvestWeekSummary";
+import { HarvestLists, HarvestListsSkeleton } from "./HarvestLists";
 import { WeeklyStrongBacktestSection } from "./WeeklyStrongBacktestSection";
-import { WeeklyStrongMembershipChanges } from "./WeeklyStrongMembershipChanges";
 import { WeeklyStrongStockTable } from "./WeeklyStrongStockTable";
 
 const GROUP_RANKING_LIMIT = 100;
@@ -35,13 +34,21 @@ const INDEX_EXCHANGE_BY_EQUITY_EXCHANGE: Record<string, string> = {
   BSE: "BSE_IDX",
 };
 
-export function DashboardSegmentContent({ code, exchange }: { code: string; exchange: string }) {
+type DashboardSegmentContentProps = {
+  code: string;
+  exchange: string;
+  memberCount: number;
+  lookback: ScannerLookbackMultiplier;
+};
+
+export function DashboardSegmentContent({
+  code,
+  exchange,
+  memberCount,
+  lookback,
+}: DashboardSegmentContentProps) {
 
   const rsQuery = useCollectionRelativeStrength({ code, limit: 200 });
-  // Sector<->industry pairs must come from the complete membership
-  // taxonomy, not a ranked/limited stock sample - otherwise a sector or
-  // industry with no representative in that sample can never resolve its
-  // relationship. See getCollectionSectorIndustryTaxonomy on the backend.
   const taxonomyQuery = useCollectionSectorIndustryTaxonomy({ code });
   const sectorQuery = useCollectionRelativeStrength({
     code,
@@ -56,12 +63,9 @@ export function DashboardSegmentContent({ code, exchange }: { code: string; exch
 
   const indexExchange = INDEX_EXCHANGE_BY_EQUITY_EXCHANGE[exchange] ?? "BSE_IDX";
   const indexQuery = useIndexRelativeStrength(150, indexExchange);
-  const [harvestLookback, setHarvestLookback] =
-    useState<ScannerLookbackMultiplier>(DEFAULT_SCANNER_LOOKBACK);
-
   const { weekEnding: canonicalWeekEnding } = useCollectionWeeklyStrongStocks({
     code,
-    lookback: harvestLookback,
+    lookback,
   });
 
   const [crossFilter, setCrossFilter] = useState<CrossFilterState>(EMPTY_CROSS_FILTER);
@@ -83,8 +87,8 @@ export function DashboardSegmentContent({ code, exchange }: { code: string; exch
 
   const handleStockClick = useCallback((item: { label: string; exchange?: string }) => {
     if (!item.exchange) return;
-    openChartInNewTab(item.label, item.exchange, harvestLookback);
-  }, [harvestLookback]);
+    openChartInNewTab(item.label, item.exchange, lookback);
+  }, [lookback]);
 
   const filteredStockStrengthMetrics = useMemo(
     () => filterWeeklyStrongByCrossFilter(rsQuery.metrics, crossFilter),
@@ -106,44 +110,32 @@ export function DashboardSegmentContent({ code, exchange }: { code: string; exch
   const isCrossFilterActive = crossFilter.selectedSector !== null || crossFilter.selectedIndustry !== null;
 
   return (
-    <div className="flex flex-col gap-7">
-
+    <div className="flex flex-col gap-3 md:gap-5">
       {rsQuery.isLoading || sectorQuery.isLoading || industryQuery.isLoading ? (
-        <DashboardGridSkeleton />
+        <HarvestListsSkeleton />
       ) : rsQuery.isError || !rsQuery.data ? (
-        <div className="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+        <div className="rounded-[18px] bg-card p-10 text-center text-sm text-muted-foreground">
           Couldn&apos;t load this segment. It may not exist, be inactive, or have no active
           members yet.
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          {isCrossFilterActive && (
-            <button
-              type="button"
-              onClick={clearCrossFilters}
-              className="cursor-pointer self-start text-xs font-medium text-primary hover:underline"
-            >
-              Clear filters
-            </button>
-          )}
-          <DashboardWidgetRow cards={cards} />
-        </div>
+        <HarvestLists cards={cards} onClearFilters={isCrossFilterActive ? clearCrossFilters : null} />
       )}
 
-      <WeeklyStrongStockTable
+      <HarvestWeekSummary
         code={code}
-        crossFilter={crossFilter}
-        lookback={harvestLookback}
-        onLookbackChange={setHarvestLookback}
+        memberCount={memberCount}
+        lookback={lookback}
+        strengthMetrics={rsQuery.metrics}
       />
 
-      <WeeklyStrongMembershipChanges code={code} lookback={harvestLookback} />
+      <WeeklyStrongStockTable code={code} crossFilter={crossFilter} lookback={lookback} />
 
       <WeeklyStrongBacktestSection
         key={code}
         code={code}
         canonicalWeekEnding={canonicalWeekEnding}
-        lookback={harvestLookback}
+        lookback={lookback}
       />
     </div>
   );
@@ -208,7 +200,7 @@ function createStockCard(
       rank: index + 1,
       label: row.symbol,
       value: row.change55dPct,
-      color: colorForDashboardLabel(row.symbol),
+      color: harvestBarColorForLabel(row.symbol),
       metric: undefined,
       exchange: row.exchange,
     })),
@@ -230,7 +222,7 @@ function createGroupCard(
       rank: index + 1,
       label: group.label,
       value: group.score,
-      color: colorForDashboardLabel(group.label),
+      color: harvestBarColorForLabel(group.label),
     })),
     crossFilter,
   };

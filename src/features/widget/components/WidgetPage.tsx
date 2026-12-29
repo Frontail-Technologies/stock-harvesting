@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DashboardWidgetSkeleton } from "@/features/dashboard";
+import { HarvestBarsSkeleton } from "@/features/dashboard";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, type SelectOption } from "@/components/ui/select";
 import { useMarketCollections } from "@/features/market-collections";
@@ -30,7 +30,7 @@ const SKELETON_FALLBACK_COUNT = 4;
 
 const VIEW_MODE_OPTIONS: SelectOption[] = WIDGET_VIEW_MODES.map((mode) => ({
   value: mode,
-  label: `${mode[0]} Widget in row`,
+  label: `${mode[0]} per row`,
 }));
 
 function sameSource(a: WidgetSource, b: WidgetSource) {
@@ -107,12 +107,12 @@ export function WidgetPage() {
   const skeletonCount = sources.length > 0 ? sources.length : SKELETON_FALLBACK_COUNT;
 
   return (
-    <div className="flex min-w-0 flex-col gap-3 overflow-x-clip sm:gap-8">
-      <div className="relative flex min-w-0 flex-wrap items-start justify-between gap-3 sm:gap-4">
+    <div className="flex min-w-0 flex-col gap-3 overflow-x-clip md:gap-5">
+      <div className="relative flex min-w-0 flex-wrap items-center justify-between gap-3 sm:items-end">
         <div className="min-w-0">
-          <h1 className="pr-24 text-2xl font-semibold tracking-tight text-foreground sm:mt-1 sm:pr-0 sm:text-[1.75rem]">Widget</h1>
-          <p className="mt-1.5 hidden text-sm text-muted-foreground sm:block">
-            Quick ranked snapshot across your selected Segments and Watchlists.
+          <h1 className="text-[1.625rem] leading-tight font-semibold tracking-tight text-foreground sm:text-[1.875rem]">Widgets</h1>
+          <p className="mt-1 hidden text-[0.9375rem] text-muted-foreground sm:block">
+            The strongest stocks in each segment and watchlist.
           </p>
         </div>
         {hasSelection && (
@@ -122,7 +122,8 @@ export function WidgetPage() {
                 value={viewMode}
                 onValueChange={(value) => setViewMode(value as WidgetViewMode)}
                 options={VIEW_MODE_OPTIONS}
-                triggerClassName="h-9 w-40"
+                ariaLabel="Widgets per row"
+                triggerClassName="h-11 w-32 rounded-[10px] bg-card text-[0.9375rem] font-medium dark:bg-card"
               />
             </div>
             {preferences.hasSavedPreference && (
@@ -131,7 +132,7 @@ export function WidgetPage() {
                 variant="outline"
                 onClick={resetToDefaults}
                 disabled={clearMutation.isPending}
-                className="h-9 w-9 gap-1.5 p-0 sm:w-auto sm:px-4"
+                className="h-11 w-11 gap-1.5 rounded-[10px] bg-card p-0 text-[0.9375rem] sm:w-auto sm:px-4 dark:bg-card"
                 aria-label="Reset widgets to defaults"
                 title="Reset to defaults"
               >
@@ -142,12 +143,12 @@ export function WidgetPage() {
             <Button
               type="button"
               onClick={() => setSelectorOpen(true)}
-              className="h-9 w-9 gap-1.5 p-0 sm:w-auto sm:px-4"
+              className="h-11 w-11 gap-1.5 rounded-[10px] p-0 text-[0.9375rem] font-semibold sm:w-auto sm:px-4"
               aria-label="Add widget"
-              title="Add Widget"
+              title="Add widget"
             >
               <Plus className="size-4" />
-              <span className="hidden sm:inline">Add Widget</span>
+              <span className="hidden sm:inline">Add widget</span>
             </Button>
           </div>
         )}
@@ -155,23 +156,23 @@ export function WidgetPage() {
 
       {isLoading ? (
         <div
-          className={cn("grid min-w-0 gap-4", WIDGET_VIEW_MODE_CARD_GRID_CLASS[viewMode])}
+          className={cn("grid min-w-0 items-start gap-3 md:gap-4", WIDGET_VIEW_MODE_CARD_GRID_CLASS[viewMode])}
           aria-label="Loading widgets"
           role="status"
         >
           {Array.from({ length: skeletonCount }, (_, index) => (
-            <div key={index} className="h-full min-w-0 min-h-104 max-h-112 overflow-hidden rounded-xl">
-              <DashboardWidgetSkeleton title="Loading..." offset={index} />
+            <div key={index} className="min-w-0 rounded-[18px] bg-card px-4 py-5 md:px-5.5">
+              <HarvestBarsSkeleton rowCount={10} />
             </div>
           ))}
         </div>
       ) : !hasSelection ? (
-        <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+        <div className="rounded-[18px] bg-card p-5 sm:p-6">
           <EmptyState
             illustration={<WidgetEmptyIllustration />}
             title="Choose Segments to build your quick stock view."
             primaryAction={{
-              label: "Add Widget",
+              label: "Add widget",
               icon: Plus,
               onClick: () => setSelectorOpen(true),
             }}
@@ -183,7 +184,7 @@ export function WidgetPage() {
           />
         </div>
       ) : (
-        <div className={cn("grid min-w-0 gap-4", WIDGET_VIEW_MODE_CARD_GRID_CLASS[viewMode])}>
+        <div className={cn("grid min-w-0 items-start gap-3 md:gap-4", WIDGET_VIEW_MODE_CARD_GRID_CLASS[viewMode])}>
           {resolvedSources.map((source, index) => (
             <WidgetSourceCard
               key={`${source.type}:${source.id}`}

@@ -177,7 +177,7 @@ export function AccountMenu({ className, portalClassName, extraLinks }: AccountM
                 <Link href="/widget" className="h-9 cursor-pointer px-3" />
               }
             >
-              Widget
+              Widgets
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             {themeRow}

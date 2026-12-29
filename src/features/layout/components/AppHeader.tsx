@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { GlobalSearchNavbarField } from "@/features/global-search/components/GlobalSearchNavbarField";
+import { ThemeToggle } from "@/features/theme";
 import { cn } from "@/utils/cn";
 import { AccountMenu } from "./AccountMenu";
 
@@ -13,9 +14,9 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Charts", href: "/charts" },
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Widget", href: "/widget" },
+  { label: "Charts", href: "/charts" },
+  { label: "Widgets", href: "/widget" },
   { label: "Watchlists", href: "/watchlists" },
 ];
 
@@ -23,16 +24,18 @@ export function AppHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 hidden h-16 shrink-0 border-b border-border bg-background/95 text-foreground backdrop-blur md:block supports-[backdrop-filter]:bg-background/85">
-      <div className="flex h-full w-full items-center gap-2 px-3 sm:gap-3 sm:px-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-6">
-        <div className="flex shrink-0 items-center gap-2 lg:flex-none">
-          <Link href="/charts" className="flex items-center gap-2">
-            <BrandLogo size="sm" textClassName="hidden sm:inline-flex" />
-          </Link>
-        </div>
+    <header className="sticky top-0 z-50 hidden shrink-0 border-b border-border bg-card text-foreground md:block">
+      <div className="mx-auto flex h-16 w-full max-w-[1680px] items-center gap-3 px-4 lg:gap-6 lg:px-7">
+        <Link href="/dashboard" aria-label="Stock Harvesting home" className="flex shrink-0 items-center">
+          <BrandLogo
+            size="sm"
+            className="h-9"
+            markClassName="h-9"
+            textClassName="hidden text-[1.1875rem] lg:inline-flex"
+          />
+        </Link>
 
-        <nav className="hidden items-center justify-center gap-6 lg:flex">
-          <GlobalSearchNavbarField className="ml-2 hidden xl:flex xl:w-64" />
+        <nav aria-label="Main" className="flex items-center gap-0.5">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname?.startsWith(item.href);
 
@@ -40,29 +43,22 @@ export function AppHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative py-5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
-                  isActive && "text-foreground",
+                  "flex h-11 items-center rounded-[10px] px-3 text-[0.9375rem] whitespace-nowrap text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring lg:px-3.5",
+                  isActive && "bg-muted font-semibold",
                 )}
               >
                 {item.label}
-                {isActive && (
-                  <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3 lg:flex-none lg:gap-4">
-          {/* Mobile/tablet (below xl): the real search field sits in this
-              same row, between the logo and the avatar, filling whatever
-              width is left - no second row, no icon-only collapse. At
-              xl+ this hides and the nav's own copy above takes over. */}
-          <div className="min-w-0 flex-1 xl:hidden">
-            <GlobalSearchNavbarField className="w-full" />
-          </div>
-          <AccountMenu className="shrink-0" />
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          <GlobalSearchNavbarField className="h-11 min-w-0 max-w-65 flex-1 rounded-[10px] border-0 bg-muted px-3.5 text-[0.9375rem] hover:bg-accent" />
+          <ThemeToggle className="size-11 shrink-0 border-0 text-foreground" />
+          <AccountMenu className="size-10 shrink-0" />
         </div>
       </div>
     </header>

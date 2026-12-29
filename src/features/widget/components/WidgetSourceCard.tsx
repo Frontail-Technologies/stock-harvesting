@@ -1,12 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, ListX, MoreHorizontal, SquareArrowOutUpRight } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { ChevronLeft, ChevronRight, ListX, Maximize2, MoreHorizontal, SquareArrowOutUpRight } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,13 +11,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { colorForDashboardLabel, DashboardWidget, DashboardWidgetSkeleton } from "@/features/dashboard";
+import {
+  HarvestBars,
+  harvestBarColorForLabel,
+  HarvestBarsSkeleton,
+  HarvestFullViewDialog,
+} from "@/features/dashboard";
 import { buildSegmentChartsHref, useCollectionRelativeStrength } from "@/features/market-collections";
 import { buildWatchlistChartsHref, useWatchlistRelativeStrength } from "@/features/watchlists";
 import type { DashboardCardData, DashboardItem } from "@/types/dashboard";
 import type { ResolvedWidgetSource } from "../types";
 
 const RANKED_LIMIT = 50;
+const COLLAPSED_COUNT = 10;
+const MOBILE_COLLAPSED_COUNT = 6;
 
 function formatAsOfDate(asOfDate: string | null): string {
   if (!asOfDate) return "";
@@ -40,11 +42,6 @@ type WidgetSourceCardProps = {
   onRemove: () => void;
 };
 
-// Renders a Segment or a Watchlist as a ranked snapshot using the exact
-// same presentation Dashboard's Stock Harvest widget already uses
-// (DashboardWidget) - both sources feed it the same ranked-row DTO the
-// backend evaluator already produces, so there is no second ranking
-// formula and no forked visual system here.
 export function WidgetSourceCard({
   source,
   canMoveLeft,
@@ -76,7 +73,6 @@ export function WidgetSourceCard({
     window.open(`/charts?${params.toString()}`, "_blank", "noopener,noreferrer");
   };
 
-  // Preserves the first ranked row as the initial chart, same convention the Watchlist widget's own "Open in Charts" action already uses.
   const handleOpenInCharts = () => {
     const firstMetric = metrics[0];
     const href = isSegment
@@ -89,14 +85,13 @@ export function WidgetSourceCard({
     () => ({
       id: `${source.type}:${source.id}`,
       title: source.name,
-      timestamp: formatAsOfDate(asOfDate),
       variant: "stockList",
       items: metrics.map(
         (row, index): DashboardItem => ({
           rank: index + 1,
           label: row.symbol,
           value: row.change55dPct,
-          color: colorForDashboardLabel(row.symbol),
+          color: harvestBarColorForLabel(row.symbol),
           exchange: row.exchange,
         })
       ),
@@ -130,15 +125,19 @@ export function WidgetSourceCard({
           render={
             <DropdownMenuTrigger
               aria-label={`${source.name} options`}
-              className="inline-flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             />
           }
         >
-          <MoreHorizontal className="size-3.5" />
+          <MoreHorizontal className="size-5" />
         </TooltipTrigger>
         <TooltipContent side="bottom">{source.name} options</TooltipContent>
       </Tooltip>
-      <DropdownMenuContent align="end" className="w-44">
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem onClick={() => setFullViewOpen(true)} className="gap-1.5">
+          <Maximize2 className="size-3.5" />
+          Open full view
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={handleOpenInCharts} className="gap-1.5">
           <SquareArrowOutUpRight className="size-3.5" />
           Open in Charts
@@ -162,32 +161,32 @@ export function WidgetSourceCard({
 
   return (
     <>
-      {/* Fixed height regardless of loading/row-count state - the raw
-          DashboardWidget sizes to its content, so without this a card
-          would visibly grow/shrink the instant real rows replace the
-          loading skeleton or an empty result. Same min/max convention
-          already used by the Watchlist widget cards. */}
-      <div className="h-full min-w-0 min-h-104 max-h-112 overflow-hidden rounded-xl">
+      <section aria-label={source.name} className="min-w-0 rounded-[18px] bg-card px-4 pt-4 pb-3 text-card-foreground md:px-5.5 md:pt-5">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-lg leading-snug font-semibold tracking-tight wrap-anywhere">{source.name}</h2>
+            {asOfDate && <p className="text-[0.8125rem] text-muted-foreground">{formatAsOfDate(asOfDate)}</p>}
+          </div>
+          {headerActions}
+        </div>
         {isLoading ? (
-          <DashboardWidgetSkeleton title={source.name} offset={0} />
+          <HarvestBarsSkeleton rowCount={COLLAPSED_COUNT} className="pb-4" />
         ) : (
-          <DashboardWidget
+          <HarvestBars
             card={card}
-            onExpand={() => setFullViewOpen(true)}
-            headerActions={headerActions}
+            collapsedCount={COLLAPSED_COUNT}
+            mobileCollapsedCount={MOBILE_COLLAPSED_COUNT}
+            moreLabel={() => "Show more"}
             emptyState={emptyState}
           />
         )}
-      </div>
+      </section>
 
-      <Dialog open={fullViewOpen} onOpenChange={setFullViewOpen}>
-        <DialogContent className="flex h-[85dvh] w-[min(96vw,900px)] max-w-[min(96vw,900px)] flex-col gap-0 p-2 pt-9 sm:max-w-[min(96vw,900px)]">
-          <DialogTitle className="sr-only">{source.name}</DialogTitle>
-          <div className="min-h-0 flex-1">
-            <DashboardWidget card={card} expanded emptyState={emptyState} />
-          </div>
-        </DialogContent>
-      </Dialog>
+      <HarvestFullViewDialog
+        card={fullViewOpen ? card : null}
+        onClose={() => setFullViewOpen(false)}
+        emptyState={emptyState}
+      />
     </>
   );
 }

@@ -2,48 +2,79 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartCandlestick, LayoutDashboard, LayoutGrid, Star, UserRound } from "lucide-react";
+import {
+  Bookmark,
+  ChartCandlestick,
+  ChartColumn,
+  ChartBarDecreasing,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
+import { useSearchModalStore } from "@/features/global-search/stores/search-modal-store";
 import { cn } from "@/utils/cn";
 
-const MOBILE_NAV_ITEMS = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Charts", href: "/charts", icon: ChartCandlestick },
-  { label: "Widget", href: "/widget", icon: LayoutGrid },
-  { label: "Watchlists", href: "/watchlists", icon: Star },
-  { label: "Profile", href: "/profile", icon: UserRound },
-] as const;
+const ITEM_CLASS =
+  "flex min-w-0 flex-col items-center justify-center gap-1 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+
+type MobileNavLink = { label: string; href: string; icon: LucideIcon };
+
+const LINKS_BEFORE_SEARCH: MobileNavLink[] = [
+  { label: "Home", href: "/dashboard", icon: ChartColumn },
+  { label: "Chart", href: "/charts", icon: ChartCandlestick },
+];
+
+const LINKS_AFTER_SEARCH: MobileNavLink[] = [
+  { label: "Widgets", href: "/widget", icon: ChartBarDecreasing },
+  { label: "Lists", href: "/watchlists", icon: Bookmark },
+];
+
+function NavIcon({ icon: Icon, active }: { icon: LucideIcon; active: boolean }) {
+  return (
+    <span
+      className={cn(
+        "flex h-8 w-13 items-center justify-center rounded-full",
+        active && "bg-primary text-primary-foreground",
+      )}
+    >
+      <Icon className="size-5" strokeWidth={1.8} />
+    </span>
+  );
+}
+
+function NavLink({ item, active }: { item: MobileNavLink; active: boolean }) {
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(ITEM_CLASS, active && "font-semibold")}
+    >
+      <NavIcon icon={item.icon} active={active} />
+      {item.label}
+    </Link>
+  );
+}
 
 export function MobileBottomNavigation() {
   const pathname = usePathname();
+  const openSearch = useSearchModalStore((state) => state.open);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-60 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden supports-[backdrop-filter]:bg-background/88"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <div className="grid h-16 grid-cols-5">
-        {MOBILE_NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const matchPath = "matchPath" in item ? item.matchPath : item.href;
-          const active = pathname === matchPath || pathname.startsWith(`${matchPath}/`);
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium text-muted-foreground transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
-                active && "text-primary",
-              )}
-            >
-              <Icon className="size-5" strokeWidth={active ? 2.4 : 1.9} />
-              <span className="max-w-full truncate">{item.label}</span>
-              {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-b-full bg-primary" />}
-            </Link>
-          );
-        })}
+      <div className="grid h-18 grid-cols-5">
+        {LINKS_BEFORE_SEARCH.map((item) => (
+          <NavLink key={item.href} item={item} active={isActive(item.href)} />
+        ))}
+        <button type="button" onClick={(event) => openSearch(event.currentTarget)} className={ITEM_CLASS}>
+          <NavIcon icon={Search} active={false} />
+          Search
+        </button>
+        {LINKS_AFTER_SEARCH.map((item) => (
+          <NavLink key={item.href} item={item} active={isActive(item.href)} />
+        ))}
       </div>
     </nav>
   );

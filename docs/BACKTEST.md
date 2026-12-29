@@ -174,10 +174,10 @@ Stock In/Out tables use for their own `weekEnding` — see
   `key={code}` remounted per segment. Its own period/sector-filter/
   selected-week state is a **separate** state system from the Dashboard's
   top-widget cross-filter — see [DASHBOARD.md](./DASHBOARD.md).
-- `src/features/dashboard/components/WeeklyStrongMembershipChanges.tsx` —
-  the "Stocks In This Week" / "Stocks Out This Week" pair rendered directly
-  under the main Harvest Results table (`WeeklyStrongStockTable.tsx`), not
-  inside it — a separate data source (persisted backtest runs, not the
+- `src/features/dashboard/components/HarvestWeekSummary.tsx` —
+  the "Stocks In This Week" / "Stocks Out This Week" pair rendered
+  between the four Harvest lists and the "In harvest now" table
+  (`WeeklyStrongStockTable.tsx`), not inside it — a separate data source (persisted backtest runs, not the
   live Harvest snapshot), so it's a sibling component rather than new logic
   bolted onto that table.
 

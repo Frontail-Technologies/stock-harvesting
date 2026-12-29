@@ -14,6 +14,34 @@ same page. Do not conflate them:**
 | Backend function | `computeAllRelativeStrengthMetrics` (`market-data.service.ts`) | `computeWeeklyStrongStocks` / the evaluator in `weekly-strong-evaluator.ts` |
 | Changing one | Never changes the other | Never changes the other |
 
+## Page layout
+
+Top to bottom: header controls (country, segment, 1x/3x/5x lookback,
+refresh), the four Harvest lists (`HarvestLists.tsx`), this week's count
+with Stocks In/Out tables (`HarvestWeekSummary.tsx`), "In harvest now"
+(`WeeklyStrongStockTable.tsx`), and the Harvest backtest, always last
+(`WeeklyStrongBacktestSection.tsx`, with `BacktestChart.tsx` and
+`BacktestWeekStocks.tsx`).
+
+- `DashboardPage.tsx` owns the lookback, so it applies to every
+  Weekly Strong section and survives a segment change.
+- Below `md` the four lists and the In/Out tables become one card each
+  with a `SegmentedControl`, and `MobileTopBar` carries segment and
+  lookback. Below `lg` "In harvest now" is a list instead of a table.
+- `HarvestBars.tsx` is the one ranked-bar renderer, shared with the
+  Widgets page. Bar geometry (zero line, cut bar for an outlier) lives in
+  `lib/harvest-bar-layout.ts` and is display-only.
+- `harvestBarColorForLabel` picks the same palette slot as
+  `colorForDashboardLabel` in a lighter shade. The latter still tints
+  watchlist rows, including those on Charts, so do not merge them.
+- Colours come from the `body:has(.harvest-ui)` token block in
+  `globals.css`, set by `AppShell`. Charts does not use `AppShell` and
+  keeps its own `.scanner-shell` tokens.
+- `changePct` on Weekly Strong rows is latest daily close vs the previous
+  daily close, so its column is "Day change", never "This week". The
+  In/Out API returns no prices; Close and 55 days there are joined from
+  the segment's relative-strength rows (top 200) and show "—" when absent.
+
 ## Country / segment state
 
 `DashboardPage.tsx` owns country + segment selection (URL-synced query
@@ -216,7 +244,7 @@ full OHLC row including `.high`, but every weekly evaluator path —
 `.high` is present on the candle for chart/OHLC display purposes only
 and is never read analytically.
 
-`WeeklyStrongMembershipChanges.tsx` ("Stocks In This Week" / "Stocks Out
+`HarvestWeekSummary.tsx` ("Stocks In This Week" / "Stocks Out
 This Week") compares this same canonical `weekEnding` against the
 Backtest's `previousWeekEnding` for the "vs {date}" line — both resolved
 through the same shared helper, never a client-side Monday/Friday
@@ -260,8 +288,8 @@ cross-filter above; they never read from or write to each other). See
 Every dashboard place that opens the Charts page for a clicked stock —
 the top 4 widgets (`DashboardSegmentContent.tsx`), Harvest Results
 (`WeeklyStrongStockTable.tsx`), Stocks In/Out
-(`WeeklyStrongMembershipChanges.tsx`), and the Backtest week-detail table
-(`WeeklyStrongBacktestSection.tsx`) — opens `/charts?symbol=...&exchange=...`
+(`HarvestWeekSummary.tsx`), and the Backtest week-detail table
+(`BacktestWeekStocks.tsx`) — opens `/charts?symbol=...&exchange=...`
 in a **new browser tab** via the shared `openChartInNewTab`
 (`src/features/dashboard/lib/open-chart-in-new-tab.ts`,
 `window.open(url, "_blank", "noopener,noreferrer")`) rather than

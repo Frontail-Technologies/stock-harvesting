@@ -4,9 +4,9 @@ import { AppPage, AppShell } from "@/features/layout";
 
 export default function Dashboard() {
   return (
-    <AppShell>
+    <AppShell showMobileTopBar={false}>
 
-      <AppPage className="px-3 py-3 sm:px-4 sm:py-6 lg:px-6" contentClassName="max-w-none gap-3 sm:gap-6">
+      <AppPage className="px-3 pt-0 pb-4 md:px-7 md:pt-7 md:pb-10" contentClassName="max-w-[1624px] gap-0">
         <Suspense fallback={null}>
           <DashboardPage />
         </Suspense>

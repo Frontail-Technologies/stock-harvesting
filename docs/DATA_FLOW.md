@@ -58,7 +58,7 @@ DashboardPage: country → segment (URL-synced, market_collections.code)
   → each reads dashboard_metric_snapshots (persisted)
       cache miss / version mismatch → computeAllRelativeStrengthMetrics()
         (55-day change %, current live membership) → persist → serve
-  → 4 top widgets render (DashboardWidget)
+  → 4 top widgets render (HarvestBars)
   → cross-filter (sector/industry click) re-ranks the Stock widget's
     already-fetched rows client-side — no new backend call
   → SEPARATELY: WeeklyStrongStockTable fetches its own
