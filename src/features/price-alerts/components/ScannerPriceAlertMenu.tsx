@@ -25,9 +25,11 @@ import { useDeletePriceAlert, usePriceAlerts } from "../hooks/use-price-alerts";
 type ScannerPriceAlertMenuProps = {
   stock: Stock;
   disabled?: boolean;
+  label?: string;
+  className?: string;
 };
 
-export function ScannerPriceAlertMenu({ stock, disabled }: ScannerPriceAlertMenuProps) {
+export function ScannerPriceAlertMenu({ stock, disabled, label, className }: ScannerPriceAlertMenuProps) {
   const [open, setOpen] = useState(false);
 
   const isMobileViewport = useMediaQuery("(max-width: 767px)");
@@ -125,7 +127,8 @@ export function ScannerPriceAlertMenu({ stock, disabled }: ScannerPriceAlertMenu
   const triggerClassName = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60",
     open && "bg-muted text-primary",
-    "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+    "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
+    className
   );
 
   const formBody = (
@@ -171,6 +174,7 @@ export function ScannerPriceAlertMenu({ stock, disabled }: ScannerPriceAlertMenu
             }
           >
             <Bell className="size-4" />
+            {label}
           </TooltipTrigger>
           <TooltipContent side="bottom" className="scanner-portal">
             Price alerts

@@ -4,19 +4,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Eye,
   EyeOff,
-  PenLine,
   RotateCcw,
   RotateCw,
   Trash2,
 } from "lucide-react";
-import type { Stock } from "@/types/market";
 import { Separator } from "@/components/ui/separator";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { cn } from "@/utils/cn";
 import {
   createToolbarGroups,
@@ -30,27 +22,15 @@ import type {
   ToolbarMenuItem,
   ToolbarSection,
 } from "../tools/chart-tool-types";
-import type { DrawingController, ScannerChartType } from "../types";
-import { ChartSnapshotMenu } from "./ChartSnapshotMenu";
-import { ChartTypeSelector } from "./ChartTypeSelector";
+import type { DrawingController } from "../types";
 import { ScannerIconButton } from "./ScannerIconButton";
-import { ShareMenu } from "./ShareMenu";
 
 type ChartToolsBarProps = {
   drawing: DrawingController;
-  stock: Stock;
-  chartType: ScannerChartType;
-  onChartTypeChange: (chartType: ScannerChartType) => void;
 };
 
-export function ChartToolsBar({
-  drawing,
-  stock,
-  chartType,
-  onChartTypeChange,
-}: ChartToolsBarProps) {
+export function ChartToolsBar({ drawing }: ChartToolsBarProps) {
   const [openGroupId, setOpenGroupId] = useState<string | null>(null);
-  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [flyoutTop, setFlyoutTop] = useState(56);
   const railRef = useRef<HTMLDivElement>(null);
   const flyoutRef = useRef<HTMLDivElement>(null);
@@ -146,10 +126,9 @@ export function ChartToolsBar({
       runAction(item.id);
     }
     setOpenGroupId(null);
-    setMobileSheetOpen(false);
   };
 
-  const renderMenuSections = (sections: ToolbarSection[], compact = false) =>
+  const renderMenuSections = (sections: ToolbarSection[]) =>
     sections.map((section) => (
       <div key={section.label} className="py-0.5">
         <div className="px-2 pb-0.5 pt-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
@@ -172,7 +151,7 @@ export function ChartToolsBar({
                 onClick={() => selectMenuItem(item)}
                 className={cn(
                   "flex w-full items-center gap-2.5 rounded-md px-2 text-left font-semibold text-foreground transition-colors",
-                  compact ? "h-11 text-sm" : "h-8 text-[0.8125rem]",
+                  "h-8 text-[0.8125rem]",
                   active && "bg-(--scanner-flyout-selected-bg) text-foreground",
                   !active && "cursor-pointer hover:bg-[var(--scanner-flyout-hover)]",
                   disabled && "cursor-not-allowed opacity-40 hover:bg-transparent"
@@ -180,8 +159,7 @@ export function ChartToolsBar({
               >
                 <Icon
                   className={cn(
-                    "shrink-0",
-                    compact ? "size-4" : "size-3.5",
+                    "size-3.5 shrink-0",
                     active && "text-primary"
                   )}
                 />
@@ -196,21 +174,8 @@ export function ChartToolsBar({
   return (
     <div
       ref={railRef}
-      className={cn(
-
-        "absolute bottom-14 left-2 z-40 flex shrink-0 flex-col items-center gap-1 overflow-y-auto rounded-full bg-background shadow-lg",
-        "sm:static sm:h-auto sm:w-11 sm:rounded-[3px] sm:border-r sm:border-border/60 sm:bg-background sm:py-2 sm:shadow-none"
-      )}
+      className="hidden w-11 shrink-0 flex-col items-center gap-1 overflow-y-auto rounded-[3px] border-r border-border/60 bg-background py-2 sm:flex"
     >
-      <div className="sm:hidden">
-        <ScannerIconButton
-          label="Drawing tools"
-          icon={PenLine}
-          active={mobileSheetOpen || hasSelectedDrawing}
-          onClick={() => setMobileSheetOpen(true)}
-        />
-      </div>
-
       <div className="hidden flex-col items-center gap-1 sm:flex">
         {groups.map((group) => (
           <ScannerIconButton
@@ -268,30 +233,6 @@ export function ChartToolsBar({
           {renderMenuSections(openGroup.sections)}
         </div>
       )}
-
-      <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
-        <SheetContent
-          side="bottom"
-          className="scanner-portal gap-3 overflow-y-auto px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:hidden"
-        >
-          <SheetHeader>
-            <SheetTitle>Drawing tools</SheetTitle>
-          </SheetHeader>
-          <div className="flex items-center justify-around gap-1 rounded-md border border-border bg-background/35 p-1">
-            <ChartTypeSelector value={chartType} onChange={onChartTypeChange} compact />
-            <ChartSnapshotMenu stock={stock} compact />
-            <ShareMenu stock={stock} compact />
-          </div>
-          <div className="flex max-h-[55dvh] flex-col gap-3 overflow-y-auto pr-1">
-            {groups.map((group) => (
-              <div key={group.id} className="rounded-md border border-border bg-background/35 p-1">
-                <div className="px-2 pb-1 pt-1 text-xs font-bold text-foreground">{group.label}</div>
-                {renderMenuSections(group.sections, true)}
-              </div>
-            ))}
-          </div>
-        </SheetContent>
-      </Sheet>
     </div>
   );
 }

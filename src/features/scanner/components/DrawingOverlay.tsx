@@ -47,6 +47,7 @@ import type {
   SinglePointDrawing,
   TextDrawing,
   TwoPointDrawing,
+  MeasurementState,
 } from "../types";
 import { DrawingStyleToolbar } from "./DrawingStyleToolbar";
 
@@ -64,14 +65,6 @@ type ScreenPoint = {
   x: number;
   y: number;
 };
-type MeasurementState = {
-  start: DrawingPoint;
-  end: DrawingPoint;
-  startIndex: number;
-  endIndex: number;
-  style: DrawingStyle;
-};
-
 type MarkerDrawingType =
   | "arrow-mark-left"
   | "arrow-mark-right"
@@ -965,17 +958,27 @@ function DrawingElementView({
     if (!screenPoint) return null;
 
     return (
-      <circle
-        key={`${item.id}-${anchor.handle}`}
-        cx={screenPoint.x}
-        cy={screenPoint.y}
-        r={6}
-        fill="var(--scanner-handle-fill)"
-        stroke={SELECTED_STROKE}
-        strokeWidth={2}
-        pointerEvents="auto"
-        onPointerDown={(event) => onPointerDown(event, item, anchor.handle)}
-      />
+      <g key={`${item.id}-${anchor.handle}`}>
+        <circle
+          cx={screenPoint.x}
+          cy={screenPoint.y}
+          r={22}
+          fill="transparent"
+          className="sm:hidden"
+          pointerEvents="all"
+          onPointerDown={(event) => onPointerDown(event, item, anchor.handle)}
+        />
+        <circle
+          cx={screenPoint.x}
+          cy={screenPoint.y}
+          r={6}
+          fill="var(--scanner-handle-fill)"
+          stroke={SELECTED_STROKE}
+          strokeWidth={2}
+          pointerEvents="auto"
+          onPointerDown={(event) => onPointerDown(event, item, anchor.handle)}
+        />
+      </g>
     );
   });
 
@@ -1638,7 +1641,7 @@ export function DrawingOverlay({
   };
   const [renderTick, setRenderTick] = useState(0);
   const [textEditor, setTextEditor] = useState<TextEditorState | null>(null);
-  const [measurement, setMeasurement] = useState<MeasurementState | null>(null);
+  const { measurement, setMeasurement } = drawing;
 
   const [isDraggingDrawing, setIsDraggingDrawing] = useState(false);
   const dragRef = useRef<DragState | null>(null);
@@ -1669,12 +1672,22 @@ export function DrawingOverlay({
     } catch {
     }
 
-    const resizeObserver = new ResizeObserver(recalculate);
+    let settleFrame = 0;
+    const recalculateAfterChartResize = () => {
+      recalculate();
+      cancelAnimationFrame(settleFrame);
+      settleFrame = requestAnimationFrame(() => {
+        settleFrame = requestAnimationFrame(recalculate);
+      });
+    };
+
+    const resizeObserver = new ResizeObserver(recalculateAfterChartResize);
     resizeObserver.observe(container);
     window.addEventListener("resize", recalculate);
 
     return () => {
       disposed = true;
+      cancelAnimationFrame(settleFrame);
       try {
         chart.timeScale().unsubscribeVisibleTimeRangeChange(recalculate);
         chart.timeScale().unsubscribeVisibleLogicalRangeChange(recalculate);
@@ -2014,7 +2027,15 @@ export function DrawingOverlay({
       const screenPoint = getScreenPointFromEvent(event);
       if (!screenPoint) return;
 
-      syncCrosshairFromScreenPoint(screenPoint);
+      if (event.pointerType === "touch") {
+        setCrosshairPoint(null);
+        try {
+          chart.clearCrosshairPosition();
+        } catch {
+        }
+      } else {
+        syncCrosshairFromScreenPoint(screenPoint);
+      }
 
       const measureDrag = drag.kind === "measurement" || (drag.kind === "create" && drag.tool === "measure");
       const chartPoint = screenToDrawingPoint(screenPoint, measureDrag ? false : drawing.magnetActive);
@@ -2326,7 +2347,7 @@ export function DrawingOverlay({
           width={size.width}
           height={size.height}
           viewBox={`0 0 ${Math.max(size.width, 1)} ${Math.max(size.height, 1)}`}
-          className="pointer-events-auto absolute inset-0"
+          className="pointer-events-auto absolute inset-0 touch-none"
         >
           <rect
             x={0}
@@ -2347,7 +2368,7 @@ export function DrawingOverlay({
         width={size.width}
         height={size.height}
         viewBox={`0 0 ${Math.max(size.width, 1)} ${Math.max(size.height, 1)}`}
-        className="pointer-events-none absolute inset-0 overflow-visible"
+        className="pointer-events-none absolute inset-0 touch-none overflow-visible"
       >
         <defs>
           <clipPath id={clipPathId}>

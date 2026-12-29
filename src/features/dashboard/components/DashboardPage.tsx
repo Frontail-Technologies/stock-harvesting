@@ -18,13 +18,13 @@ import {
   SCANNER_LOOKBACK_OPTIONS,
   type ScannerLookbackMultiplier,
 } from "@/features/scanner/types";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/utils/cn";
 import { getCountryDisplay } from "../constants/dashboard-countries";
 import { formatMediumDate } from "../lib/format-as-of-date";
 import { DashboardEmptyIllustration } from "./DashboardEmptyIllustration";
 import { DashboardSegmentContent } from "./DashboardSegmentContent";
 import { HarvestListsSkeleton } from "./HarvestLists";
-import { SegmentedControl } from "./SegmentedControl";
 
 const SELECT_TRIGGER_CLASS =
   "h-11 rounded-[10px] bg-card px-3 text-[0.9375rem] font-medium dark:bg-card";

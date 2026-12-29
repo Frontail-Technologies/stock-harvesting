@@ -12,11 +12,11 @@ import {
   useWeeklyStrongBacktestMembershipChanges,
   type WeeklyStrongBacktestMembershipChangeMember,
 } from "@/features/weekly-strong-backtest";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/utils/cn";
 import { formatMediumDate } from "../lib/format-as-of-date";
 import { formatSigned, toneClassForValue } from "../lib/format-signed";
 import { openChartInNewTab } from "../lib/open-chart-in-new-tab";
-import { SegmentedControl } from "./SegmentedControl";
 
 const COLLAPSED_COUNT = 3;
 const CARD_CLASS = "rounded-[18px] bg-card px-4 text-card-foreground md:px-7";

@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { DrawingToolId } from "./tools";
 
 export type DrawingPoint = {
@@ -12,6 +13,14 @@ export type DrawingStyle = {
   strokeWidth: number;
   fontSize: number;
   fillOpacity: number;
+};
+
+export type MeasurementState = {
+  start: DrawingPoint;
+  end: DrawingPoint;
+  startIndex: number;
+  endIndex: number;
+  style: DrawingStyle;
 };
 
 export type DrawingBase = {
@@ -96,6 +105,8 @@ export type DrawingController = {
   drawings: DrawingElement[];
   draftDrawing: DrawingDraft;
   selectedDrawingId: string | null;
+  measurement: MeasurementState | null;
+  allDrawingsLocked: boolean;
   visibleDrawingCount: number;
   hiddenDrawingCount: number;
   allDrawingsHidden: boolean;
@@ -117,6 +128,8 @@ export type DrawingController = {
   deleteSelected: () => void;
   clearDrawings: () => void;
   toggleSelectedLock: () => void;
+  toggleAllLocked: () => void;
+  setMeasurement: Dispatch<SetStateAction<MeasurementState | null>>;
   toggleSelectedHidden: () => void;
   hideAllDrawings: () => void;
   showHiddenDrawings: () => void;

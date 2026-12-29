@@ -26,6 +26,7 @@ export type {
   DrawingPoint,
   DrawingStyle,
   FreehandDrawing,
+  MeasurementState,
   SinglePointDrawing,
   TextDrawing,
   TwoPointDrawing,

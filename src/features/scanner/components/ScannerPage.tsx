@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { Minimize2, Search } from "lucide-react";
@@ -16,6 +16,9 @@ import { useTheme } from "@/features/theme";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { mockScanBands } from "@/mocks/market/candles";
 import { cn } from "@/utils/cn";
+import { MobileBottomNavigation } from "@/features/layout/components/MobileBottomNavigation";
+import { MobileTopBar } from "@/features/layout/components/MobileTopBar";
+import { useIsDesktopViewport } from "../hooks/use-is-desktop-viewport";
 import { useScannerDrawingState } from "../hooks/use-scanner-drawing-state";
 import {
   useScannerBacktest,
@@ -32,6 +35,7 @@ import {
   type AvailableHistoryRange,
 } from "../lib/historical-range";
 import { useScannerUiStore } from "../stores/scanner-ui-store";
+import { DEFAULT_CURSOR_TOOL } from "../tools/cursor-tool-config";
 import { mergeProvisionalCandleForDisplay } from "../lib/provisional-candles";
 import type {
   ChartCaptureRequest,
@@ -44,6 +48,10 @@ import type {
 import { SCANNER_LOOKBACK_OPTIONS } from "../types";
 import { ChartsEmptyIllustration } from "./ChartsEmptyIllustration";
 import { ChartToolsBar } from "./ChartToolsBar";
+import { MobileChartControls } from "./mobile/MobileChartControls";
+import { MobileChartHeader } from "./mobile/MobileChartHeader";
+import { MobileDrawBar } from "./mobile/MobileDrawBar";
+import { MobileDrawHeader } from "./mobile/MobileDrawHeader";
 import { RangeFilterTabs } from "./RangeFilterTabs";
 import { ScannerGuestPrompt } from "./ScannerGuestPrompt";
 import { ScannerChart } from "./ScannerChart";
@@ -342,6 +350,8 @@ export function ScannerPage() {
               showBacktestStats={showBacktestStats}
               scannerHighlightsVisible={scannerHighlightsVisible}
               onChartTypeChange={setChartType}
+              onTimeframeChange={setTimeframe}
+              onLookbackMultiplierChange={setLookbackMultiplier}
               onRangeFilterChange={setRangeFilter}
               onToggleAutoScale={toggleAutoScale}
               onTogglePercentageScale={togglePercentageScale}
@@ -371,6 +381,9 @@ export function ScannerPage() {
 function ScannerEmptyState({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="sm:hidden">
+        <MobileTopBar />
+      </div>
       <div className="flex flex-1 flex-col items-center justify-center px-6">
         <EmptyState
           illustration={<ChartsEmptyIllustration />}
@@ -383,6 +396,15 @@ function ScannerEmptyState({ onOpenSearch }: { onOpenSearch: () => void }) {
         />
       </div>
       <AdPlacement placementKey="scanner_bottom" variant="scanner" className="shrink-0" />
+      <MobileNavigationSlot />
+    </div>
+  );
+}
+
+function MobileNavigationSlot() {
+  return (
+    <div className="h-[calc(4.5rem+env(safe-area-inset-bottom))] shrink-0 sm:hidden">
+      <MobileBottomNavigation />
     </div>
   );
 }
@@ -400,6 +422,8 @@ type ScannerDrawingWorkspaceProps = {
   showBacktestStats: boolean;
   scannerHighlightsVisible: boolean;
   onChartTypeChange: (chartType: ScannerChartType) => void;
+  onTimeframeChange: (timeframe: Timeframe) => void;
+  onLookbackMultiplierChange: (value: ScannerLookbackMultiplier) => void;
   onRangeFilterChange: (rangeFilter: ScannerRangeFilter) => void;
   onToggleAutoScale: () => void;
   onTogglePercentageScale: () => void;
@@ -420,6 +444,8 @@ function ScannerDrawingWorkspace({
   showBacktestStats,
   scannerHighlightsVisible,
   onChartTypeChange,
+  onTimeframeChange,
+  onLookbackMultiplierChange,
   onRangeFilterChange,
   onToggleAutoScale,
   onTogglePercentageScale,
@@ -428,6 +454,21 @@ function ScannerDrawingWorkspace({
 }: ScannerDrawingWorkspaceProps) {
   const queryClient = useQueryClient();
   const drawing = useScannerDrawingState(stock.symbol, timeframe);
+  const isDesktop = useIsDesktopViewport();
+  const [activeCandleTime, setActiveCandleTime] = useState<string | null>(null);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isDrawMode, setIsDrawMode] = useState(false);
+  const openDrawMode = () => {
+    drawing.setActiveTool("trendline");
+    setIsDrawMode(true);
+  };
+  const closeDrawMode = () => {
+    drawing.setActiveTool(DEFAULT_CURSOR_TOOL);
+    drawing.selectDrawing(null);
+    drawing.cancelDraft();
+    setActiveCandleTime(null);
+    setIsDrawMode(false);
+  };
   const chartFocusMode = useScannerUiStore((state) => state.chartFocusMode);
   const setChartFocusMode = useScannerUiStore((state) => state.setChartFocusMode);
 
@@ -528,6 +569,7 @@ function ScannerDrawingWorkspace({
     stock.exchange,
     lookbackMultiplier
   );
+  const signedIn = authStatus === "authenticated";
   const visibleBacktestStats = backtestQuery.stats;
   const scannerAnalysisReady =
     authStatus === "guest" || (!scannerResultsQuery.isPending && !backtestQuery.isPending);
@@ -727,14 +769,23 @@ function ScannerDrawingWorkspace({
     
     
     <div className={cn("relative flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden", SCANNER_GUTTER)}>
-      <ChartToolsBar
-        drawing={drawing}
-        stock={stock}
-        chartType={chartType}
-        onChartTypeChange={onChartTypeChange}
-      />
+      <ChartToolsBar drawing={drawing} />
 
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="shrink-0 sm:hidden">
+          {isDrawMode ? (
+            <MobileDrawHeader drawing={drawing} symbol={stock.symbol} onDone={closeDrawMode} />
+          ) : (
+            <MobileChartHeader
+              stock={stock}
+              candles={displayCandles}
+              timeframe={timeframe}
+              activeCandleTime={activeCandleTime}
+              onDraw={openDrawMode}
+              onOpenTools={() => setIsToolsOpen(true)}
+            />
+          )}
+        </div>
         <div className={cn(
           "relative min-h-0 min-w-0 flex-1 overflow-hidden",
           SCANNER_GUTTER_B,
@@ -777,43 +828,64 @@ function ScannerDrawingWorkspace({
                 void candleQuery.fetchNextPage();
               }
             }}
+            onActiveCandleTimeChange={isDesktop ? undefined : setActiveCandleTime}
           />
         </div>
         <RangeFilterTabs
           value={effectiveRangeFilter}
           availableRange={availableHistoryRange}
           availableRangeLoading={historyRangeQuery.isPending}
-          backtestStats={visibleBacktestStats}
           onChange={onRangeFilterChange}
           autoScale={autoScale}
           percentageScale={percentageScale}
           showBacktestStats={showBacktestStats}
           scannerHighlightsVisible={scannerHighlightsVisible}
-          analysisAvailable={authStatus === "authenticated"}
+          analysisAvailable={signedIn}
           onToggleAutoScale={onToggleAutoScale}
           onTogglePercentageScale={onTogglePercentageScale}
           onToggleBacktestStats={onToggleBacktestStats}
           onToggleScannerHighlights={onToggleScannerHighlights}
         />
+        <div className="shrink-0 sm:hidden">
+          {isDrawMode ? (
+            <MobileDrawBar drawing={drawing} />
+          ) : (
+            <MobileChartControls
+              stock={stock}
+              signedIn={signedIn}
+              timeframe={timeframe}
+              onTimeframeChange={onTimeframeChange}
+              rangeFilter={effectiveRangeFilter}
+              availableRange={availableHistoryRange}
+              onRangeFilterChange={onRangeFilterChange}
+              chartType={chartType}
+              onChartTypeChange={onChartTypeChange}
+              lookbackMultiplier={lookbackMultiplier}
+              onLookbackMultiplierChange={onLookbackMultiplierChange}
+              autoScale={autoScale}
+              onToggleAutoScale={onToggleAutoScale}
+              percentageScale={percentageScale}
+              onTogglePercentageScale={onTogglePercentageScale}
+              showBacktestStats={showBacktestStats}
+              onToggleBacktestStats={onToggleBacktestStats}
+              highlightsVisible={scannerHighlightsVisible}
+              onToggleHighlights={onToggleScannerHighlights}
+              crosshairActive={drawing.crosshairActive}
+              onToggleCrosshair={drawing.toggleCrosshair}
+              inHarvest={
+                scannerAnalysisReady && !scannerResultsQuery.isError
+                  ? baseScanBands.some((band) => band.latestMatched === true)
+                  : null
+              }
+              backtestStats={visibleBacktestStats}
+              toolsOpen={isToolsOpen}
+              onToolsOpenChange={setIsToolsOpen}
+            />
+          )}
+        </div>
         <AdPlacement placementKey="scanner_bottom" variant="scanner" className="shrink-0" />
+        {!isDrawMode && <MobileNavigationSlot />}
       </div>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

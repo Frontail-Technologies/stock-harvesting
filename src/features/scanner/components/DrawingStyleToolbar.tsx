@@ -97,7 +97,7 @@ export function DrawingStyleToolbar({
 
   return (
     <div
-      className="pointer-events-auto absolute z-30"
+      className="pointer-events-auto absolute z-30 max-sm:hidden"
       style={{
         left: position.x + dragOffset.x,
         top: position.y + dragOffset.y,

@@ -11,7 +11,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
-import { useCurrency } from "@/features/currency";
 import { GlobalSearchNavbarField } from "@/features/global-search/components/GlobalSearchNavbarField";
 import { ScannerPriceAlertMenu } from "@/features/price-alerts";
 import { ThemeToggle } from "@/features/theme";
@@ -114,30 +113,6 @@ function LookbackDropdown({
   );
 }
 
-function MobileStockStrip({ stock }: { stock: Stock }) {
-  const { formatStockCurrency } = useCurrency();
-  if (!stock.symbol || !stock.hasMarketData) return null;
-
-  const isPositive = (stock.changePct ?? 0) >= 0;
-
-  return (
-    <div className="flex flex-col gap-0.5 px-1.5 py-1 sm:hidden">
-      <span className="text-xs font-semibold text-foreground">
-        {stock.symbol} <span className="font-normal text-muted-foreground">· {stock.exchange}</span>
-      </span>
-      <span className="flex items-center gap-2 text-xs tabular-nums">
-        <span className="font-semibold text-foreground">{formatStockCurrency(stock.close, stock.exchange)}</span>
-        {stock.changePct !== null && (
-          <span className={isPositive ? "text-success" : "text-danger"}>
-            {isPositive ? "+" : ""}
-            {stock.changePct.toFixed(2)}%
-          </span>
-        )}
-      </span>
-    </div>
-  );
-}
-
 export function TopToolbar({
   stock,
   chartType,
@@ -151,43 +126,7 @@ export function TopToolbar({
 
   const hasStock = Boolean(stock.symbol);
   return (
-    <div className="flex shrink-0 flex-col overflow-hidden rounded-[3px] border-b border-border/60 bg-background sm:min-h-10 sm:flex-row sm:items-center sm:gap-2 sm:px-2 sm:py-1">
-
-      <div className="flex h-11 items-center gap-1.5 px-2 sm:hidden">
-        <div className="min-w-0 flex-1">
-          <GlobalSearchNavbarField className="h-8" />
-        </div>
-        {signedIn && <ScannerWatchlistToggle />}
-        {signedIn && (
-          <ScannerPriceAlertMenu
-            key={`${stock.exchange}:${stock.symbol}`}
-            stock={stock}
-            disabled={!hasStock}
-          />
-        )}
-        <ChartFullscreenButton />
-        {signedIn ? <ScannerAccountMenu /> : <GuestLoginButton />}
-      </div>
-
-      <MobileStockStrip stock={stock} />
-
-      <div className="flex h-10 items-center gap-1 border-t border-border/40 px-1 sm:hidden">
-        <TimeframeSelector value={timeframe} onChange={onTimeframeChange} />
-        <div className="min-w-0 flex-1" aria-hidden />
-        {signedIn && (
-          <LookbackDropdown
-            lookbackMultiplier={lookbackMultiplier}
-            onLookbackMultiplierChange={onLookbackMultiplierChange}
-            className="h-8 bg-muted/50 px-2"
-            align="end"
-          />
-        )}
-        <ThemeToggle
-          className={SCANNER_GHOST_TRIGGER_CLASS}
-          tooltipPortalClassName="scanner-portal"
-        />
-      </div>
-
+    <div className="hidden min-h-10 shrink-0 items-center gap-2 overflow-hidden rounded-[3px] border-b border-border/60 bg-background px-2 py-1 sm:flex">
       <div className="hidden items-center gap-1.5 sm:flex">
         <ChartTypeSelector value={chartType} onChange={onChartTypeChange} />
         <TimeframeSelector value={timeframe} onChange={onTimeframeChange} />

@@ -9,6 +9,7 @@ import type {
   DrawingDraft,
   DrawingElement,
   DrawingToolId,
+  MeasurementState,
   Timeframe,
 } from "../types";
 
@@ -64,6 +65,7 @@ export function useScannerDrawingState(
   });
   const [draftDrawing, setDraftDrawing] = useState<DrawingDraft>(null);
   const [selectedDrawingId, setSelectedDrawingId] = useState<string | null>(null);
+  const [measurement, setMeasurement] = useState<MeasurementState | null>(null);
   const [past, setPast] = useState<DrawingElement[][]>([]);
   const [future, setFuture] = useState<DrawingElement[][]>([]);
   const editSnapshotRef = useRef<DrawingElement[] | null>(null);
@@ -75,6 +77,7 @@ export function useScannerDrawingState(
     () => drawings.filter((drawing) => drawing.hidden).length,
     [drawings]
   );
+  const allDrawingsLocked = drawings.length > 0 && drawings.every((drawing) => drawing.locked);
   const allDrawingsHidden = drawings.length > 0 && visibleDrawingCount === 0;
 
   useEffect(() => {
@@ -168,6 +171,15 @@ export function useScannerDrawingState(
       );
     });
   }, [pushHistory, selectedDrawingId]);
+
+  const toggleAllLocked = useCallback(() => {
+    setDrawings((current) => {
+      if (current.length === 0) return current;
+      const locked = current.some((drawing) => !drawing.locked);
+      pushHistory(current);
+      return current.map((drawing) => ({ ...drawing, locked, updatedAt: Date.now() }));
+    });
+  }, [pushHistory]);
 
   const toggleSelectedHidden = useCallback(() => {
     if (!selectedDrawingId) return;
@@ -296,6 +308,8 @@ export function useScannerDrawingState(
     drawings,
     draftDrawing,
     selectedDrawingId,
+    measurement,
+    allDrawingsLocked,
     visibleDrawingCount,
     hiddenDrawingCount,
     allDrawingsHidden,
@@ -314,6 +328,8 @@ export function useScannerDrawingState(
     deleteSelected,
     clearDrawings,
     toggleSelectedLock,
+    toggleAllLocked,
+    setMeasurement,
     toggleSelectedHidden,
     hideAllDrawings,
     showHiddenDrawings,

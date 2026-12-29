@@ -40,6 +40,7 @@ type ScannerChartProps = {
   hasMoreCandles: boolean;
   loadingMoreCandles: boolean;
   onLoadMoreCandles: () => void;
+  onActiveCandleTimeChange?: (time: string | null) => void;
 };
 
 export function ScannerChart({
@@ -63,6 +64,7 @@ export function ScannerChart({
   hasMoreCandles,
   loadingMoreCandles,
   onLoadMoreCandles,
+  onActiveCandleTimeChange,
 }: ScannerChartProps) {
   const { formatStockCurrency } = useCurrency();
   const chartData = useMemo(
@@ -111,6 +113,7 @@ export function ScannerChart({
       backtestStats={showBacktestStats ? backtestStats : null}
       scannerHighlightsVisible={scannerHighlightsVisible}
       analysisReady={analysisReady}
+      onActiveCandleTimeChange={onActiveCandleTimeChange}
     />
   );
 }

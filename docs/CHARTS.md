@@ -97,7 +97,7 @@ unaffected.
 Per `(userId, exchange, symbol, timeframe)`, table `scanner_drawings`.
 Components: `DrawingOverlay.tsx` (render/edit on canvas),
 `DrawingStyleToolbar.tsx` (style picker), `ChartToolsBar.tsx` (tool
-palette — rail on desktop, sheet on mobile). Config lives in
+palette, a rail from `sm` up; phones use `mobile/MobileDrawBar.tsx`). Config lives in
 `src/features/scanner/tools/*`. Frontend save flow: debounced 900ms
 auto-save via `useSaveScannerDrawings`, only when authenticated; hydrated
 once via `useScannerWorkspaceDrawings`. API:
@@ -151,14 +151,6 @@ successfully-fetched candles. This satisfies the regression rule ("realtime
 failure must not blank stored history") but is a UX gap worth knowing
 about — see [KNOWN_ISSUES.md](./KNOWN_ISSUES.md).
 
-## Mobile layout
-
-`useIsDesktopViewport(minWidthPx = 640)` (`src/features/scanner/hooks/`)
-is the shared breakpoint hook — used by the watchlist sidebar/widget and
-`ChartToolsBar` to swap a desktop inline panel/rail for a `Sheet`
-bottom-sheet. No dedicated `*-mobile.tsx` files; handled inline via this
-hook + responsive Tailwind classes.
-
 ## Internal Scanner-named files, intentionally retained
 
 `ScannerPage.tsx`, `ScannerChart.tsx`, `ScannerChartStage.tsx`,
@@ -167,3 +159,24 @@ hook + responsive Tailwind classes.
 rules/runs/results, not the Charts page itself). When writing new
 user-facing copy, always say "Charts." When navigating the codebase for
 the charting workspace, look under `scanner`.
+
+## Phone layout
+
+Below `sm` (640px) Charts has its own chrome in
+`src/features/scanner/components/mobile/*`; from `sm` up nothing in it
+renders. Both layouts share the same chart, stores, drawing controller and
+storage, so a drawing made on one shows on the other.
+
+- `MobileChartHeader` shows the latest close (never the touched candle's)
+  and the touched candle's date, OHLC and volume.
+- `MobileChartControls` holds quick ranges, candle size and the harvest
+  status, which opens the performance sheet. `MobileChartToolsSheet` holds
+  every other toolbar control.
+- Draw mode (`MobileDrawHeader`, `MobileDrawBar`) replaces the bottom
+  navigation. Its tabs come from `createToolbarGroups`, so a tool added
+  there appears on phones too. Tapping an active tab lists all its tools.
+- Phone colours are the `@media (max-width: 639.98px)` block in
+  `globals.css`; the desktop `.scanner-light`/`.scanner-dark` tokens are
+  untouched.
+- The current measurement lives in the drawing controller (still not
+  persisted) so the phone bar can style and remove it.

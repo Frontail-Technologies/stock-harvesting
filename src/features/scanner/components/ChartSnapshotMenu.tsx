@@ -20,11 +20,12 @@ type ChartSnapshotMenuProps = {
   compact?: boolean;
   className?: string;
   disabled?: boolean;
+  label?: string;
 };
 
 const ACTION_COOLDOWN_MS = 1200;
 
-export function ChartSnapshotMenu({ compact, className, disabled }: ChartSnapshotMenuProps) {
+export function ChartSnapshotMenu({ compact, className, disabled, label }: ChartSnapshotMenuProps) {
   const requestCapture = useScannerUiStore((state) => state.requestCapture);
   const [busy, setBusy] = useState(false);
 
@@ -84,6 +85,7 @@ export function ChartSnapshotMenu({ compact, className, disabled }: ChartSnapsho
           }
         >
           <Camera className="size-4" />
+          {label}
         </TooltipTrigger>
         <TooltipContent side={compact ? "right" : "bottom"} className="scanner-portal">
           Chart snapshot

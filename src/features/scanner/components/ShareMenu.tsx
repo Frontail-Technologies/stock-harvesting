@@ -25,13 +25,14 @@ type ShareMenuProps = {
   compact?: boolean;
   className?: string;
   disabled?: boolean;
+  label?: string;
 };
 
 function openShareWindow(url: string) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-export function ShareMenu({ stock, compact, className, disabled }: ShareMenuProps) {
+export function ShareMenu({ stock, compact, className, disabled, label }: ShareMenuProps) {
   const shareUrl = getScannerShareUrl(stock);
   const caption = getScannerShareCaption(stock);
 
@@ -75,6 +76,7 @@ export function ShareMenu({ stock, compact, className, disabled }: ShareMenuProp
             }
           >
             <Share2 className="size-4" />
+            {label}
           </TooltipTrigger>
         )}
         <TooltipContent side={compact ? "right" : "bottom"} className="scanner-portal">

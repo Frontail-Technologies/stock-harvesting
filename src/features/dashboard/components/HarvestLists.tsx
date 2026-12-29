@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Maximize2 } from "lucide-react";
 import type { DashboardCardData } from "@/types/dashboard";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/utils/cn";
 import { useDashboardUiStore } from "../stores/dashboard-ui-store";
 import { HarvestBars } from "./HarvestBars";
 import { HarvestBarsSkeleton } from "./HarvestBarsSkeleton";
 import { HarvestFullViewDialog } from "./HarvestFullViewDialog";
-import { SegmentedControl } from "./SegmentedControl";
 
 const COLLAPSED_COUNT = 8;
 const SKELETON_TITLES = ["Index Harvest", "Sector Harvest", "Industry Harvest", "Stock Harvest"];

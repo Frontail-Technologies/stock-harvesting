@@ -44,6 +44,7 @@ type ScannerChartStageProps = {
   backtestStats: ScannerBacktestStats | null;
   scannerHighlightsVisible: boolean;
   analysisReady: boolean;
+  onActiveCandleTimeChange?: (time: string | null) => void;
 };
 
 export function ScannerChartStage({
@@ -61,6 +62,7 @@ export function ScannerChartStage({
   backtestStats,
   scannerHighlightsVisible,
   analysisReady,
+  onActiveCandleTimeChange,
 }: ScannerChartStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const chartCursor = getChartCursorCss(drawing.activeTool);
@@ -223,6 +225,7 @@ export function ScannerChartStage({
       setHoveredCandleTime((current) =>
         current === nextTime ? current : nextTime,
       );
+      onActiveCandleTimeChange?.(nextTime);
     };
 
     try {
@@ -236,7 +239,7 @@ export function ScannerChartStage({
         chart.unsubscribeCrosshairMove(handleCrosshairMove);
       } catch {}
     };
-  }, [chartHandles]);
+  }, [chartHandles, onActiveCandleTimeChange]);
 
   return (
     <div
