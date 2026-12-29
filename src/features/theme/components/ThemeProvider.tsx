@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -87,22 +86,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     getServerThemeSnapshot
   );
   const [whooshActive, setWhooshActive] = useState(false);
-  const previousThemeRef = useRef<Theme | null>(null);
 
   useEffect(() => {
-    applyTheme(theme);
+    applyTheme(getThemeSnapshot());
+  }, [theme]);
 
-    if (previousThemeRef.current === null) {
-      previousThemeRef.current = theme;
-      return;
-    }
-    if (previousThemeRef.current === theme) return;
-
-    previousThemeRef.current = theme;
-    setWhooshActive(true);
+  useEffect(() => {
+    if (!whooshActive) return;
     const timeoutId = window.setTimeout(() => setWhooshActive(false), 420);
     return () => window.clearTimeout(timeoutId);
-  }, [theme]);
+  }, [whooshActive]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
     applyTheme(nextTheme);
@@ -114,6 +107,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
+    setWhooshActive(true);
     setTheme(theme === "dark" ? "light" : "dark");
   }, [setTheme, theme]);
 

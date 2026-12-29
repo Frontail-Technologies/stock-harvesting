@@ -195,10 +195,19 @@ portal.
 
 `rotateRefreshToken` (`backend/src/modules/auth/session.service.ts`) reads
 the matched token row with `SELECT ... FOR UPDATE` inside a transaction, so
-two requests presenting the same refresh token concurrently (e.g. a
-multi-tab race) serialize instead of both reading the pre-rotation row and
-racing to mutate it — the second waits for the first's rotation to commit
-rather than revoking the winner's brand-new token as reuse.
+two requests presenting the same refresh token concurrently serialize. The
+second one still fails: once the first commits, it sees a revoked row and
+gets a 401. (Corrected: this section used to say the lock alone made the
+multi-tab race safe.)
+
+The user frontend therefore never sends two at once: `refreshAccessToken`
+shares one request inside a tab and takes a Web Lock
+(`stock-harvesting-user-refresh`) across tabs, so the next tab sends the
+rotated cookie. The admin client does not take a lock yet.
+
+**Known gap**: a page closed or reloaded after the backend rotated the token
+but before the browser stored the new cookie still presents the old token
+and gets a 401. Closing it needs a short grace period in the backend.
 
 ## 5. Access token / JWT
 
@@ -253,6 +262,20 @@ The localStorage snapshot in each store is an **optimistic UI hint only**
 (never the access token, never proof of authorization) — every protected
 call still goes through a real access token minted by a real refresh
 against the backend session.
+
+The user snapshot stores the real status, including `"unknown"`, so a first
+visit that is interrupted before the refresh answers is checked again next
+time instead of being remembered as a guest. When another tab signs in or
+out, `session-store.ts` follows it: sign-in fetches this tab's own access
+token, sign-out drops it.
+
+**First paint**: `FIRST_PAINT_SCRIPT` (`src/utils/first-paint-script.ts`) is a
+plain inline `<script>`, first in `<head>`. Do not turn it into a
+`next/script`: that runs only after the Next runtime loads, which is after
+the first paint. It sets the theme class and `data-session="signed-in"` on
+`<html>` from the snapshot; `session-store.ts` keeps the attribute current.
+Public pages render both the guest and signed-in links and pick one with the
+`signed-in:` Tailwind variant, so nothing swaps after hydration.
 
 Note: origin isolation (the two frontend hostnames are different sites)
 genuinely keeps **`localStorage`** apart — that store is scoped to the

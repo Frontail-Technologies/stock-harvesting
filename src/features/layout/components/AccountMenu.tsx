@@ -20,7 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useCurrentUser, useLogout } from "@/features/auth";
+import { useCurrentUser, useLogout, useSessionStore } from "@/features/auth";
 import { useTheme } from "@/features/theme";
 import { cn } from "@/utils/cn";
 import { getAvatarInitials } from "@/utils/api-client";
@@ -41,7 +41,10 @@ export function AccountMenu({ className, portalClassName, extraLinks }: AccountM
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const currentUserQuery = useCurrentUser();
-  const currentUser = currentUserQuery.data;
+  const status = useSessionStore((state) => state.status);
+  const sessionUser = useSessionStore((state) => state.user);
+  const currentUser =
+    status === "authenticated" ? (currentUserQuery.data ?? sessionUser) : null;
   const logout = useLogout();
   const isDark = theme === "dark";
   const avatarInitials = currentUser
@@ -107,7 +110,7 @@ export function AccountMenu({ className, portalClassName, extraLinks }: AccountM
             </Avatar>
           ) : (
             <span className="flex size-8 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground">
-              <User className="size-4" />
+              <User className="size-4 signed-in:hidden" />
             </span>
           )}
         </TooltipTrigger>

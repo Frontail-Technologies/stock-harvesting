@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant signed-in (&:is([data-session="signed-in"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -689,7 +690,7 @@ html.lenis body {
 
 .landing-root {
   /* Theme restored from stored/system preference before first paint by the
-     shared themeInitScript in app/layout.tsx - see the landing-bg/
+     shared FIRST_PAINT_SCRIPT (utils/first-paint-script.ts) - see the landing-bg/
      landing-fg-rgb tokens above for the actual light/dark values. */
   background-color: var(--landing-bg);
   color: var(--landing-text-body);

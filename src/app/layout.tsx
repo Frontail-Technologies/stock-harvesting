@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import Script from "next/script";
 import { Archivo, Geist, IBM_Plex_Mono, Manrope } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toast";
@@ -10,7 +9,7 @@ import { AuthBootstrap } from "@/features/auth";
 import { QueryProvider } from "@/features/api";
 import { GlobalStockSearchModal } from "@/features/global-search/components/GlobalStockSearchModal";
 import { ThemeProvider } from "@/features/theme/components/ThemeProvider";
-import { THEME_STORAGE_KEY } from "@/features/theme/constants";
+import { FIRST_PAINT_SCRIPT } from "@/utils/first-paint-script";
 import { PwaProvider } from "@/features/pwa";
 import {
   SITE_DESCRIPTION,
@@ -122,20 +121,6 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const themeInitScript = `
-(() => {
-  try {
-    var storageKey = ${JSON.stringify(THEME_STORAGE_KEY)};
-    var stored = window.localStorage.getItem(storageKey);
-    var theme = stored === "light" || stored === "dark"
-      ? stored
-      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.colorScheme = theme;
-  } catch {}
-})();
-`;
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -162,6 +147,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          id="first-paint"
+          dangerouslySetInnerHTML={{ __html: FIRST_PAINT_SCRIPT }}
+        />
         {/* Warms up DNS/TLS for the Turnstile widget's CDN as early as possible - the script
             itself is still only injected when a login/register screen actually needs it, this
             just removes that connection setup from the critical path once it does. */}
@@ -171,11 +160,6 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: themeInitScript }}
-        />
       </head>
       <body
         className="min-h-full flex flex-col bg-background text-foreground"

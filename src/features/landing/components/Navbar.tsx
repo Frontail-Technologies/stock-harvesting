@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { FeaturesMenu } from "@/features/feature-pages/components/FeaturesMenu";
+import { useSessionStore } from "@/features/auth";
 import { AccountMenu } from "@/features/layout/components/AccountMenu";
 import { GlobalSearchMobileSheet } from "@/features/global-search/components/GlobalSearchMobileSheet";
 import { GlobalSearchNavbarField } from "@/features/global-search/components/GlobalSearchNavbarField";
 import { ThemeToggle } from "@/features/theme";
 import { cn } from "@/utils/cn";
-import { useLandingCta } from "../hooks/use-landing-cta";
 
 export type LandingNavLink = { label: string; href: string };
 
@@ -28,8 +28,7 @@ export function Navbar({
   links = LANDING_NAV_LINKS,
   sticky = false,
 }: NavbarProps) {
-  const cta = useLandingCta();
-  const signedIn = cta.status === "authenticated";
+  const signedIn = useSessionStore((state) => state.status === "authenticated");
 
   return (
     <header
@@ -70,33 +69,32 @@ export function Navbar({
             <GlobalSearchMobileSheet className="rounded-md border border-landing-border" />
           </div>
 
-          {!signedIn && (
-            <ThemeToggle className="hidden border-0 bg-transparent shadow-none hover:bg-muted lg:inline-flex" />
-          )}
+          <div className="hidden lg:block signed-in:hidden">
+            <ThemeToggle className="border-0 bg-transparent shadow-none hover:bg-muted" />
+          </div>
 
-          {!signedIn && (
-            <Link
-              href="/login"
-              className={cn(
-                "landing-nav-link hidden sm:inline-flex",
-                cta.status === "loading" && "invisible",
-              )}
-            >
+          <div className="hidden items-center gap-2 sm:flex signed-in:hidden">
+            <Link href="/login" className="landing-nav-link">
               Log in
             </Link>
-          )}
+            <Link
+              href="/charts"
+              className="landing-btn-primary inline-flex h-10 items-center px-5 text-sm md:h-11"
+            >
+              Open free charts
+            </Link>
+          </div>
 
-          <Link
-            href={signedIn ? cta.href : "/charts"}
-            className={cn(
-              "landing-btn-primary hidden h-10 items-center px-5 text-sm sm:inline-flex md:h-11",
-              cta.status === "loading" && "invisible",
-            )}
-          >
-            {signedIn ? cta.label : "Open free charts"}
-          </Link>
+          <div className="hidden sm:signed-in:block">
+            <Link
+              href="/dashboard"
+              className="landing-btn-primary inline-flex h-10 items-center px-5 text-sm md:h-11"
+            >
+              Open dashboard
+            </Link>
+          </div>
 
-          <div className={cn("flex items-center", !signedIn && "lg:hidden")}>
+          <div className="flex items-center lg:hidden signed-in:flex">
             <AccountMenu
               className="border border-landing-border"
               extraLinks={signedIn ? undefined : links}

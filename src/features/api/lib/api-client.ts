@@ -61,11 +61,18 @@ async function performRefresh(): Promise<RefreshPayload> {
   return payload.data;
 }
 
+const REFRESH_LOCK_NAME = "stock-harvesting-user-refresh";
+
+async function performRefreshAcrossTabs(): Promise<RefreshPayload> {
+  if (typeof navigator === "undefined" || !navigator.locks) return performRefresh();
+  return await navigator.locks.request(REFRESH_LOCK_NAME, performRefresh);
+}
+
 let refreshInFlight: Promise<RefreshPayload> | null = null;
 
 export function refreshAccessToken(): Promise<RefreshPayload> {
   if (!refreshInFlight) {
-    refreshInFlight = performRefresh().finally(() => {
+    refreshInFlight = performRefreshAcrossTabs().finally(() => {
       refreshInFlight = null;
     });
   }

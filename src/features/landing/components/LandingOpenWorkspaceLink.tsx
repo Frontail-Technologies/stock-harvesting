@@ -1,23 +1,24 @@
-"use client";
-
 import Link from "next/link";
-import { useLandingCta } from "../hooks/use-landing-cta";
+import { cn } from "@/utils/cn";
 
 type LandingOpenWorkspaceLinkProps = {
-  id?: string;
   className?: string;
 };
 
-export function LandingOpenWorkspaceLink({ id, className }: LandingOpenWorkspaceLinkProps) {
-  const cta = useLandingCta();
-
+export function LandingOpenWorkspaceLink({
+  className = "landing-btn-primary landing-btn-lg gap-2 inline-flex items-center",
+}: LandingOpenWorkspaceLinkProps) {
   return (
-    <Link
-      href={cta.href}
-      id={id}
-      className={className ?? "landing-btn-primary landing-btn-lg gap-2 inline-flex items-center"}
-    >
-      {cta.label}
-    </Link>
+    <>
+      <Link href="/login" className={cn(className, "signed-in:hidden")}>
+        Create free account
+      </Link>
+      <Link
+        href="/dashboard"
+        className={cn(className, "hidden signed-in:inline-flex")}
+      >
+        Open dashboard
+      </Link>
+    </>
   );
 }

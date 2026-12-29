@@ -15,7 +15,6 @@ type ThemeToggleProps = {
 export function ThemeToggle({ className, tooltipPortalClassName }: ThemeToggleProps = {}) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
-  const Icon = isDark ? Sun : Moon;
   const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
@@ -35,7 +34,8 @@ export function ThemeToggle({ className, tooltipPortalClassName }: ThemeTogglePr
           />
         }
       >
-        <Icon className="size-4" />
+        <Moon className="size-4 dark:hidden" />
+        <Sun className="hidden size-4 dark:block" />
       </TooltipTrigger>
       <TooltipContent side="bottom" className={tooltipPortalClassName}>
         {label}

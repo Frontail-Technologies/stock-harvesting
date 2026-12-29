@@ -2,10 +2,10 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { clearApiAccessToken, setApiAccessToken } from "@/features/api";
+import { ApiError, clearApiAccessToken, setApiAccessToken } from "@/features/api";
+import { refreshSession } from "../api/auth-api";
+import { SESSION_SNAPSHOT_STORAGE_KEY } from "../constants/session-snapshot";
 import type { AuthStatus, AuthUser } from "../types";
-
-const SESSION_SNAPSHOT_STORAGE_KEY = "stock-harvesting-session-snapshot";
 
 type SessionState = {
   accessToken: string | null;
@@ -74,7 +74,7 @@ export const useSessionStore = create<SessionState>()(
     {
       name: SESSION_SNAPSHOT_STORAGE_KEY,
       partialize: (state) => ({
-        status: state.status === "authenticated" ? "authenticated" : "guest",
+        status: state.status,
         user: state.user,
         verifiedAt: state.verifiedAt,
       }),
@@ -85,10 +85,33 @@ export const useSessionStore = create<SessionState>()(
   ),
 );
 
+function applySessionAttribute(status: AuthStatus) {
+  const root = document.documentElement;
+  if (status === "authenticated") root.setAttribute("data-session", "signed-in");
+  else root.removeAttribute("data-session");
+}
+
+async function followOtherTab() {
+  await useSessionStore.persist.rehydrate();
+  const { status, accessToken, setSession, setGuest } = useSessionStore.getState();
+
+  if (status === "guest" && accessToken) {
+    setGuest();
+    return;
+  }
+  if (status !== "authenticated" || accessToken) return;
+
+  try {
+    setSession(await refreshSession());
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) setGuest();
+  }
+}
+
 if (typeof window !== "undefined") {
+  applySessionAttribute(useSessionStore.getState().status);
+  useSessionStore.subscribe((state) => applySessionAttribute(state.status));
   window.addEventListener("storage", (event) => {
-    if (event.key === SESSION_SNAPSHOT_STORAGE_KEY) {
-      void useSessionStore.persist.rehydrate();
-    }
+    if (event.key === SESSION_SNAPSHOT_STORAGE_KEY) void followOtherTab();
   });
 }
