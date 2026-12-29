@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { DashboardCardData, DashboardItem } from "@/types/dashboard";
 import { cn } from "@/utils/cn";
-import { formatSigned, toneClassForValue } from "../lib/format-signed";
+import { formatSigned, toneClassForValue } from "@/utils/format-signed";
 import { buildHarvestBarLayout, type HarvestBarLayout } from "../lib/harvest-bar-layout";
 
 const BAR_TEXT_CLASS = "block py-1 pr-2 pl-2 text-left wrap-anywhere";

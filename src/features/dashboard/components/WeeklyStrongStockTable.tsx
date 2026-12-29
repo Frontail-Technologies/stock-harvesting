@@ -28,7 +28,7 @@ import {
   exportWeeklyStrongStocksToXlsx,
 } from "../lib/export-weekly-strong-stocks";
 import { formatMediumDate } from "../lib/format-as-of-date";
-import { formatSigned, toneClassForValue } from "../lib/format-signed";
+import { formatSigned, toneClassForValue } from "@/utils/format-signed";
 import { formatWeeksHeld } from "../lib/format-weeks-held";
 import { openChartInNewTab } from "../lib/open-chart-in-new-tab";
 

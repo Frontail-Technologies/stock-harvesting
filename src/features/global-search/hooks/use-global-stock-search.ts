@@ -27,8 +27,6 @@ export function useGlobalStockSearch() {
     [trimmedQuery.length, search.rows]
   );
 
-  const reset = () => setQuery("");
-
   return {
     query,
     setQuery,
@@ -38,6 +36,5 @@ export function useGlobalStockSearch() {
     hasQuery: trimmedQuery.length >= MIN_QUERY_LENGTH,
     isLoading: search.isLoading,
     isError: search.isError,
-    reset,
   };
 }

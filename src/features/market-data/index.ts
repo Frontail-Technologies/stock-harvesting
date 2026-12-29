@@ -36,3 +36,4 @@ export type {
   StockListItem,
   StockListResponse,
 } from "./types";
+export { normalizeStocks } from "./lib/stock-mappers";

@@ -10,10 +10,11 @@ export function useSearchKeyboardNav(
 ) {
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
-  const [previousResults, setPreviousResults] = useState(results);
-  if (previousResults !== results) {
-    setPreviousResults(results);
-    if (highlightedIndex !== 0) setHighlightedIndex(0);
+  const resultsKey = results.map((stock) => `${stock.exchange}:${stock.symbol}`).join("|");
+  const [previousResultsKey, setPreviousResultsKey] = useState(resultsKey);
+  if (previousResultsKey !== resultsKey) {
+    setPreviousResultsKey(resultsKey);
+    setHighlightedIndex(0);
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

@@ -61,7 +61,16 @@ other code imports its components).
 - **Backend**: `/api/market-data/stocks/search` (via `market-data`
   module).
 - **Main hooks/state**: `useSearchModalStore`, `useGlobalStockSearch`,
-  `useStockDestination`.
+  `useSearchSuggestions`, `useRecentStocksStore`, `useStockDestination`.
+- **Before typing**: the last 4 stocks opened from search (per browser,
+  `localStorage`; prices are fetched, never stored) and the biggest day
+  moves among stocks in harvest in the first segment. Signed-out visitors
+  only get recents.
+- **Gold dot and sector** come from that same segment's harvest list, so a
+  stock in harvest only in another segment shows neither. The search API
+  returns no sector, which is why there is no sector filter.
+- **Colours**: the popup carries `.harvest-surface`, so it looks the same
+  over any page without changing the page behind it.
 - **Depends on**: nothing feature-specific; consumed by Charts,
   Watchlists, landing/app navbars.
 

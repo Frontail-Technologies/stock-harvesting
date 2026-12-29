@@ -15,7 +15,7 @@ import {
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/utils/cn";
 import { formatMediumDate } from "../lib/format-as-of-date";
-import { formatSigned, toneClassForValue } from "../lib/format-signed";
+import { formatSigned, toneClassForValue } from "@/utils/format-signed";
 import { openChartInNewTab } from "../lib/open-chart-in-new-tab";
 
 const COLLAPSED_COUNT = 3;
