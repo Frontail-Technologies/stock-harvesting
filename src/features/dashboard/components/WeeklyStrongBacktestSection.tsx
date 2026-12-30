@@ -10,6 +10,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useCollectionWeeklyStrongStocks } from "@/features/market-collections";
+import { useIsDesktopViewport } from "@/features/scanner/hooks/use-is-desktop-viewport";
 import type { ScannerLookbackMultiplier } from "@/features/scanner/types";
 import {
   useWeeklyStrongBacktestStacked,
@@ -109,6 +110,12 @@ export function WeeklyStrongBacktestSection({
       new Set(currentItems.map((item) => `${item.exchange}:${item.symbol}`)),
     [currentItems],
   );
+  const isDesktop = useIsDesktopViewport(768);
+  const chipRows = useMemo(() => {
+    if (isDesktop) return [sectors];
+    const half = Math.ceil(sectors.length / 2);
+    return [sectors.slice(0, half), sectors.slice(half)];
+  }, [isDesktop, sectors]);
   const weekOptions = useMemo(
     () =>
       [...visiblePoints].reverse().map((point) => ({
@@ -312,35 +319,46 @@ export function WeeklyStrongBacktestSection({
               <div
                 role="group"
                 aria-label="Sectors"
-                className="mt-3.5 gap-1.5 max-md:-mx-4 max-md:grid max-md:grid-flow-col max-md:grid-rows-2 max-md:justify-start max-md:justify-items-start max-md:overflow-x-auto max-md:px-4 max-md:pb-1 max-md:[scrollbar-width:none] md:flex md:flex-wrap"
+                className="mt-3.5 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-1 max-md:[scrollbar-width:none]"
               >
-                {sectors.map((sector) => {
-                  const selected = sector === selectedSector;
-                  return (
-                    <button
-                      key={sector}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setSectorChoice(selected ? null : sector)}
-                      className={cn(
-                        "flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-muted pr-2.5 pl-2 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[34px] md:gap-2 md:rounded-[9px] md:pr-3 md:pl-2.5 md:text-sm",
-                        selected && "bg-foreground text-background",
-                      )}
+                <div className="flex flex-wrap gap-1.5 max-md:w-max max-md:flex-col">
+                  {chipRows.map((row, rowIndex) => (
+                    <div
+                      key={rowIndex}
+                      className="contents max-md:flex max-md:gap-1.5"
                     >
-                      <SectorSwatch sector={sector} />
-                      {sector}
-                    </button>
-                  );
-                })}
-                {selectedSector && (
-                  <button
-                    type="button"
-                    onClick={() => setSectorChoice(null)}
-                    className="min-h-8 shrink-0 cursor-pointer px-2.5 text-xs font-semibold whitespace-nowrap hover:underline md:min-h-[34px] md:text-sm"
-                  >
-                    Show all sectors
-                  </button>
-                )}
+                      {row.map((sector) => {
+                        const selected = sector === selectedSector;
+                        return (
+                          <button
+                            key={sector}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() =>
+                              setSectorChoice(selected ? null : sector)
+                            }
+                            className={cn(
+                              "flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-muted pr-2.5 pl-2 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[34px] md:gap-2 md:rounded-[9px] md:pr-3 md:pl-2.5 md:text-sm",
+                              selected && "bg-foreground text-background",
+                            )}
+                          >
+                            <SectorSwatch sector={sector} />
+                            {sector}
+                          </button>
+                        );
+                      })}
+                      {selectedSector && rowIndex === chipRows.length - 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setSectorChoice(null)}
+                          className="min-h-8 shrink-0 cursor-pointer px-2.5 text-xs font-semibold whitespace-nowrap hover:underline md:min-h-[34px] md:text-sm"
+                        >
+                          Show all sectors
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 lg:hidden">
