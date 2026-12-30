@@ -167,16 +167,22 @@ Below `sm` (640px) Charts has its own chrome in
 renders. Both layouts share the same chart, stores, drawing controller and
 storage, so a drawing made on one shows on the other.
 
-- `MobileChartHeader` shows the latest close (never the touched candle's)
-  and the touched candle's date, OHLC and volume.
-- `MobileChartControls` holds quick ranges, candle size and the harvest
-  status, which opens the performance sheet. `MobileChartToolsSheet` holds
-  every other toolbar control.
+- `MobileChartHeader` is three short rows: symbol, name, harvest-status
+  chip (opens the performance sheet) and the Draw/tools buttons; the latest
+  close (never the touched candle's) with its change; and the touched
+  candle's date, OHLC and volume on one scrolling line.
+- `MobileChartControls` is one row: the candle-size segmented control and
+  the quick ranges plus "More". `MobileChartToolsSheet` holds every other
+  toolbar control. The performance sheet's open state lives in
+  `ScannerPage` because both the header chip and the tools sheet open it.
 - Draw mode (`MobileDrawHeader`, `MobileDrawBar`) replaces the bottom
   navigation. Its tabs come from `createToolbarGroups`, so a tool added
   there appears on phones too. Tapping an active tab lists all its tools.
-- Phone colours are the `@media (max-width: 639.98px)` block in
-  `globals.css`; the desktop `.scanner-light`/`.scanner-dark` tokens are
-  untouched.
+- Colours: `.scanner-shell.scanner-light` / `.scanner-dark` in
+  `globals.css` carry the same palette as the rest of the app (the
+  `harvest-ui` block), with white (dark: `#191916`) chart and panels on the
+  page background, at every width. Phones only collapse the gutter colour
+  into the chart colour. `scanner-chart-config.ts` repeats the chart canvas
+  colours for the chart library, so change both together.
 - The current measurement lives in the drawing controller (still not
   persisted) so the phone bar can style and remove it.

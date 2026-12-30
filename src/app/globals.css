@@ -467,57 +467,86 @@ body:has(.harvest-ui),
   --gold-text: #f5c944;
 }
 
+.scanner-shell.scanner-light,
+html:not(.dark) .scanner-portal {
+  --background: #ffffff;
+  --foreground: #14140f;
+  --card: #ffffff;
+  --card-foreground: #14140f;
+  --popover: #ffffff;
+  --popover-foreground: #14140f;
+  --primary: #f2b705;
+  --primary-foreground: #14140f;
+  --secondary: #f0f0ed;
+  --secondary-foreground: #14140f;
+  --muted: #f0f0ed;
+  --muted-foreground: #5e5e57;
+  --accent: #f0f0ed;
+  --accent-foreground: #14140f;
+  --border: #e3e3de;
+  --input: #e3e3de;
+  --surface: #f4f4f2;
+  --surface-muted: #f0f0ed;
+  --success: #08794f;
+  --danger: #c2283b;
+  --gold-tint: #fdf1c9;
+  --gold-text: #7d5900;
+  --scanner-chart-bg: #ffffff;
+  --scanner-chart-text: #5e5e57;
+  --scanner-scale-border: #e3e3de;
+  --scanner-toolbar-bg: rgba(255, 255, 255, 0.96);
+  --scanner-toolbar-border: #e3e3de;
+  --scanner-toolbar-muted: #5e5e57;
+  --scanner-toolbar-strong: #14140f;
+  --scanner-flyout-bg: #ffffff;
+  --scanner-flyout-hover: #f0f0ed;
+  --scanner-editor-bg: #ffffff;
+  --scanner-editor-input: #f0f0ed;
+  --scanner-handle-fill: #ffffff;
+  --scanner-shell-bg: #f4f4f2;
+}
+
+.scanner-shell.scanner-dark,
+.dark .scanner-portal {
+  --background: #191916;
+  --foreground: #f3f2ec;
+  --card: #191916;
+  --card-foreground: #f3f2ec;
+  --popover: #191916;
+  --popover-foreground: #f3f2ec;
+  --secondary: #25251f;
+  --secondary-foreground: #f3f2ec;
+  --muted: #25251f;
+  --muted-foreground: #a9a89d;
+  --accent: #25251f;
+  --accent-foreground: #f3f2ec;
+  --border: #34342d;
+  --input: #34342d;
+  --surface: #0f0f0d;
+  --surface-muted: #25251f;
+  --success: #3ecf94;
+  --danger: #ff7f8a;
+  --gold-tint: #3b300c;
+  --gold-text: #f5c944;
+  --primary: #f2b705;
+  --scanner-chart-bg: #191916;
+  --scanner-chart-text: #a9a89d;
+  --scanner-scale-border: #34342d;
+  --scanner-toolbar-bg: rgba(25, 25, 22, 0.96);
+  --scanner-toolbar-border: #34342d;
+  --scanner-toolbar-muted: #a9a89d;
+  --scanner-toolbar-strong: #f3f2ec;
+  --scanner-flyout-bg: #191916;
+  --scanner-flyout-hover: #25251f;
+  --scanner-editor-bg: #191916;
+  --scanner-editor-input: #25251f;
+  --scanner-handle-fill: #191916;
+  --scanner-shell-bg: #0f0f0d;
+}
+
 @media (max-width: 639.98px) {
   .scanner-shell.scanner-light,
-  html:not(.dark) .scanner-portal {
-    --background: #f4f4f2;
-    --foreground: #14140f;
-    --card: #ffffff;
-    --card-foreground: #14140f;
-    --popover: #ffffff;
-    --popover-foreground: #14140f;
-    --primary: #f2b705;
-    --primary-foreground: #14140f;
-    --secondary: #f0f0ed;
-    --secondary-foreground: #14140f;
-    --muted: #f0f0ed;
-    --muted-foreground: #5e5e57;
-    --accent: #f0f0ed;
-    --accent-foreground: #14140f;
-    --border: #e3e3de;
-    --input: #e3e3de;
-    --surface: #f4f4f2;
-    --surface-muted: #f0f0ed;
-    --success: #08794f;
-    --danger: #c2283b;
-    --gold-tint: #fdf1c9;
-    --gold-text: #7d5900;
-    --scanner-shell-bg: var(--scanner-chart-bg);
-  }
-
-  .scanner-shell.scanner-dark,
-  .dark .scanner-portal {
-    --background: #0f0f0d;
-    --foreground: #f3f2ec;
-    --card: #191916;
-    --card-foreground: #f3f2ec;
-    --popover: #191916;
-    --popover-foreground: #f3f2ec;
-    --secondary: #25251f;
-    --secondary-foreground: #f3f2ec;
-    --muted: #25251f;
-    --muted-foreground: #a9a89d;
-    --accent: #25251f;
-    --accent-foreground: #f3f2ec;
-    --border: #34342d;
-    --input: #34342d;
-    --surface: #0f0f0d;
-    --surface-muted: #25251f;
-    --success: #3ecf94;
-    --danger: #ff7f8a;
-    --gold-tint: #3b300c;
-    --gold-text: #f5c944;
-    --primary: #f2b705;
+  .scanner-shell.scanner-dark {
     --scanner-shell-bg: var(--scanner-chart-bg);
   }
 }
@@ -834,7 +863,10 @@ html.lenis body {
 }
 .dark .landing-feature-stage {
   background-color: #181c15;
-  background-image: radial-gradient(rgb(236 238 230 / 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgb(236 238 230 / 0.09) 1px,
+    transparent 1px
+  );
   box-shadow: inset 0 0 0 1px rgb(236 238 230 / 0.06);
 }
 @media (max-width: 639px) {
@@ -1445,7 +1477,6 @@ html.lenis body {
 .dark .landing-footer {
   background-color: #151812;
 }
-
 
 .landing-footer-main {
   position: relative;

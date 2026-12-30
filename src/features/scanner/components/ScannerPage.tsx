@@ -10,7 +10,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import type { Stock } from "@/types/market";
 import { useSessionStore } from "@/features/auth";
 import { useCurrentDayCandle } from "@/features/market-data";
-import { useMarketStream, type MarketStreamEvent } from "@/features/market-stream";
+import {
+  useMarketStream,
+  type MarketStreamEvent,
+} from "@/features/market-stream";
 import { useSearchModalStore } from "@/features/global-search/stores/search-modal-store";
 import { useTheme } from "@/features/theme";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -63,7 +66,7 @@ const SCANNER_ANALYSIS_TIMEFRAME: Timeframe = "1W";
 const SCANNER_GUTTER = "gap-0.5 sm:gap-[3px] lg:gap-1";
 const SCANNER_GUTTER_B = "mb-0.5 sm:mb-[3px] lg:mb-1";
 const SCANNER_LOOKBACK_VALUES = new Set<string>(
-  SCANNER_LOOKBACK_OPTIONS.map((option) => option.value)
+  SCANNER_LOOKBACK_OPTIONS.map((option) => option.value),
 );
 
 function buildEmptyStock(exchange: string): Stock {
@@ -81,9 +84,11 @@ function buildEmptyStock(exchange: string): Stock {
 function isSameMarketStock(
   stock: Stock | null,
   symbol: string,
-  exchange: string
+  exchange: string,
 ): stock is Stock {
-  return Boolean(stock && stock.symbol === symbol && stock.exchange === exchange);
+  return Boolean(
+    stock && stock.symbol === symbol && stock.exchange === exchange,
+  );
 }
 
 function setStockParams({
@@ -114,24 +119,30 @@ export function ScannerPage() {
   const authStatus = useSessionStore((state) => state.status);
   const signedIn = authStatus === "authenticated";
   const launchSearchHandledRef = useRef(false);
-  
-  
-  
-  
-  
-  
-  
+
   const selectedSymbol = useScannerUiStore((state) => state.selectedSymbol);
   const selectedExchange = useScannerUiStore((state) => state.selectedExchange);
-  const selectedStockSnapshot = useScannerUiStore((state) => state.selectedStock);
-  const setSelectedSymbol = useScannerUiStore((state) => state.setSelectedSymbol);
-  const setSelectedExchange = useScannerUiStore((state) => state.setSelectedExchange);
+  const selectedStockSnapshot = useScannerUiStore(
+    (state) => state.selectedStock,
+  );
+  const setSelectedSymbol = useScannerUiStore(
+    (state) => state.setSelectedSymbol,
+  );
+  const setSelectedExchange = useScannerUiStore(
+    (state) => state.setSelectedExchange,
+  );
   const setSelectedStock = useScannerUiStore((state) => state.setSelectedStock);
-  const clearSelectedStock = useScannerUiStore((state) => state.clearSelectedStock);
+  const clearSelectedStock = useScannerUiStore(
+    (state) => state.clearSelectedStock,
+  );
   const chartType = useScannerUiStore((state) => state.chartType);
   const setChartType = useScannerUiStore((state) => state.setChartType);
-  const lookbackMultiplier = useScannerUiStore((state) => state.lookbackMultiplier);
-  const setLookbackMultiplier = useScannerUiStore((state) => state.setLookbackMultiplier);
+  const lookbackMultiplier = useScannerUiStore(
+    (state) => state.lookbackMultiplier,
+  );
+  const setLookbackMultiplier = useScannerUiStore(
+    (state) => state.setLookbackMultiplier,
+  );
   const rangeFilter = useScannerUiStore((state) => state.rangeFilter);
   const setRangeFilter = useScannerUiStore((state) => state.setRangeFilter);
   const timeframe = useScannerUiStore((state) => state.timeframe);
@@ -140,33 +151,49 @@ export function ScannerPage() {
   const autoScale = useScannerUiStore((state) => state.autoScale);
   const percentageScale = useScannerUiStore((state) => state.percentageScale);
   const toggleAutoScale = useScannerUiStore((state) => state.toggleAutoScale);
-  const togglePercentageScale = useScannerUiStore((state) => state.togglePercentageScale);
+  const togglePercentageScale = useScannerUiStore(
+    (state) => state.togglePercentageScale,
+  );
 
   useEffect(() => {
-    if (searchParams.get("search") !== "1" || launchSearchHandledRef.current) return;
+    if (searchParams.get("search") !== "1" || launchSearchHandledRef.current)
+      return;
     launchSearchHandledRef.current = true;
     openSearchModal();
 
     const params = new URLSearchParams(searchParams.toString());
     params.delete("search");
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
   }, [openSearchModal, pathname, router, searchParams]);
-  const showBacktestStats = useScannerUiStore((state) => state.showBacktestStats);
-  const scannerHighlightsVisible = useScannerUiStore((state) => state.scannerHighlightsVisible);
-  const toggleBacktestStats = useScannerUiStore((state) => state.toggleBacktestStats);
-  const toggleScannerHighlights = useScannerUiStore((state) => state.toggleScannerHighlights);
-  const setActiveWatchlistId = useScannerUiStore((state) => state.setActiveWatchlistId);
-  const setWatchlistPanelOpen = useScannerUiStore((state) => state.setWatchlistPanelOpen);
+  const showBacktestStats = useScannerUiStore(
+    (state) => state.showBacktestStats,
+  );
+  const scannerHighlightsVisible = useScannerUiStore(
+    (state) => state.scannerHighlightsVisible,
+  );
+  const toggleBacktestStats = useScannerUiStore(
+    (state) => state.toggleBacktestStats,
+  );
+  const toggleScannerHighlights = useScannerUiStore(
+    (state) => state.toggleScannerHighlights,
+  );
+  const setActiveWatchlistId = useScannerUiStore(
+    (state) => state.setActiveWatchlistId,
+  );
+  const setWatchlistPanelOpen = useScannerUiStore(
+    (state) => state.setWatchlistPanelOpen,
+  );
   const setPanelMode = useScannerUiStore((state) => state.setPanelMode);
-  const setActiveSegmentCode = useScannerUiStore((state) => state.setActiveSegmentCode);
+  const setActiveSegmentCode = useScannerUiStore(
+    (state) => state.setActiveSegmentCode,
+  );
 
-  
-  
-  
-  
   const symbolParam = searchParams.get("symbol")?.trim().toUpperCase() ?? "";
-  const exchangeParam = searchParams.get("exchange")?.trim().toUpperCase() ?? "";
+  const exchangeParam =
+    searchParams.get("exchange")?.trim().toUpperCase() ?? "";
   const lookbackParam = searchParams.get("lookback")?.trim();
   const hasStockInUrl = Boolean(symbolParam) && Boolean(exchangeParam);
 
@@ -175,10 +202,7 @@ export function ScannerPage() {
     if (isSameMarketStock(selectedStockSnapshot, symbolParam, exchangeParam)) {
       return selectedStockSnapshot;
     }
-    
-    
-    
-    
+
     return { ...buildEmptyStock(exchangeParam), symbol: symbolParam };
   }, [hasStockInUrl, symbolParam, exchangeParam, selectedStockSnapshot]);
   const symbolSyncOriginRef = useRef<"url" | "user" | null>(null);
@@ -188,12 +212,6 @@ export function ScannerPage() {
     setSelectedStock(stock);
   };
 
-  
-  
-  
-  
-  
-  
   // Explicit Watchlist-origin navigation (?panel=watchlist, optionally with
   // &watchlist=<id>, built by buildWatchlistChartsHref) opens the watchlist
   // sidebar deterministically - never inferred from referrer/history, and
@@ -250,13 +268,6 @@ export function ScannerPage() {
     setLookbackMultiplier(lookbackParam as ScannerLookbackMultiplier);
   }, [lookbackParam, setLookbackMultiplier]);
 
-  
-  
-  
-  
-  
-  
-  
   useEffect(() => {
     if (symbolSyncOriginRef.current === "user") return;
 
@@ -267,7 +278,8 @@ export function ScannerPage() {
       return;
     }
 
-    if (symbolParam === selectedSymbol && exchangeParam === selectedExchange) return;
+    if (symbolParam === selectedSymbol && exchangeParam === selectedExchange)
+      return;
 
     symbolSyncOriginRef.current = "url";
     setSelectedSymbol(symbolParam);
@@ -283,13 +295,6 @@ export function ScannerPage() {
     clearSelectedStock,
   ]);
 
-  
-  
-  
-  
-  
-  
-  
   useEffect(() => {
     if (symbolSyncOriginRef.current === "url") {
       symbolSyncOriginRef.current = null;
@@ -311,72 +316,76 @@ export function ScannerPage() {
       symbol: selectedSymbol,
       exchange: selectedExchange,
     });
-  }, [pathname, router, searchParams, selectedExchange, selectedSymbol, symbolParam, exchangeParam]);
+  }, [
+    pathname,
+    router,
+    searchParams,
+    selectedExchange,
+    selectedSymbol,
+    symbolParam,
+    exchangeParam,
+  ]);
 
   return (
-      <div
-        className={cn(
-          getScannerThemeClass(theme),
-          "flex h-dvh w-screen flex-col overflow-hidden bg-(--scanner-shell-bg) text-foreground",
-          SCANNER_GUTTER
-        )}
-      >
-        <AdsenseScript placementKeys={["scanner_bottom"]} />
-        <TopToolbar
-          stock={selectedStock ?? buildEmptyStock(selectedExchange)}
-          chartType={chartType}
-          timeframe={timeframe}
-          lookbackMultiplier={lookbackMultiplier}
-          signedIn={signedIn}
-          onChartTypeChange={setChartType}
-          onTimeframeChange={setTimeframe}
-          onLookbackMultiplierChange={setLookbackMultiplier}
-        />
-        {authStatus === "guest" && <ScannerGuestPrompt />}
+    <div
+      className={cn(
+        getScannerThemeClass(theme),
+        "flex h-dvh w-screen flex-col overflow-hidden bg-(--scanner-shell-bg) text-foreground",
+        SCANNER_GUTTER,
+      )}
+    >
+      <AdsenseScript placementKeys={["scanner_bottom"]} />
+      <TopToolbar
+        stock={selectedStock ?? buildEmptyStock(selectedExchange)}
+        chartType={chartType}
+        timeframe={timeframe}
+        lookbackMultiplier={lookbackMultiplier}
+        signedIn={signedIn}
+        onChartTypeChange={setChartType}
+        onTimeframeChange={setTimeframe}
+        onLookbackMultiplierChange={setLookbackMultiplier}
+      />
+      {authStatus === "guest" && <ScannerGuestPrompt />}
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden">
-          {selectedStock ? (
-            <ScannerDrawingWorkspace
-              key={`${selectedStock.exchange}:${selectedStock.symbol}:${timeframe}`}
-              stock={selectedStock}
-              chartType={chartType}
-              lookbackMultiplier={lookbackMultiplier}
-              rangeFilter={rangeFilter}
-              theme={theme}
-              timeframe={timeframe}
-              captureRequest={captureRequest}
-              autoScale={autoScale}
-              percentageScale={percentageScale}
-              showBacktestStats={showBacktestStats}
-              scannerHighlightsVisible={scannerHighlightsVisible}
-              onChartTypeChange={setChartType}
-              onTimeframeChange={setTimeframe}
-              onLookbackMultiplierChange={setLookbackMultiplier}
-              onRangeFilterChange={setRangeFilter}
-              onToggleAutoScale={toggleAutoScale}
-              onTogglePercentageScale={togglePercentageScale}
-              onToggleBacktestStats={toggleBacktestStats}
-              onToggleScannerHighlights={toggleScannerHighlights}
-            />
-          ) : (
-            <ScannerEmptyState onOpenSearch={() => openSearchModal()} />
-          )}
-          
-          {signedIn && (
-            <ScannerWatchlistSidebar
-              selectedSymbol={selectedStock?.symbol ?? ""}
-              selectedExchange={selectedStock?.exchange ?? ""}
-              onSelectStock={handleSelectStock}
-            />
-          )}
-        </div>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden">
+        {selectedStock ? (
+          <ScannerDrawingWorkspace
+            key={`${selectedStock.exchange}:${selectedStock.symbol}:${timeframe}`}
+            stock={selectedStock}
+            chartType={chartType}
+            lookbackMultiplier={lookbackMultiplier}
+            rangeFilter={rangeFilter}
+            theme={theme}
+            timeframe={timeframe}
+            captureRequest={captureRequest}
+            autoScale={autoScale}
+            percentageScale={percentageScale}
+            showBacktestStats={showBacktestStats}
+            scannerHighlightsVisible={scannerHighlightsVisible}
+            onChartTypeChange={setChartType}
+            onTimeframeChange={setTimeframe}
+            onLookbackMultiplierChange={setLookbackMultiplier}
+            onRangeFilterChange={setRangeFilter}
+            onToggleAutoScale={toggleAutoScale}
+            onTogglePercentageScale={togglePercentageScale}
+            onToggleBacktestStats={toggleBacktestStats}
+            onToggleScannerHighlights={toggleScannerHighlights}
+          />
+        ) : (
+          <ScannerEmptyState onOpenSearch={() => openSearchModal()} />
+        )}
+
+        {signedIn && (
+          <ScannerWatchlistSidebar
+            selectedSymbol={selectedStock?.symbol ?? ""}
+            selectedExchange={selectedStock?.exchange ?? ""}
+            onSelectStock={handleSelectStock}
+          />
+        )}
       </div>
+    </div>
   );
 }
-
-
-
-
 
 function ScannerEmptyState({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
@@ -395,7 +404,11 @@ function ScannerEmptyState({ onOpenSearch }: { onOpenSearch: () => void }) {
           }}
         />
       </div>
-      <AdPlacement placementKey="scanner_bottom" variant="scanner" className="shrink-0" />
+      <AdPlacement
+        placementKey="scanner_bottom"
+        variant="scanner"
+        className="shrink-0"
+      />
       <MobileNavigationSlot />
     </div>
   );
@@ -457,6 +470,7 @@ function ScannerDrawingWorkspace({
   const isDesktop = useIsDesktopViewport();
   const [activeCandleTime, setActiveCandleTime] = useState<string | null>(null);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isPerformanceOpen, setIsPerformanceOpen] = useState(false);
   const [isDrawMode, setIsDrawMode] = useState(false);
   const openDrawMode = () => {
     drawing.setActiveTool("trendline");
@@ -470,7 +484,9 @@ function ScannerDrawingWorkspace({
     setIsDrawMode(false);
   };
   const chartFocusMode = useScannerUiStore((state) => state.chartFocusMode);
-  const setChartFocusMode = useScannerUiStore((state) => state.setChartFocusMode);
+  const setChartFocusMode = useScannerUiStore(
+    (state) => state.setChartFocusMode,
+  );
 
   useEffect(() => {
     if (!chartFocusMode) return;
@@ -481,23 +497,34 @@ function ScannerDrawingWorkspace({
     return () => window.removeEventListener("keydown", exitOnEscape);
   }, [chartFocusMode, setChartFocusMode]);
   const authStatus = useSessionStore((state) => state.status);
-  const historyRangeQuery = useScannerHistoryRange(stock.symbol, "1D", stock.exchange);
+  const historyRangeQuery = useScannerHistoryRange(
+    stock.symbol,
+    "1D",
+    stock.exchange,
+  );
   const historyMetadataRange = useMemo<AvailableHistoryRange | null>(() => {
     const range = historyRangeQuery.data;
     if (!range?.from || !range.to) return null;
     return { from: range.from, to: range.to };
   }, [historyRangeQuery.data]);
-  const candleQuery = useProgressiveScannerCandles(stock.symbol, timeframe, stock.exchange);
+  const candleQuery = useProgressiveScannerCandles(
+    stock.symbol,
+    timeframe,
+    stock.exchange,
+  );
   const candles = useMemo(
     () =>
-      candleQuery.data && candleQuery.data.length > 0
-        ? candleQuery.data
-        : [],
-    [candleQuery.data]
+      candleQuery.data && candleQuery.data.length > 0 ? candleQuery.data : [],
+    [candleQuery.data],
   );
   const currentDayCandleQuery = useCurrentDayCandle(
     { symbol: stock.symbol, exchange: stock.exchange },
-    { enabled: Boolean(stock.symbol) && stock.exchange === "BSE" && (timeframe === "1D" || timeframe === "1W" || timeframe === "1M") }
+    {
+      enabled:
+        Boolean(stock.symbol) &&
+        stock.exchange === "BSE" &&
+        (timeframe === "1D" || timeframe === "1W" || timeframe === "1M"),
+    },
   );
   // Chart display only. Scan verdicts (which weeks matched and per-symbol
   // pass/fail) come from the separate completed-week scanner endpoint;
@@ -515,7 +542,7 @@ function ScannerDrawingWorkspace({
       candles,
       currentDayCandleQuery.candle,
       timeframe,
-      candleQuery.dataThrough
+      candleQuery.dataThrough,
     );
   }, [
     candles,
@@ -538,7 +565,7 @@ function ScannerDrawingWorkspace({
       isHistoricalRangeFilterAvailable(rangeFilter, availableHistoryRange)
         ? rangeFilter
         : "ALL",
-    [availableHistoryRange, rangeFilter]
+    [availableHistoryRange, rangeFilter],
   );
 
   useEffect(() => {
@@ -546,7 +573,12 @@ function ScannerDrawingWorkspace({
     if (effectiveRangeFilter === rangeFilter) return;
 
     onRangeFilterChange(effectiveRangeFilter);
-  }, [availableHistoryRange, effectiveRangeFilter, onRangeFilterChange, rangeFilter]);
+  }, [
+    availableHistoryRange,
+    effectiveRangeFilter,
+    onRangeFilterChange,
+    rangeFilter,
+  ]);
   // Fires as soon as symbol/exchange are known, in parallel with the candle
   // fetch(es) above - not gated on candleQuery/analysisCandleQuery finishing.
   // The backend computes scan results straight from whatever's already in
@@ -561,27 +593,34 @@ function ScannerDrawingWorkspace({
     SCANNER_ANALYSIS_TIMEFRAME,
     true,
     stock.exchange,
-    lookbackMultiplier
+    lookbackMultiplier,
   );
   const backtestQuery = useScannerBacktest(
     stock.symbol,
     true,
     stock.exchange,
-    lookbackMultiplier
+    lookbackMultiplier,
   );
   const signedIn = authStatus === "authenticated";
   const visibleBacktestStats = backtestQuery.stats;
   const scannerAnalysisReady =
-    authStatus === "guest" || (!scannerResultsQuery.isPending && !backtestQuery.isPending);
-  const workspaceDrawingsQuery = useScannerWorkspaceDrawings(stock.symbol, timeframe);
-  const { mutate: saveDrawings } = useSaveScannerDrawings(stock.symbol, timeframe);
+    authStatus === "guest" ||
+    (!scannerResultsQuery.isPending && !backtestQuery.isPending);
+  const workspaceDrawingsQuery = useScannerWorkspaceDrawings(
+    stock.symbol,
+    timeframe,
+  );
+  const { mutate: saveDrawings } = useSaveScannerDrawings(
+    stock.symbol,
+    timeframe,
+  );
   const { replaceDrawings } = drawing;
   const debouncedDrawings = useDebouncedValue(drawing.drawings, 900);
   const hydratedWorkspaceRef = useRef(false);
   const lastSavedDrawingsRef = useRef("");
   const streamSymbols = useMemo(
     () => [{ exchange: stock.exchange, symbol: stock.symbol }],
-    [stock.exchange, stock.symbol]
+    [stock.exchange, stock.symbol],
   );
 
   useMarketStream({
@@ -593,28 +632,45 @@ function ScannerDrawingWorkspace({
       (candleQuery.data?.length ?? 0) > 0,
     onEvent: (event: MarketStreamEvent) => {
       if (event.type === "market.symbol.refreshed") {
-        if (event.data.exchange !== stock.exchange || event.data.symbol !== stock.symbol) return;
+        if (
+          event.data.exchange !== stock.exchange ||
+          event.data.symbol !== stock.symbol
+        )
+          return;
         void queryClient.invalidateQueries({
           predicate: (query) => {
             const [namespace, resource, input] = query.queryKey;
-            if (namespace !== "market-data" || resource !== "candles") return false;
-            const candleInput = input as { symbol?: string; exchange?: string } | undefined;
-            return candleInput?.symbol === stock.symbol && candleInput?.exchange === stock.exchange;
+            if (namespace !== "market-data" || resource !== "candles")
+              return false;
+            const candleInput = input as
+              { symbol?: string; exchange?: string } | undefined;
+            return (
+              candleInput?.symbol === stock.symbol &&
+              candleInput?.exchange === stock.exchange
+            );
           },
         });
         void queryClient.invalidateQueries({
           predicate: (query) => {
             const [namespace, resource, input] = query.queryKey;
             if (namespace !== "scanner" || resource !== "results") return false;
-            const scannerInput = input as { symbol?: string; exchange?: string } | undefined;
-            return scannerInput?.symbol === stock.symbol && scannerInput?.exchange === stock.exchange;
+            const scannerInput = input as
+              { symbol?: string; exchange?: string } | undefined;
+            return (
+              scannerInput?.symbol === stock.symbol &&
+              scannerInput?.exchange === stock.exchange
+            );
           },
         });
         return;
       }
 
       if (event.type !== "market.candle.update") return;
-      if (event.data.exchange !== stock.exchange || event.data.symbol !== stock.symbol) return;
+      if (
+        event.data.exchange !== stock.exchange ||
+        event.data.symbol !== stock.symbol
+      )
+        return;
       if (event.data.timeframe === "1D") {
         queryClient.setQueryData(
           queryKeys.marketData.currentDayCandle({
@@ -632,7 +688,7 @@ function ScannerDrawingWorkspace({
               lastUpdatedAt: event.data.lastUpdatedAt ?? event.data.time,
               provisional: true,
             },
-          }
+          },
         );
       }
       if (event.data.timeframe !== timeframe) return;
@@ -655,9 +711,13 @@ function ScannerDrawingWorkspace({
             volume: event.data.volume ?? 0,
           };
 
-          const existingIndex = current.findIndex((candle) => candle.time === nextCandle.time);
+          const existingIndex = current.findIndex(
+            (candle) => candle.time === nextCandle.time,
+          );
           if (existingIndex === -1) {
-            return [...current, nextCandle].sort((a, b) => a.time.localeCompare(b.time));
+            return [...current, nextCandle].sort((a, b) =>
+              a.time.localeCompare(b.time),
+            );
           }
 
           return current.map((candle, index) =>
@@ -669,27 +729,24 @@ function ScannerDrawingWorkspace({
                   close: nextCandle.close,
                   volume: Math.max(candle.volume, nextCandle.volume),
                 }
-              : candle
+              : candle,
           );
-        }
+        },
       );
     },
   });
 
-  const weeklyScanBands = useMemo(
-    () => {
-      const backendBandsWithHighlights = scannerResultsQuery.scanBands.filter(
-        (band) => (band.highlightTimes?.length ?? 0) > 0
-      );
+  const weeklyScanBands = useMemo(() => {
+    const backendBandsWithHighlights = scannerResultsQuery.scanBands.filter(
+      (band) => (band.highlightTimes?.length ?? 0) > 0,
+    );
 
-      if (backendBandsWithHighlights.length > 0) {
-        return backendBandsWithHighlights;
-      }
+    if (backendBandsWithHighlights.length > 0) {
+      return backendBandsWithHighlights;
+    }
 
-      return scannerResultsQuery.isError ? mockScanBands : [];
-    },
-    [scannerResultsQuery.isError, scannerResultsQuery.scanBands]
-  );
+    return scannerResultsQuery.isError ? mockScanBands : [];
+  }, [scannerResultsQuery.isError, scannerResultsQuery.scanBands]);
 
   // Scan bands can reach back as far as the selected lookback multiplier
   // (1x/3x/5x = 50/150/250 weeks), but progressive loading only fetches
@@ -714,9 +771,16 @@ function ScannerDrawingWorkspace({
     if (!oldestRequiredBandTime) return;
     if (!hasNextPage || isFetchingNextPage) return;
     const earliestLoadedTime = candles[0]?.time;
-    if (earliestLoadedTime && earliestLoadedTime <= oldestRequiredBandTime) return;
+    if (earliestLoadedTime && earliestLoadedTime <= oldestRequiredBandTime)
+      return;
     void fetchNextPage();
-  }, [oldestRequiredBandTime, candles, hasNextPage, isFetchingNextPage, fetchNextPage]);
+  }, [
+    oldestRequiredBandTime,
+    candles,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+  ]);
 
   // displayCandles, not candles - mapScanBandsToDisplayTimeframe only ever
   // reads .time from this array (which real calendar days already exist on
@@ -727,17 +791,29 @@ function ScannerDrawingWorkspace({
   // candle - stopping the highlight one day short of the chart's actual
   // latest (delayed) candle whenever today hasn't synced to the DB yet.
   const baseScanBands = useMemo(
-    () => mapScanBandsToDisplayTimeframe(weeklyScanBands, displayCandles, timeframe),
-    [displayCandles, timeframe, weeklyScanBands]
+    () =>
+      mapScanBandsToDisplayTimeframe(
+        weeklyScanBands,
+        displayCandles,
+        timeframe,
+      ),
+    [displayCandles, timeframe, weeklyScanBands],
   );
+  const inHarvest =
+    scannerAnalysisReady && !scannerResultsQuery.isError
+      ? baseScanBands.some((band) => band.latestMatched === true)
+      : null;
 
   useEffect(() => {
-    if (!workspaceDrawingsQuery.isSuccess || hydratedWorkspaceRef.current) return;
+    if (!workspaceDrawingsQuery.isSuccess || hydratedWorkspaceRef.current)
+      return;
 
     hydratedWorkspaceRef.current = true;
     if (workspaceDrawingsQuery.drawings.length > 0) {
       replaceDrawings(workspaceDrawingsQuery.drawings);
-      lastSavedDrawingsRef.current = JSON.stringify(workspaceDrawingsQuery.drawings);
+      lastSavedDrawingsRef.current = JSON.stringify(
+        workspaceDrawingsQuery.drawings,
+      );
     }
   }, [
     replaceDrawings,
@@ -747,7 +823,8 @@ function ScannerDrawingWorkspace({
 
   useEffect(() => {
     if (authStatus !== "authenticated") return;
-    if (!workspaceDrawingsQuery.isSuccess && !workspaceDrawingsQuery.isError) return;
+    if (!workspaceDrawingsQuery.isSuccess && !workspaceDrawingsQuery.isError)
+      return;
 
     const serialized = JSON.stringify(debouncedDrawings);
     if (serialized === lastSavedDrawingsRef.current) return;
@@ -763,34 +840,43 @@ function ScannerDrawingWorkspace({
   ]);
 
   return (
-    
-    
-    
-    
-    
-    <div className={cn("relative flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden", SCANNER_GUTTER)}>
+    <div
+      className={cn(
+        "relative flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden",
+        SCANNER_GUTTER,
+      )}
+    >
       <ChartToolsBar drawing={drawing} />
 
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <div className="shrink-0 sm:hidden">
           {isDrawMode ? (
-            <MobileDrawHeader drawing={drawing} symbol={stock.symbol} onDone={closeDrawMode} />
+            <MobileDrawHeader
+              drawing={drawing}
+              symbol={stock.symbol}
+              onDone={closeDrawMode}
+            />
           ) : (
             <MobileChartHeader
               stock={stock}
               candles={displayCandles}
               timeframe={timeframe}
               activeCandleTime={activeCandleTime}
+              inHarvest={inHarvest}
+              showHarvest={signedIn}
               onDraw={openDrawMode}
               onOpenTools={() => setIsToolsOpen(true)}
+              onOpenPerformance={() => setIsPerformanceOpen(true)}
             />
           )}
         </div>
-        <div className={cn(
-          "relative min-h-0 min-w-0 flex-1 overflow-hidden",
-          SCANNER_GUTTER_B,
-          chartFocusMode && "fixed inset-0 z-100 bg-(--scanner-shell-bg)"
-        )}>
+        <div
+          className={cn(
+            "relative min-h-0 min-w-0 flex-1 overflow-hidden",
+            SCANNER_GUTTER_B,
+            chartFocusMode && "fixed inset-0 z-100 bg-(--scanner-shell-bg)",
+          )}
+        >
           {chartFocusMode && (
             <button
               type="button"
@@ -828,7 +914,9 @@ function ScannerDrawingWorkspace({
                 void candleQuery.fetchNextPage();
               }
             }}
-            onActiveCandleTimeChange={isDesktop ? undefined : setActiveCandleTime}
+            onActiveCandleTimeChange={
+              isDesktop ? undefined : setActiveCandleTime
+            }
           />
         </div>
         <RangeFilterTabs
@@ -872,18 +960,20 @@ function ScannerDrawingWorkspace({
               onToggleHighlights={onToggleScannerHighlights}
               crosshairActive={drawing.crosshairActive}
               onToggleCrosshair={drawing.toggleCrosshair}
-              inHarvest={
-                scannerAnalysisReady && !scannerResultsQuery.isError
-                  ? baseScanBands.some((band) => band.latestMatched === true)
-                  : null
-              }
+              inHarvest={inHarvest}
               backtestStats={visibleBacktestStats}
               toolsOpen={isToolsOpen}
               onToolsOpenChange={setIsToolsOpen}
+              performanceOpen={isPerformanceOpen}
+              onPerformanceOpenChange={setIsPerformanceOpen}
             />
           )}
         </div>
-        <AdPlacement placementKey="scanner_bottom" variant="scanner" className="shrink-0" />
+        <AdPlacement
+          placementKey="scanner_bottom"
+          variant="scanner"
+          className="shrink-0"
+        />
         {!isDrawMode && <MobileNavigationSlot />}
       </div>
     </div>

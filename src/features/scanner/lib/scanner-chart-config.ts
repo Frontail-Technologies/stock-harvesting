@@ -1,4 +1,9 @@
-import { ColorType, CrosshairMode, LineStyle, LineType } from "lightweight-charts";
+import {
+  ColorType,
+  CrosshairMode,
+  LineStyle,
+  LineType,
+} from "lightweight-charts";
 import type { ScannerChartType, ScannerTheme } from "../types";
 
 export type ScannerPriceFormatter = (price: number) => string;
@@ -31,10 +36,10 @@ export const SCANNER_CHART_THEMES: Record<
   }
 > = {
   dark: {
-    panelBackground: "#0B0E11",
-    text: "#94A3B8",
-    scaleBorder: "rgba(255,255,255,0.08)",
-    crosshair: "rgba(226,232,240,0.5)",
+    panelBackground: "#191916",
+    text: "#A9A89D",
+    scaleBorder: "#34342D",
+    crosshair: "rgba(243,242,236,0.5)",
     volumeGreen: "rgba(34,197,94,0.3)",
     volumeRed: "rgba(239,68,68,0.26)",
     gridLine: "rgba(255,255,255,0.028)",
@@ -45,11 +50,10 @@ export const SCANNER_CHART_THEMES: Record<
     highlightEdgeSelected: "rgba(250,204,21,0.18)",
   },
   light: {
-
-    panelBackground: "#FAFAF8",
-    text: "#73736E",
-    scaleBorder: "#DDDCD7",
-    crosshair: "rgba(24,25,24,0.55)",
+    panelBackground: "#FFFFFF",
+    text: "#5E5E57",
+    scaleBorder: "#E3E3DE",
+    crosshair: "rgba(20,20,15,0.55)",
     volumeGreen: "rgba(22,163,74,0.24)",
     volumeRed: "rgba(220,38,38,0.2)",
     gridLine: "rgba(24,25,24,0.065)",
@@ -61,7 +65,6 @@ export const SCANNER_CHART_THEMES: Record<
 };
 
 export const SCANNER_CHART_LAYOUT = {
-
   futureWhitespaceBars: 12,
   visibleBarsTarget: 185,
   barSpacing: 8,
@@ -80,12 +83,11 @@ export function getScannerChartTheme(theme: ScannerTheme) {
 
 export function scannerCrosshairOptions(
   visible: boolean,
-  theme: ScannerTheme = "dark"
+  theme: ScannerTheme = "dark",
 ) {
   return {
     mode: CrosshairMode.Normal,
     vertLine: {
-
       visible: false,
       labelVisible: visible,
       color: getScannerChartTheme(theme).crosshair,
@@ -114,8 +116,16 @@ export function createScannerChartOptions(theme: ScannerTheme = "dark") {
       textColor: colors.text,
     },
     grid: {
-      vertLines: { visible: true, color: colors.gridLine, style: LineStyle.Solid },
-      horzLines: { visible: true, color: colors.gridLine, style: LineStyle.Solid },
+      vertLines: {
+        visible: true,
+        color: colors.gridLine,
+        style: LineStyle.Solid,
+      },
+      horzLines: {
+        visible: true,
+        color: colors.gridLine,
+        style: LineStyle.Solid,
+      },
     },
     rightPriceScale: { borderColor: colors.scaleBorder },
     timeScale: { borderColor: colors.scaleBorder },
@@ -150,7 +160,7 @@ function createScannerPriceFormat(priceFormatter?: ScannerPriceFormatter) {
 }
 
 export function createScannerCandleSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     upColor: SCANNER_CHART_COLORS.green,
@@ -169,7 +179,7 @@ export function createScannerCandleSeriesOptions(
 export const scannerCandleSeriesOptions = createScannerCandleSeriesOptions();
 
 export function createScannerHollowCandleSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     ...createScannerCandleSeriesOptions(priceFormatter),
@@ -184,7 +194,7 @@ export const scannerHollowCandleSeriesOptions =
   createScannerHollowCandleSeriesOptions();
 
 export function createScannerBarSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     upColor: SCANNER_CHART_COLORS.green,
@@ -202,7 +212,7 @@ export function createScannerBarSeriesOptions(
 export const scannerBarSeriesOptions = createScannerBarSeriesOptions();
 
 export function createScannerHlcBarSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     ...createScannerBarSeriesOptions(priceFormatter),
@@ -213,7 +223,7 @@ export function createScannerHlcBarSeriesOptions(
 export const scannerHlcBarSeriesOptions = createScannerHlcBarSeriesOptions();
 
 export function createScannerLineSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     color: SCANNER_CHART_COLORS.gold,
@@ -232,7 +242,7 @@ export function createScannerLineSeriesOptions(
 export const scannerLineSeriesOptions = createScannerLineSeriesOptions();
 
 export function createScannerLineWithMarkersSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     ...createScannerLineSeriesOptions(priceFormatter),
@@ -245,7 +255,7 @@ export const scannerLineWithMarkersSeriesOptions =
   createScannerLineWithMarkersSeriesOptions();
 
 export function createScannerStepLineSeriesOptions(
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   return {
     ...createScannerLineSeriesOptions(priceFormatter),
@@ -253,12 +263,13 @@ export function createScannerStepLineSeriesOptions(
   };
 }
 
-export const scannerStepLineSeriesOptions = createScannerStepLineSeriesOptions();
+export const scannerStepLineSeriesOptions =
+  createScannerStepLineSeriesOptions();
 
 export function createScannerSeriesOptions(
   _theme: ScannerTheme,
   chartType: ScannerChartType,
-  priceFormatter?: ScannerPriceFormatter
+  priceFormatter?: ScannerPriceFormatter,
 ) {
   if (chartType === "bar-ohlc") {
     return createScannerBarSeriesOptions(priceFormatter);
@@ -266,7 +277,8 @@ export function createScannerSeriesOptions(
   if (chartType === "bar-hlc") {
     return createScannerHlcBarSeriesOptions(priceFormatter);
   }
-  if (chartType === "line") return createScannerLineSeriesOptions(priceFormatter);
+  if (chartType === "line")
+    return createScannerLineSeriesOptions(priceFormatter);
   if (chartType === "line-markers") {
     return createScannerLineWithMarkersSeriesOptions(priceFormatter);
   }

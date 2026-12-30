@@ -41,8 +41,8 @@ with Stocks In/Out tables (`HarvestWeekSummary.tsx`), "In harvest now"
   `colorForDashboardLabel` in a lighter shade. The latter still tints
   watchlist rows, including those on Charts, so do not merge them.
 - Colours come from the `body:has(.harvest-ui)` token block in
-  `globals.css`, set by `AppShell`. Charts does not use `AppShell` and
-  keeps its own `.scanner-shell` tokens.
+  `globals.css`, set by `AppShell`. Charts does not use `AppShell`; its
+  `.scanner-shell` tokens repeat the same palette (see `CHARTS.md`).
 - `changePct` on Weekly Strong rows is latest daily close vs the previous
   daily close, so its column is "Day change", never "This week". The
   In/Out API returns no prices; Close and 55 days there are joined from

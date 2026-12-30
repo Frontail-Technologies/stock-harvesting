@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronUp } from "lucide-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { Stock } from "@/types/market";
 import { cn } from "@/utils/cn";
 import type { ScannerBacktestStats } from "../../api/scanner-api.types";
-import { getVisibleHistoricalRangeFilters, type AvailableHistoryRange } from "../../lib/historical-range";
+import {
+  getVisibleHistoricalRangeFilters,
+  type AvailableHistoryRange,
+} from "../../lib/historical-range";
 import {
   TIMEFRAMES,
   type ScannerChartType,
@@ -47,6 +48,8 @@ export type MobileChartControlsProps = {
   backtestStats: ScannerBacktestStats | null;
   toolsOpen: boolean;
   onToolsOpenChange: (open: boolean) => void;
+  performanceOpen: boolean;
+  onPerformanceOpenChange: (open: boolean) => void;
 };
 
 export function MobileChartControls(props: MobileChartControlsProps) {
@@ -61,70 +64,74 @@ export function MobileChartControls(props: MobileChartControlsProps) {
     inHarvest,
     backtestStats,
     onToolsOpenChange,
+    performanceOpen,
+    onPerformanceOpenChange,
   } = props;
-  const [performanceOpen, setPerformanceOpen] = useState(false);
   const availableFilters = getVisibleHistoricalRangeFilters(availableRange);
   const quickRanges = availableFilters.filter(
     (filter) => QUICK_RANGES.includes(filter) || filter === rangeFilter,
   );
-  const harvestLabel = inHarvest === null ? "Checking harvest" : inHarvest ? "In harvest" : "Not in harvest";
+  const harvestLabel =
+    inHarvest === null
+      ? "Checking harvest"
+      : inHarvest
+        ? "In harvest"
+        : "Not in harvest";
 
   return (
-    <div className="bg-(--scanner-chart-bg) px-3 pt-1 pb-2.5 text-[0.9375rem] text-foreground">
-      <div role="group" aria-label="Time range" className="flex gap-0.5">
-        {quickRanges.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            aria-pressed={filter === rangeFilter}
-            onClick={() => onRangeFilterChange(filter)}
-            className={cn(
-              "h-11 min-w-0 flex-1 rounded-[10px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              filter === rangeFilter && "bg-muted",
-            )}
-          >
-            {filter === "ALL" ? "MAX" : filter}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => onToolsOpenChange(true)}
-          className="h-11 min-w-0 flex-1 rounded-[10px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          More
-        </button>
-      </div>
-
-      <div className="mt-1.5 flex gap-2.5">
+    <div className="bg-(--scanner-chart-bg) px-3 pt-1 pb-1.5 text-sm text-foreground">
+      <div className="flex items-center gap-2">
         <SegmentedControl
           label="Candle size"
           value={timeframe}
           options={TIMEFRAME_OPTIONS}
           onValueChange={onTimeframeChange}
-          className={cn(signedIn ? "w-34 shrink-0" : "flex-1")}
+          className="shrink-0 rounded-[9px] p-0.5 [&>button]:h-8 [&>button]:px-2 [&>button]:text-[0.8125rem]"
         />
-        {signedIn && (
+        <div
+          role="group"
+          aria-label="Time range"
+          className="flex min-w-0 flex-1 gap-0.5"
+        >
+          {quickRanges.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={filter === rangeFilter}
+              onClick={() => onRangeFilterChange(filter)}
+              className={cn(
+                "h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                filter === rangeFilter && "bg-muted",
+              )}
+            >
+              {filter === "ALL" ? "MAX" : filter}
+            </button>
+          ))}
           <button
             type="button"
-            onClick={() => setPerformanceOpen(true)}
-            aria-haspopup="dialog"
-            className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-[11px] bg-muted px-3 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => onToolsOpenChange(true)}
+            className="h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex min-w-0 items-center gap-2">
-              {inHarvest && <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-primary" />}
-              <span className="truncate">{harvestLabel}</span>
-            </span>
-            <ChevronUp className="size-4 shrink-0" />
+            More
           </button>
-        )}
+        </div>
       </div>
 
-      <MobileSheet title={`${stock.symbol} performance`} open={performanceOpen} onOpenChange={setPerformanceOpen}>
+      <MobileSheet
+        title={`${stock.symbol} performance`}
+        open={performanceOpen}
+        onOpenChange={onPerformanceOpenChange}
+      >
         <p className="mb-3 flex items-center gap-2 rounded-[10px] bg-muted px-3.5 py-3 font-medium">
-          {inHarvest && <span aria-hidden className="size-2.5 rounded-full bg-primary" />}
+          {inHarvest && (
+            <span aria-hidden className="size-2.5 rounded-full bg-primary" />
+          )}
           {harvestLabel}
         </p>
-        <ScannerBacktestStatsContent stats={backtestStats} className="gap-0 [&>div:has(span)]:py-2 [&>div:has(span)]:text-[0.9375rem]" />
+        <ScannerBacktestStatsContent
+          stats={backtestStats}
+          className="gap-0 [&>div:has(span)]:py-2 [&>div:has(span)]:text-[0.9375rem]"
+        />
       </MobileSheet>
 
       <MobileChartToolsSheet
@@ -132,7 +139,7 @@ export function MobileChartControls(props: MobileChartControlsProps) {
         availableFilters={availableFilters}
         onOpenPerformance={() => {
           onToolsOpenChange(false);
-          setPerformanceOpen(true);
+          onPerformanceOpenChange(true);
         }}
       />
     </div>
