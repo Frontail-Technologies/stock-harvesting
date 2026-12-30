@@ -4,7 +4,11 @@ import { useCallback, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { Select } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useCollectionWeeklyStrongStocks } from "@/features/market-collections";
 import type { ScannerLookbackMultiplier } from "@/features/scanner/types";
 import {
@@ -40,18 +44,29 @@ function SectorSwatch({ sector }: { sector: string }) {
   );
 }
 
-function describeChange(current: WeeklyStrongBacktestStackedPoint, previous?: WeeklyStrongBacktestStackedPoint) {
+function describeChange(
+  current: WeeklyStrongBacktestStackedPoint,
+  previous?: WeeklyStrongBacktestStackedPoint,
+) {
   if (!previous) return "First week in this history.";
   const difference = current.total - previous.total;
   if (difference === 0) return "Same as the week before.";
   return `${Math.abs(difference)} ${difference > 0 ? "more" : "fewer"} than the week before.`;
 }
 
-function pickTopSectors(point: WeeklyStrongBacktestStackedPoint, pinnedSector: string | null) {
-  const ranked = [...point.sectors].sort((a, b) => b.count - a.count || a.sector.localeCompare(b.sector));
+function pickTopSectors(
+  point: WeeklyStrongBacktestStackedPoint,
+  pinnedSector: string | null,
+) {
+  const ranked = [...point.sectors].sort(
+    (a, b) => b.count - a.count || a.sector.localeCompare(b.sector),
+  );
   const top = ranked.slice(0, TOP_SECTOR_COUNT);
-  const pinned = pinnedSector ? ranked.find((entry) => entry.sector === pinnedSector) : undefined;
-  if (pinned && !top.includes(pinned)) top.splice(TOP_SECTOR_COUNT - 1, 1, pinned);
+  const pinned = pinnedSector
+    ? ranked.find((entry) => entry.sector === pinnedSector)
+    : undefined;
+  if (pinned && !top.includes(pinned))
+    top.splice(TOP_SECTOR_COUNT - 1, 1, pinned);
   return top;
 }
 
@@ -64,35 +79,49 @@ export function WeeklyStrongBacktestSection({
   canonicalWeekEnding?: string | null;
   lookback: ScannerLookbackMultiplier;
 }) {
-  const { points, generated, isLoading, isError, membershipNote } = useWeeklyStrongBacktestStacked({ code });
-  const { items: currentItems } = useCollectionWeeklyStrongStocks({ code, lookback });
+  const { points, generated, isLoading, isError, membershipNote } =
+    useWeeklyStrongBacktestStacked({ code });
+  const { items: currentItems } = useCollectionWeeklyStrongStocks({
+    code,
+    lookback,
+  });
 
   const [period, setPeriod] = useState<PeriodValue>("all");
   const [pickedWeek, setPickedWeek] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ index: number; sector: string | null } | null>(null);
+  const [preview, setPreview] = useState<{
+    index: number;
+    sector: string | null;
+  } | null>(null);
   const [sectorChoice, setSectorChoice] = useState<string | null>(null);
   const [isWeekOpen, setIsWeekOpen] = useState(false);
 
   const visiblePoints = useMemo(() => {
-    const weeks = PERIOD_OPTIONS.find((option) => option.value === period)?.weeks ?? Infinity;
+    const weeks =
+      PERIOD_OPTIONS.find((option) => option.value === period)?.weeks ??
+      Infinity;
     return Number.isFinite(weeks) ? points.slice(-weeks) : points;
   }, [points, period]);
   const sectors = useMemo(() => collectSectors(visiblePoints), [visiblePoints]);
-  const selectedSector = sectorChoice && sectors.includes(sectorChoice) ? sectorChoice : null;
+  const selectedSector =
+    sectorChoice && sectors.includes(sectorChoice) ? sectorChoice : null;
   const currentSymbols = useMemo(
-    () => new Set(currentItems.map((item) => `${item.exchange}:${item.symbol}`)),
+    () =>
+      new Set(currentItems.map((item) => `${item.exchange}:${item.symbol}`)),
     [currentItems],
   );
   const weekOptions = useMemo(
     () =>
-      [...visiblePoints]
-        .reverse()
-        .map((point) => ({ value: point.weekEnding, label: formatMediumDate(point.weekEnding) })),
+      [...visiblePoints].reverse().map((point) => ({
+        value: point.weekEnding,
+        label: formatMediumDate(point.weekEnding),
+      })),
     [visiblePoints],
   );
 
   const findWeek = (weekEnding: string | null | undefined) =>
-    weekEnding ? visiblePoints.findIndex((point) => point.weekEnding === weekEnding) : -1;
+    weekEnding
+      ? visiblePoints.findIndex((point) => point.weekEnding === weekEnding)
+      : -1;
   const pickedPosition = findWeek(pickedWeek);
   const canonicalPosition = findWeek(canonicalWeekEnding);
   const pickedIndex =
@@ -101,26 +130,37 @@ export function WeeklyStrongBacktestSection({
       : canonicalPosition >= 0
         ? canonicalPosition
         : visiblePoints.length - 1;
-  const activeIndex = preview && preview.index < visiblePoints.length ? preview.index : pickedIndex;
+  const activeIndex =
+    preview && preview.index < visiblePoints.length
+      ? preview.index
+      : pickedIndex;
   const pickedPoint = visiblePoints[pickedIndex];
   const activePoint = visiblePoints[activeIndex];
 
   const pickedCount = selectedSector
-    ? (pickedPoint?.sectors.find((entry) => entry.sector === selectedSector)?.count ?? 0)
+    ? (pickedPoint?.sectors.find((entry) => entry.sector === selectedSector)
+        ?.count ?? 0)
     : (pickedPoint?.total ?? 0);
-  const seeStocksLabel = pickedCount === 1 ? "See this 1 stock" : `See these ${pickedCount} stocks`;
+  const seeStocksLabel =
+    pickedCount === 1 ? "See this 1 stock" : `See these ${pickedCount} stocks`;
 
-  const pickIndex = (index: number) => setPickedWeek(visiblePoints[index]?.weekEnding ?? null);
+  const pickIndex = (index: number) =>
+    setPickedWeek(visiblePoints[index]?.weekEnding ?? null);
   const openIndex = (index: number) => {
     pickIndex(index);
     setIsWeekOpen(true);
   };
-  const handlePreview = useCallback((index: number | null, sector: string | null) => {
-    setPreview((current) => {
-      if (index === null) return null;
-      return current?.index === index && current.sector === sector ? current : { index, sector };
-    });
-  }, []);
+  const handlePreview = useCallback(
+    (index: number | null, sector: string | null) => {
+      setPreview((current) => {
+        if (index === null) return null;
+        return current?.index === index && current.sector === sector
+          ? current
+          : { index, sector };
+      });
+    },
+    [],
+  );
 
   const statusMessage = isError
     ? "Couldn't load backtest history."
@@ -154,10 +194,16 @@ export function WeeklyStrongBacktestSection({
           <div className="hidden w-60 shrink-0 lg:block xl:w-75">
             {countBlock}
             <p className="mt-2.5 text-muted-foreground">
-              {describeChange(activePoint, points[points.indexOf(activePoint) - 1])}
+              {describeChange(
+                activePoint,
+                points[points.indexOf(activePoint) - 1],
+              )}
             </p>
             <dl className="mt-5">
-              {pickTopSectors(activePoint, preview?.sector ?? selectedSector).map((entry) => (
+              {pickTopSectors(
+                activePoint,
+                preview?.sector ?? selectedSector,
+              ).map((entry) => (
                 <div
                   key={entry.sector}
                   className={cn(
@@ -209,8 +255,13 @@ export function WeeklyStrongBacktestSection({
                 )}
               </h2>
               <p className="text-[0.8125rem] text-muted-foreground">
-                <span className="max-lg:hidden">Stocks in harvest each week, by sector. Click a week to see them.</span>
-                <span className="lg:hidden">By sector. Pick a week, then see its stocks.</span>
+                <span className="max-lg:hidden">
+                  Stocks in harvest each week, by sector. Click a week to see
+                  them.
+                </span>
+                <span className="lg:hidden">
+                  By sector. Pick a week, then see its stocks.
+                </span>
               </p>
             </div>
             {pickedPoint && !statusMessage && (
@@ -218,11 +269,17 @@ export function WeeklyStrongBacktestSection({
                 <Select
                   ariaLabel="Go to week"
                   value={pickedPoint.weekEnding}
-                  onValueChange={(weekEnding) => openIndex(findWeek(weekEnding))}
+                  onValueChange={(weekEnding) =>
+                    openIndex(findWeek(weekEnding))
+                  }
                   options={weekOptions}
                   triggerClassName="h-11 w-34 rounded-[10px] text-[0.9375rem] md:w-36"
                 />
-                <div role="group" aria-label="Period" className="flex gap-0.5 max-md:flex-1">
+                <div
+                  role="group"
+                  aria-label="Period"
+                  className="flex gap-0.5 max-md:flex-1"
+                >
                   {PERIOD_OPTIONS.map((option) => (
                     <button
                       key={option.value}
@@ -255,7 +312,7 @@ export function WeeklyStrongBacktestSection({
               <div
                 role="group"
                 aria-label="Sectors"
-                className="mt-3.5 flex gap-1.5 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-1 max-md:[scrollbar-width:none] md:flex-wrap"
+                className="mt-3.5 gap-1.5 max-md:-mx-4 max-md:grid max-md:grid-flow-col max-md:grid-rows-2 max-md:justify-start max-md:justify-items-start max-md:overflow-x-auto max-md:px-4 max-md:pb-1 max-md:[scrollbar-width:none] md:flex md:flex-wrap"
               >
                 {sectors.map((sector) => {
                   const selected = sector === selectedSector;
@@ -266,7 +323,7 @@ export function WeeklyStrongBacktestSection({
                       aria-pressed={selected}
                       onClick={() => setSectorChoice(selected ? null : sector)}
                       className={cn(
-                        "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[9px] bg-muted pr-3 pl-2.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[34px]",
+                        "flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-muted pr-2.5 pl-2 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[34px] md:gap-2 md:rounded-[9px] md:pr-3 md:pl-2.5 md:text-sm",
                         selected && "bg-foreground text-background",
                       )}
                     >
@@ -279,14 +336,16 @@ export function WeeklyStrongBacktestSection({
                   <button
                     type="button"
                     onClick={() => setSectorChoice(null)}
-                    className="min-h-11 shrink-0 cursor-pointer px-2.5 text-sm font-semibold whitespace-nowrap hover:underline md:min-h-[34px]"
+                    className="min-h-8 shrink-0 cursor-pointer px-2.5 text-xs font-semibold whitespace-nowrap hover:underline md:min-h-[34px] md:text-sm"
                   >
                     Show all sectors
                   </button>
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-3 lg:hidden">{countBlock}</div>
+              <div className="mt-3 flex items-center justify-between gap-3 lg:hidden">
+                {countBlock}
+              </div>
 
               <div className="mt-3.5">
                 <BacktestChart
@@ -319,9 +378,17 @@ export function WeeklyStrongBacktestSection({
             weekEnding={pickedPoint.weekEnding}
             selectedSector={selectedSector}
             currentSymbols={currentSymbols}
-            onStockClick={(member) => openChartInNewTab(member.symbol, member.exchange, lookback)}
-            onPreviousWeek={pickedIndex > 0 ? () => pickIndex(pickedIndex - 1) : null}
-            onNextWeek={pickedIndex < visiblePoints.length - 1 ? () => pickIndex(pickedIndex + 1) : null}
+            onStockClick={(member) =>
+              openChartInNewTab(member.symbol, member.exchange, lookback)
+            }
+            onPreviousWeek={
+              pickedIndex > 0 ? () => pickIndex(pickedIndex - 1) : null
+            }
+            onNextWeek={
+              pickedIndex < visiblePoints.length - 1
+                ? () => pickIndex(pickedIndex + 1)
+                : null
+            }
             onClose={() => setIsWeekOpen(false)}
           />
         </div>
