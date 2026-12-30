@@ -73,7 +73,7 @@ export function ScannerAccountMenu() {
       </Tooltip>
       <DropdownMenuContent
         align="end"
-        className="scanner-portal w-64 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-2xl"
+        className="scanner-portal w-64"
       >
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-3 py-2">

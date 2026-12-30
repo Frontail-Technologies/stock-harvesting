@@ -40,15 +40,17 @@ export function Select({
   triggerClassName,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
-  const [menuRect, setMenuRect] = useState<{ top: number; left: number; width: number } | null>(
-    null
-  );
+  const [menuRect, setMenuRect] = useState<{
+    top: number;
+    left: number;
+    width: number;
+  } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const selectedOption = useMemo(
     () => options.find((option) => option.value === value),
-    [options, value]
+    [options, value],
   );
 
   useEffect(() => {
@@ -74,7 +76,11 @@ export function Select({
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      if (
+        rootRef.current?.contains(target) ||
+        menuRef.current?.contains(target)
+      )
+        return;
       setOpen(false);
     };
 
@@ -102,15 +108,15 @@ export function Select({
         onClick={() => setOpen((current) => !current)}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-left text-sm text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
-          triggerClassName
+          "flex h-9 w-full items-center justify-between gap-2 rounded-xl border border-border/70 bg-card px-3 text-left text-sm text-foreground outline-none transition-colors hover:border-border hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50 aria-expanded:border-border aria-expanded:bg-muted/40",
+          triggerClassName,
         )}
       >
         <span className="truncate">{selectedOption?.label ?? placeholder}</span>
         <ChevronDown
           className={cn(
             "size-4 shrink-0 text-muted-foreground transition-transform",
-            open && "rotate-180"
+            open && "rotate-180",
           )}
         />
       </button>
@@ -119,8 +125,12 @@ export function Select({
         ? createPortal(
             <div
               ref={menuRef}
-              style={{ top: menuRect.top, left: menuRect.left, width: menuRect.width }}
-              className="fixed z-9999 max-h-72 overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10"
+              style={{
+                top: menuRect.top,
+                left: menuRect.left,
+                width: menuRect.width,
+              }}
+              className="fixed z-9999 max-h-72 overflow-y-auto rounded-2xl bg-popover p-1.5 text-popover-foreground shadow-[0_18px_48px_rgb(0_0_0_/0.12)] ring-1 ring-foreground/8 duration-100 animate-in fade-in-0 zoom-in-95"
             >
               <div role="listbox" className="flex flex-col gap-0.5">
                 {options.map((option) => {
@@ -139,22 +149,27 @@ export function Select({
                         setOpen(false);
                       }}
                       className={cn(
-                        "flex h-8 w-full items-center justify-between gap-2 rounded-md px-2.5 text-left text-sm transition-colors",
+                        "flex h-9 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm transition-colors",
                         selected
-                          ? "bg-primary text-primary-foreground"
-                          : "text-popover-foreground hover:bg-muted",
+                          ? "bg-muted font-medium text-foreground"
+                          : "text-popover-foreground hover:bg-muted/60",
                         option.disabled &&
-                          "cursor-not-allowed opacity-45 hover:bg-transparent"
+                          "cursor-not-allowed opacity-45 hover:bg-transparent",
                       )}
                     >
                       <span className="truncate">{option.label}</span>
-                      {selected && <Check className="size-3.5 shrink-0" />}
+                      {selected && (
+                        <Check
+                          className="size-4 shrink-0 text-primary"
+                          strokeWidth={2.5}
+                        />
+                      )}
                     </button>
                   );
                 })}
               </div>
             </div>,
-            document.body
+            document.body,
           )
         : null}
     </div>

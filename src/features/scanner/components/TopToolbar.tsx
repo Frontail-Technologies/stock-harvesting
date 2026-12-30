@@ -93,7 +93,7 @@ function LookbackDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align={align}
-        className="scanner-portal w-14 min-w-14 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-2xl"
+        className="scanner-portal w-14 min-w-14"
       >
         {SCANNER_LOOKBACK_OPTIONS.map((option) => (
           <DropdownMenuItem

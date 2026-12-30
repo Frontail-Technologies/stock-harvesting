@@ -149,7 +149,7 @@ export function StockSearchCombobox({
                 left: menuRect.left,
                 width: menuRect.width,
               }}
-              className="scanner-portal fixed z-50 max-h-[70dvh] overflow-hidden rounded-md border border-border bg-popover shadow-xl"
+              className="scanner-portal fixed z-50 max-h-[70dvh] overflow-hidden rounded-2xl bg-popover shadow-[0_18px_48px_rgb(0_0_0_/0.12)] ring-1 ring-foreground/8"
             >
               <div className="max-h-72 overflow-y-auto py-1">
                 {results.length === 0 ? (

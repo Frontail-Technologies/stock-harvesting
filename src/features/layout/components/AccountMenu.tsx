@@ -37,7 +37,11 @@ type AccountMenuProps = {
   extraLinks?: AccountMenuLink[];
 };
 
-export function AccountMenu({ className, portalClassName, extraLinks }: AccountMenuProps) {
+export function AccountMenu({
+  className,
+  portalClassName,
+  extraLinks,
+}: AccountMenuProps) {
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const currentUserQuery = useCurrentUser();
@@ -119,20 +123,19 @@ export function AccountMenu({ className, portalClassName, extraLinks }: AccountM
         </TooltipContent>
       </Tooltip>
 
-      <DropdownMenuContent
-        align="end"
-        className={cn(
-          "w-64 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-2xl",
-          portalClassName,
-        )}
-      >
+      <DropdownMenuContent align="end" className={cn("w-64", portalClassName)}>
         {extraLinks && extraLinks.length > 0 ? (
           <>
             <DropdownMenuGroup>
               {extraLinks.map((link) => (
                 <DropdownMenuItem
                   key={link.href}
-                  render={<Link href={link.href} className="h-9 cursor-pointer px-3" />}
+                  render={
+                    <Link
+                      href={link.href}
+                      className="h-9 cursor-pointer px-3"
+                    />
+                  }
                 >
                   {link.label}
                 </DropdownMenuItem>
