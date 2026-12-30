@@ -28,6 +28,12 @@ with Stocks In/Out tables (`HarvestWeekSummary.tsx`), "In harvest now"
 - Below `md` the four lists and the In/Out tables become one card each
   with a `SegmentedControl`, and `MobileTopBar` carries segment and
   lookback. Below `lg` "In harvest now" is a list instead of a table.
+- `BacktestChart.tsx` shows a round magnifier lens over the hovered week
+  on mouse pointers when the plot is at least 480px wide (the compact
+  breakpoint). The lens redraws the five bars around the pointer from
+  `buildBacktestBars` in `lib/backtest-geometry.ts`, which shares its bar
+  metrics with the stacked `buildBacktestLayers`, so the two cannot drift.
+  Touch and narrow layouts get no lens.
 - `HarvestBars.tsx` is the one ranked-bar renderer, shared with the
   Widgets page. Bar geometry (zero line, cut bar for an outlier) lives in
   `lib/harvest-bar-layout.ts` and is display-only.
