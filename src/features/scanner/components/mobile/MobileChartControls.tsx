@@ -55,7 +55,6 @@ export type MobileChartControlsProps = {
 export function MobileChartControls(props: MobileChartControlsProps) {
   const {
     stock,
-    signedIn,
     timeframe,
     onTimeframeChange,
     rangeFilter,
@@ -80,42 +79,36 @@ export function MobileChartControls(props: MobileChartControlsProps) {
 
   return (
     <div className="bg-(--scanner-chart-bg) px-3 pt-1 pb-1.5 text-sm text-foreground">
-      <div className="flex items-center gap-2">
-        <SegmentedControl
-          label="Candle size"
-          value={timeframe}
-          options={TIMEFRAME_OPTIONS}
-          onValueChange={onTimeframeChange}
-          className="shrink-0 rounded-[9px] p-0.5 [&>button]:h-8 [&>button]:px-2 [&>button]:text-[0.8125rem]"
-        />
-        <div
-          role="group"
-          aria-label="Time range"
-          className="flex min-w-0 flex-1 gap-0.5"
-        >
-          {quickRanges.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={filter === rangeFilter}
-              onClick={() => onRangeFilterChange(filter)}
-              className={cn(
-                "h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                filter === rangeFilter && "bg-muted",
-              )}
-            >
-              {filter === "ALL" ? "MAX" : filter}
-            </button>
-          ))}
+      <div role="group" aria-label="Time range" className="flex gap-0.5">
+        {quickRanges.map((filter) => (
           <button
+            key={filter}
             type="button"
-            onClick={() => onToolsOpenChange(true)}
-            className="h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-pressed={filter === rangeFilter}
+            onClick={() => onRangeFilterChange(filter)}
+            className={cn(
+              "h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              filter === rangeFilter && "bg-muted",
+            )}
           >
-            More
+            {filter === "ALL" ? "MAX" : filter}
           </button>
-        </div>
+        ))}
+        <button
+          type="button"
+          onClick={() => onToolsOpenChange(true)}
+          className="h-9 min-w-0 flex-1 rounded-[9px] text-[0.8125rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          More
+        </button>
       </div>
+      <SegmentedControl
+        label="Candle size"
+        value={timeframe}
+        options={TIMEFRAME_OPTIONS}
+        onValueChange={onTimeframeChange}
+        className="mt-1 rounded-[9px] p-0.5 [&>button]:h-8 [&>button]:text-[0.8125rem]"
+      />
 
       <MobileSheet
         title={`${stock.symbol} performance`}

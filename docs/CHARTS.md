@@ -171,8 +171,8 @@ storage, so a drawing made on one shows on the other.
   chip (opens the performance sheet) and the Draw/tools buttons; the latest
   close (never the touched candle's) with its change; and the touched
   candle's date, OHLC and volume on one scrolling line.
-- `MobileChartControls` is one row: the candle-size segmented control and
-  the quick ranges plus "More". `MobileChartToolsSheet` holds every other
+- `MobileChartControls` is two short rows: the quick ranges plus "More"
+  above the candle-size segmented control. `MobileChartToolsSheet` holds every other
   toolbar control. The performance sheet's open state lives in
   `ScannerPage` because both the header chip and the tools sheet open it.
 - Draw mode (`MobileDrawHeader`, `MobileDrawBar`) replaces the bottom
